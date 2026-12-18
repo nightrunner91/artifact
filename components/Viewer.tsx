@@ -73,14 +73,32 @@ export default function Viewer({
     }
   }, []);
 
-  /* Заголовок вкладки для активной страницы. Повторяем после гидратации,
-     потому что Next выставляет заголовок из метаданных страницы. */
+  /* Заголовок вкладки для активной страницы. Next выставляет заголовок из
+     метаданных страницы после гидратации, поэтому возвращаем своё значение,
+     если его перезаписали. */
   useEffect(() => {
-    document.title = activePage.title;
-    const timer = window.setTimeout(() => {
-      document.title = activePage.title;
-    }, 0);
-    return () => window.clearTimeout(timer);
+    const desired = activePage.title;
+    document.title = desired;
+
+    const applyTitle = () => {
+      if (document.title !== desired) document.title = desired;
+    };
+    const timer = window.setTimeout(applyTitle, 0);
+    const frame = window.requestAnimationFrame(applyTitle);
+    const observer = new MutationObserver(applyTitle);
+    observer.observe(document.head, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
+    window.addEventListener("load", applyTitle);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("load", applyTitle);
+    };
   }, [activePage]);
 
   /* Переключение страниц по ?page=, состояние из адреса и история. */
