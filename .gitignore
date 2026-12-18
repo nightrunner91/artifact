@@ -3,3 +3,7 @@ node_modules/
 .DS_Store
 *.log
 /shots/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo

@@ -5,7 +5,13 @@
   --bar-h: 58px;
 }
 
-body.viewer {
+body:has(.viewer-page) {
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+.viewer-page {
+  min-height: 100vh;
   overflow: hidden;
   background: #0b0b0b;
   color: var(--paper-ink);
