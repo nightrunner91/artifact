@@ -15,11 +15,11 @@
 #forumContTop {width:auto; height:7px; background:#3e1010; -moz-border-radius-topleft:5px; -webkit-border-top-left-radius:5px; border-top-left-radius:5px;}
 #forumContBody {padding:20px;}
 #forumLinks {margin-left:40px;}
-#forumLinks a {text-decoration:none; margin:0 10px; float:left; font-family:century gothic, verdana, sans-serif; font-size:14px;}
+#forumLinks a {text-decoration:none; margin:0 10px; float:left; font-family:century gothic, "Trebuchet MS", sans-serif; font-size:14px;}
 #forumLinks a:hover {color:#bc1e1e; text-shadow:text-shadow:0 0 5px #000, 0 0 10px #bc1e1e;}
 .forumFrame {width:100%; height:1000px;}
-.forumShout {margin:2px 5px 0 285px; padding:0 5px 3px 5px; color:#999; letter-spacing:0.5px; font-size:11px; font-family:century gothic, verdana, sans-serif;}
-.forumShout span {color:#b30000; font-size:12px; font-weight:normal; letter-spacing:0; font-family:verdana, sans-serif;}
+.forumShout {margin:2px 5px 0 285px; padding:0 5px 3px 5px; color:#999; letter-spacing:0.5px; font-size:11px; font-family:century gothic, "Trebuchet MS", sans-serif;}
+.forumShout span {color:#b30000; font-size:12px; font-weight:normal; letter-spacing:0; font-family:"Trebuchet MS", sans-serif;}
 .forumShout a {text-decoration:underline; color:#b30000;}
 .forumShout a:hover {text-decoration:none;}
 
@@ -51,9 +51,9 @@
 
 /* Forum - Message */
 
-.postTextFl {padding:5px; width:98% !important; border:1px solid #121212; border-bottom:1px solid #666; border-right:1px solid #666; border-radius:4px; background:#404040; color:#b3b3b3; font-size:12px; font-family:Verdana, sans-serif; box-shadow:inset 0 0 10px #262626;}
+.postTextFl {padding:5px; width:98% !important; border:1px solid #121212; border-bottom:1px solid #666; border-right:1px solid #666; border-radius:4px; background:#404040; color:#b3b3b3; font-size:12px; font-family:"Trebuchet MS", sans-serif; box-shadow:inset 0 0 10px #262626;}
 
-.forumMsg {border-spacing:0; width:100%; margin-bottom:10px; background:#1e1e1e; border:1px solid #2c2c2c; color:#8c8c8c; font-family:Verdana;}
+.forumMsg {border-spacing:0; width:100%; margin-bottom:10px; background:#1e1e1e; border:1px solid #2c2c2c; color:#8c8c8c; font-family:"Trebuchet MS";}
 .forumMsg table, .forumMsg tr, .forumMsg td {border:0; border-collapse:separate; border-spacing:0;}
 .forumMsgTop {padding:0 5px; height:23px; border-bottom:1px solid #242424; background:url(prf_bg.gif) #1d1d1d repeat-x bottom center; text-align:left; font-size:10px; color:#4e4e4e;}
 .forumMsgLeft1, .forumMsgLeft2 {width:150px; padding:5px 10px; vertical-align:top; background:#121212; border-right:1px solid #1e1e1e;}
@@ -97,7 +97,7 @@
 .forumPostInfo {color:#48aded; background:url(forum/forum_info.gif) repeat-x top center #005383;}
 .forumPostAlert {color:#ed4848; background:url(forum/forum_alert.gif) repeat-x top center #830000;}
 .forumPostInfo img, .forumPostAlert img {float:left; margin-right:10px; }
-.forumPostInfo b, .forumPostAlert b {display:block; font-size:16px; font-family:century gothic, verdana, sans-serif;}
+.forumPostInfo b, .forumPostAlert b {display:block; font-size:16px; font-family:century gothic, "Trebuchet MS", sans-serif;}
 
 /* Forum - Informer */
 
@@ -116,10 +116,10 @@
 
 #forumTop {margin:0 20px; border-spacing:30px 10px;}
 #forumTop td {vertical-align:top;}
-.forumTopTitle {width:25%; color:#920d0d; text-align:center; line-height:18px; font-size:20px; font-family:century gothic, verdana, sans-serif; text-shadow:3px 3px 3px #000;}
+.forumTopTitle {width:25%; color:#920d0d; text-align:center; line-height:18px; font-size:20px; font-family:century gothic, "Trebuchet MS", sans-serif; text-shadow:3px 3px 3px #000;}
 .forumTopBlock, .forumInformNews, .infTable {padding:10px; background:url(forum/forum_top_bg.gif) repeat-x top left #121212; border:1px solid #000; border-radius:3px; box-shadow:inset 3px 3px 4px #0f0f0f;}
 .forumTopBlock table {width:100%;}
-.forumTopBlock table td {vertical-align:middle !important; height:30px; color:#808080; font-family:century gothic, verdana, sans-serif; font-size:14px;}
+.forumTopBlock table td {vertical-align:middle !important; height:30px; color:#808080; font-family:century gothic, "Trebuchet MS", sans-serif; font-size:14px;}
 .forumTopBlock table td a {margin:5px 0 0 10px; color:#808080;}
 .forumTopTd2 {float:right; text-align:right;}
 .forumTopNum {float:left; text-align:center; width:18px; height:25px; font-size:11px;}
@@ -184,8 +184,8 @@ li.fastHelp {margin: 0; padding: 0 0 0 13px; background: url('ucoz_t_731_28.gif'
 /* ===== forum Start ===== */
 
 /* General forum Table View */
-.gTable {font-family:verdana, sans-serif;color:#6a6a6a; text-align:left; vertical-align:middle;background:none; padding:0 15px;font-size:11px;}
-.gTableTop {padding-left:85px; vertical-align:middle;letter-spacing:1; background: url('forum/top.png') no-repeat top left #0d0d0d; border:0; color:#6b6b6b; height:44px; font-size:18px; font-family:century gothic, verdana, sans-serif; text-shadow: #000 0px 0px 3px;}
+.gTable {font-family:"Trebuchet MS", sans-serif;color:#6a6a6a; text-align:left; vertical-align:middle;background:none; padding:0 15px;font-size:11px;}
+.gTableTop {padding-left:85px; vertical-align:middle;letter-spacing:1; background: url('forum/top.png') no-repeat top left #0d0d0d; border:0; color:#6b6b6b; height:44px; font-size:18px; font-family:century gothic, "Trebuchet MS", sans-serif; text-shadow: #000 0px 0px 3px;}
 .gTableSubTop {padding-left:5; background:#1b1b1b; color:#555555; height:20px; font-size:10px; padding-left:5px;}
 .gTableBody, .gTableBody1 {text-align:left; padding:2px; background:#1a1a1a; color:#6E6E6E}
 .gTableBody ul {list-style-type: disc; margin-left:13px;}
@@ -205,7 +205,7 @@ li.fastHelp {margin: 0; padding: 0 0 0 13px; background: url('ucoz_t_731_28.gif'
 .forumModerFuncs {text-align:right;}
 .forumMemNum {padding-left:15px;}
 .forumMemSwch {text-align:right;padding-right:15px;}
-.uTable {padding:0 15px; font-family:verdana, sans-serif;color:#6a6a6a; font-size:11px;}
+.uTable {padding:0 15px; font-family:"Trebuchet MS", sans-serif;color:#6a6a6a; font-size:11px;}
 .gDivRight hr {background:#3d3d3d;}
 /* ------------------------ */
 
@@ -225,7 +225,7 @@ td.forumNameTd:hover {background:#1d1d1d}
 .forumIcoTd,.forumThreadTd,.forumPostTd {text-align:center; color:#6b6b6b;padding:5px; background:#151515}
 .forumLastPostTd,.forumArchive {padding:4px;font-size:9px;}
 
-a.catLink:link, a.catLink:visited, a.catLink:active, a.catLink:hover {text-decoration:none; font-size:18px; font-family:century gothic, verdana, sans-serif; text-shadow: #000 0px 0px 3px;}
+a.catLink:link, a.catLink:visited, a.catLink:active, a.catLink:hover {text-decoration:none; font-size:18px; font-family:century gothic, "Trebuchet MS", sans-serif; text-shadow: #000 0px 0px 3px;}
 a.catLink:link {color:#6b6b6b;}
 a.catLink:visited {color:#6b6b6b;}
 a.catLink:active {color:#6b6b6b;}

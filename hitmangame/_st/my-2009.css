@@ -1,6 +1,36 @@
+/* Local Trebuchet MS webfont (regular, bold, italic, bold italic) */
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Trebuchet MS"), url("../res/fonts/trebuc.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Trebuchet MS Bold"), url("../res/fonts/trebucbd.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Trebuchet MS Italic"), url("../res/fonts/trebucit.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Trebuchet MS Bold Italic"), url("../res/fonts/trebucbi.woff2") format("woff2");
+}
+
 html, body, div, span, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, code, del, dfn, em, img, q, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, caption, tfoot, thead, th, table, tr, td {text-decoration:none;padding:0;border:0;font-weight:inherit;font-style:inherit;font-size:100%;font-family:inherit;vertical-align:baseline;}
 
-body {font-size:12px;color:#909090;background:#000;font-family: Verdana, sans-serif;margin:0;padding:0;background-color: #000;line-height:1.5;}
+body {font-size:12px;color:#909090;background:#000;font-family: "Trebuchet MS", sans-serif;margin:0;padding:0;background-color: #000;line-height:1.5;}
 table {border-collapse:separate;border-spacing:0;}
 caption, th, td {font-weight:normal;}
 blockquote:before, blockquote:after, q:before, q:after {content:"";}
@@ -82,7 +112,7 @@ a:hover {text-decoration:none; color:#ca0000;}
 #linksST a {background: url('../res/site/links_st.jpg') no-repeat 0 0;}
 #linksRSSs a {background: url('../res/site/links_rss.jpg') no-repeat 0 0;}
 #linksRSSf a {background: url('../res/site/links_rss.jpg') no-repeat 0 0;}
-#linksVK a, #linksYT a, #linksTW a, #linksST a, #linksRSSs a, #linksRSSf a {display: block; float: left; height: 32px; padding-left:35px; width: 130px; overflow: hidden; font-family:century gothic, verdana; font-size:15px; font-weight:bold; line-height:1.9; color:#464646;}
+#linksVK a, #linksYT a, #linksTW a, #linksST a, #linksRSSs a, #linksRSSf a {display: block; float: left; height: 32px; padding-left:35px; width: 130px; overflow: hidden; font-family:century gothic, "Trebuchet MS"; font-size:15px; font-weight:bold; line-height:1.9; color:#464646;}
 #linksVK a:hover, #linksYT a:hover, #linksTW a:hover, #linksST a:hover, #linksRSSs a:hover, #linksRSSf a:hover {background-position: 0 -32px; color:#fff;}
 .searchfrm {text-align:left; float: left; width: 160px;} 
 .schqur {float: left; width: 100px;} 
@@ -99,7 +129,7 @@ input.searchsbfl {position:relative; left:-130px; bottom:-7px; text-indent:-9999
 #nested h3 {margin:0px 0px 0px 4px; background:url('../res/site/menu_side.jpg') no-repeat right top; cursor:pointer;}
 #nested h3:hover {color:#b9b9b9; background:url('../res/site/menu_side.jpg') no-repeat right -32px;}
 #nested .as {width:165px; margin:0; padding:0; overflow:hidden;}
-#nested .ac, .ac1, .ac2, .ac3, .ac4, .acs, .acm, .acew {font-family:verdana; line-height:18px;width:160px; margin-right:0px; padding:5px 0px 8px 4px; color:#b1b1b1;}
+#nested .ac, .ac1, .ac2, .ac3, .ac4, .acs, .acm, .acew {font-family:"Trebuchet MS"; line-height:18px;width:160px; margin-right:0px; padding:5px 0px 8px 4px; color:#b1b1b1;}
 #nested .ac {background:url('../res/site/menu_side_hr.jpg') no-repeat right bottom;}
 #nested .ac1 {background:url('../res/site/menu_side_bg1.jpg') no-repeat right bottom;}
 #nested .ac2 {background:url('../res/site/menu_side_bg2.jpg') no-repeat right bottom;}
@@ -128,8 +158,8 @@ input.searchsbfl {position:relative; left:-130px; bottom:-7px; text-indent:-9999
 /* NEWS VIEW */
 
 .newsImg {float:left; margin:0 10px 0 0;}
-.newsTitle {position:relative; top:-6px; font-weight:bold; font-size:15px; font-family:century gothic, verdana, sans-serfi;}
-.newsMsg {font-size:12px; font-family:verdana, sans-serfi;}
+.newsTitle {position:relative; top:-6px; font-weight:bold; font-size:15px; font-family:century gothic, "Trebuchet MS", sans-serfi;}
+.newsMsg {font-size:12px; font-family:"Trebuchet MS", sans-serfi;}
 .newsComm {padding-left:12px; font-size:10px; margin:10px 0 0 0; float:left; background:url('../res/site/news/ico_com.gif') no-repeat center left;}
 .newsSrc {font-size:10px; margin:10px 0 0 0; text-align:right;}
 .newsHr {text-indent:-99999px; width:100%; height:20px; background:url('../res/site/news/hr.gif') #1e1e1e no-repeat top center; margin:10px 0 20px 0;}
@@ -140,7 +170,7 @@ input.searchsbfl {position:relative; left:-130px; bottom:-7px; text-indent:-9999
 
 /* PROFILE */
 
-.prfInf, .prfStat, .prfCont, .prfSign {width:610px; margin-bottom:20px; padding:3px 10px 10px 10px; border:1px solid #121212; border-top:1px solid #555; font-family:century gothic, verdana, sans-serfi; font-size:13px; background:url('../res/site/prf_bg.gif') #121212 repeat-x top center; 
+.prfInf, .prfStat, .prfCont, .prfSign {width:610px; margin-bottom:20px; padding:3px 10px 10px 10px; border:1px solid #121212; border-top:1px solid #555; font-family:century gothic, "Trebuchet MS", sans-serfi; font-size:13px; background:url('../res/site/prf_bg.gif') #121212 repeat-x top center; 
 border-top-right-radius:6px; border-top-left-radius:6px; 
 -moz-border-radius-topright:6px; -moz-border-radius-topleft:6px; 
 -webkit-border-top-right-radius:6px; -webkit-border-top-left-radius:6px;}
@@ -172,7 +202,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 
 .prfInfRank {float:left; padding-left:15px; height:40px; border-left:1px solid #282828; font-size:14px;}
 .prfInfRank img {margin-top:5px; height:13px;}
-.prfInfPers {margin-top:10px; float:left; font-size:12px; font-family:Verdana, Geneva, sans-serif;}
+.prfInfPers {margin-top:10px; float:left; font-size:12px; font-family:"Trebuchet MS", Geneva, sans-serif;}
 .prfInfPers table {min-width:450px; border-collapse:separate; border-spacing:0;} 
 .prfInfPers td {max-width:200px; padding:5px; border-bottom:1px dashed #262626;}
 
@@ -180,7 +210,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 .prfStat table {width:275px;}
 .prfCont td, .prfStat td {padding:5px 0; vertical-align:top; border-bottom:1px solid #1d1d1d;}
 
-.prfSig {width:595px; padding:7px; float:left; background:#1b1b1b; height:100%; line-height:17px; color:#676767; font-size:11px; font-family:Verdana, Geneva, sans-serif;}
+.prfSig {width:595px; padding:7px; float:left; background:#1b1b1b; height:100%; line-height:17px; color:#676767; font-size:11px; font-family:"Trebuchet MS", Geneva, sans-serif;}
 .prfChange {font-weight:bold; text-align:center; margin-bottom:20px;}
 
 /* OTHER */
@@ -191,7 +221,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 
 /* FORUM MSG */
 
-.forumMsg {width:100%; margin-bottom:10px; background:#1e1e1e; border:1px solid #2c2c2c; color:#8c8c8c; font-family:Verdana;}
+.forumMsg {width:100%; margin-bottom:10px; background:#1e1e1e; border:1px solid #2c2c2c; color:#8c8c8c; font-family:"Trebuchet MS";}
 .forumMsg table, .forumMsg tr, .forumMsg td {border:0; border-collapse:separate; border-spacing:0;}
 .forumMsgTop {padding:0 5px; height:23px; border-bottom:1px solid #242424; background:url('../res/site/prf_bg.gif') #1d1d1d repeat-x bottom center; text-align:left; font-size:10px; color:#4e4e4e;}
 .forumMsgLeft1, .forumMsgLeft2 {width:150px; padding:5px 10px; vertical-align:top; background:#121212; border-right:1px solid #1e1e1e;}
@@ -231,7 +261,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 /* COMMENTS */
 
 .comm {width:100%; border:1px solid #242424; margin-bottom:15px; padding:3px 12px 12px 12px; background:url('../res/site/comm_bg.gif') #121212 repeat-x top center;}
-.commName {float:left; margin:0 15px 10px 0; color:#99999a; letter-spacing:1px; font-weight:bold; font-size:18px; font-family:Century Gothic, Verdana, sans-serfi;}
+.commName {float:left; margin:0 15px 10px 0; color:#99999a; letter-spacing:1px; font-weight:bold; font-size:18px; font-family:Century Gothic, "Trebuchet MS", sans-serfi;}
 .commName a:link {color:#8c8c8c;}
 .commName a:active {color:#8c8c8c;}
 .commName a:visited {color:#8c8c8c;}
@@ -239,7 +269,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 .commDate {float:left; margin-top:5px; color:#4e4e4e; font-size:10px;}
 .commAva {float:left; width:60px; margin-right:7px;}
 .commAnsw {float:right; vertical-align:bottom;}
-.commThmb {float:right; font-weight:bold; font-size:11px; font-family:century gothic, verdana, sans-serfi; }
+.commThmb {float:right; font-weight:bold; font-size:11px; font-family:century gothic, "Trebuchet MS", sans-serfi; }
 .commThmb img {border:0; text-align:right;}
 
 
@@ -259,7 +289,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 /* Forum Infoblocks */
 
 /* Spoiler */
-.uSpoilerButton {background:#202020;border:1px solid #4a4a4a;color:#858585;font-family:Verdana;font-size:10px;vertical-align:middle;padding:2px;}
+.uSpoilerButton {background:#202020;border:1px solid #4a4a4a;color:#858585;font-family:"Trebuchet MS";font-size:10px;vertical-align:middle;padding:2px;}
 .uSpoilerText {border-top: 0; text-align: justify; padding: 1px;}
 /*----------------------*/
 
@@ -271,8 +301,8 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 
 /* Module Part Menu */
 .catsTd {font-size:10pt; padding: 0 0 6px 11px; background: url('../arrw.gif') no-repeat -2px -1px;}
-.catName {font-family:Verdana,Tahoma,Arial,Sans-Serif;font-size:11px;}
-.catNameActive {font-family:Verdana,Tahoma,Arial,Sans-Serif;font-size:11px;}
+.catName {font-family:"Trebuchet MS",Tahoma,Arial,Sans-Serif;font-size:11px;}
+.catNameActive {font-family:"Trebuchet MS",Tahoma,Arial,Sans-Serif;font-size:11px;}
 .catNumData {font-size:7pt;color:#6E6E6E;}
 .catDescr {font-size:7pt; padding-left:10px;}
 a.catName:link {text-decoration:none; color:#c4c4c4;}
@@ -287,7 +317,7 @@ a.catNameActive:active {text-decoration:none; color:#c4c4c4;}
 
 /* Entries Style */
 .entryTable {}
-.entryTitle {font-family:Verdana,Arial,Sans-Serif;font-size:13px;font-weight:bold;color:#FFFFFF; padding: 0 0 0 18px; background: url('../ext/src.ucoz.ru/t/731/24.gif') no-repeat 0 1px;}
+.entryTitle {font-family:"Trebuchet MS",Arial,Sans-Serif;font-size:13px;font-weight:bold;color:#FFFFFF; padding: 0 0 0 18px; background: url('../ext/src.ucoz.ru/t/731/24.gif') no-repeat 0 1px;}
 a.entryTitleLink:link {text-decoration:none; color:#c4c4c4;}
 a.entryTitleLink:visited {text-decoration:none; color:#c4c4c4;}
 a.entryTitleLink:hover {text-decoration:none; color:#ca0000;}
@@ -473,8 +503,8 @@ li.fastHelp {margin: 0; padding: 0 0 0 13px; background: url('../ext/src.ucoz.ru
 /* ===== forum Start ===== */
 
 /* General forum Table View */
-.gTable {font-family:verdana, sans-serfi;color:#6a6a6a; text-align:left; vertical-align:middle;background:#000; padding:0 15px;font-size:11px;}
-.gTableTop {padding-left:85px; vertical-align:middle;letter-spacing:1; background: url('../res/forum/top.png') no-repeat top left #0d0d0d; border:0; color:#6b6b6b; height:44px; font-size:18px; font-family:century gothic, verdana, sans-serfi; text-shadow: #000 0px 0px 3px;}
+.gTable {font-family:"Trebuchet MS", sans-serfi;color:#6a6a6a; text-align:left; vertical-align:middle;background:#000; padding:0 15px;font-size:11px;}
+.gTableTop {padding-left:85px; vertical-align:middle;letter-spacing:1; background: url('../res/forum/top.png') no-repeat top left #0d0d0d; border:0; color:#6b6b6b; height:44px; font-size:18px; font-family:century gothic, "Trebuchet MS", sans-serfi; text-shadow: #000 0px 0px 3px;}
 .gTableSubTop {padding-left:5; background:#1b1b1b; color:#555555; height:20px; font-size:10px; padding-left:5px;}
 .gTableBody, .gTableBody1 {text-align:left; padding:2px; background:#1a1a1a; color:#6E6E6E}
 .gTableBody ul {list-style-type: disc; margin-left:13px;}
@@ -494,7 +524,7 @@ li.fastHelp {margin: 0; padding: 0 0 0 13px; background: url('../ext/src.ucoz.ru
 .forumModerFuncs {text-align:right;}
 .forumMemNum {padding-left:15px;}
 .forumMemSwch {text-align:right;padding-right:15px;}
-.uTable {padding:0 15px; font-family:verdana, sans-serfi;color:#6a6a6a; font-size:11px;}
+.uTable {padding:0 15px; font-family:"Trebuchet MS", sans-serfi;color:#6a6a6a; font-size:11px;}
 .gDivRight hr {background:#3d3d3d;}
 /* ------------------------ */
 
@@ -514,7 +544,7 @@ td.forumNameTd:hover {background:#1d1d1d}
 .forumIcoTd,.forumThreadTd,.forumPostTd {text-align:center; color:#6b6b6b;padding:5px; background:#151515}
 .forumLastPostTd,.forumArchive {padding:4px;font-size:9px;}
 
-a.catLink:link, a.catLink:visited, a.catLink:active, a.catLink:hover {text-decoration:none; font-size:18px; font-family:century gothic, verdana, sans-serfi; text-shadow: #000 0px 0px 3px;}
+a.catLink:link, a.catLink:visited, a.catLink:active, a.catLink:hover {text-decoration:none; font-size:18px; font-family:century gothic, "Trebuchet MS", sans-serfi; text-shadow: #000 0px 0px 3px;}
 a.catLink:link {color:#6b6b6b;}
 a.catLink:visited {color:#6b6b6b;}
 a.catLink:active {color:#6b6b6b;}
@@ -592,12 +622,12 @@ a.switchDigit:active,a.switchBack:active,a.switchNext:active {text-decoration:no
 .postTdTop {background:#1b1b1b;color:#646464;}
 .postBottom {background:#1b1b1b;height:20px;color:#646464;}
 .postUser {font-weight:bold;font-size:10pt; margin-top:2px; margin-left:3px;}
-.postTdInfo {font-family: Verdana, sans-serif;color:#9b9b9b; font-size:11px;vertical-align:top; padding:2px;background:#121212;text-align:center;}
+.postTdInfo {font-family: "Trebuchet MS", sans-serif;color:#9b9b9b; font-size:11px;vertical-align:top; padding:2px;background:#121212;text-align:center;}
 .postRankName {margin-top:2px; margin-left:3px; color: #5e5e5e;}
 .postRankIco {margin-bottom:5px;margin-bottom:5px;}
 .reputation {margin-top:0px;}
 .signatureHr {border:0; margin-top:20px;background-color: #525252;height: 1px;}
-.posttdMessage {font-family: Verdana, sans-serif;color:#8b8b8b;vertical-align:top;background:#1b1b1b;padding:5px;font-size:12px;}
+.posttdMessage {font-family: "Trebuchet MS", sans-serif;color:#8b8b8b;vertical-align:top;background:#1b1b1b;padding:5px;font-size:12px;}
 .posttdMessage ul {list-style-type: disc; margin-left:13px;}
 .posttdMessage p {margin:10px 0 10px 0;}
 
@@ -642,7 +672,7 @@ a.switchDigit:active,a.switchBack:active,a.switchNext:active {text-decoration:no
 
 /* Minimal legacy ucoz classes for the 2009 layout (archived theme css unavailable) */
 .eBlock { border-collapse: collapse; }
-.eMessage { color: #9c9c9c; font-family: Verdana, sans-serif; font-size: 12px; line-height: 1.45; }
+.eMessage { color: #9c9c9c; font-family: "Trebuchet MS", sans-serif; font-size: 12px; line-height: 1.45; }
 .eMessage a { color: #b7b7b7; }
 .eMessage a:hover { color: #ca0000; }
 .eTitle { font-weight: bold; }

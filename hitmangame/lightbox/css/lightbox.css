@@ -17,7 +17,7 @@
 #nextLink:hover, #nextLink:visited:hover { background: url('../images/nextlabel.gif') right 100% no-repeat; }
 
 
-#imageDataContainer{ font: 10px Verdana, Helvetica, sans-serif; background-color: #9e9e9e; margin: 0 auto; line-height: 1.4em; overflow: auto; width: 100%	; }
+#imageDataContainer{ font: 10px "Trebuchet MS", Helvetica, sans-serif; background-color: #9e9e9e; margin: 0 auto; line-height: 1.4em; overflow: auto; width: 100%	; }
 
 #imageData{	padding:0 10px; color: #3f3f3f; }
 #imageData #imageDetails{ width: 70%; float: left; text-align: left; }	

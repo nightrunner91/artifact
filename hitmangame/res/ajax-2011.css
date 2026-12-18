@@ -59,7 +59,7 @@
 .xt-rest{background-position:0 -45px;}
 .xt-rest-over{background-position:-15px -45px;}
 .xw-hdr{text-align:left;white-space:nowrap;padding:1px 0 0 0;white-space:nowrap;zoom:1;height:24px}
-.xw-hdr-text{vertical-align:3px;cursor:default;color:#7a7a7a;font:bold 11px tahoma,arial,verdana,sans-serif;line-height:20px;}
+.xw-hdr-text{vertical-align:3px;cursor:default;color:#7a7a7a;font:bold 11px tahoma,arial,"Trebuchet MS",sans-serif;line-height:20px;}
 .xw-sps {height:4px;overflow:hidden;position:absolute;width:100%;z-index:1}
 .xw-tsps{height:6px}
 .xw-resize .xw-tl {cursor:nw-resize}
@@ -134,7 +134,7 @@
 
 /* ============== */
 .myBtnCont {padding:0 4px 2px 4px;width:auto;white-space:nowrap;cursor:pointer;}
-.myBtnCont a:link, .myBtnCont a:visited, .myBtnCont a:active {text-decoration:none; font-family:tahoma,arial,verdana; color:#cecece; font-size:8pt;}
+.myBtnCont a:link, .myBtnCont a:visited, .myBtnCont a:active {text-decoration:none; font-family:tahoma,arial,"Trebuchet MS"; color:#cecece; font-size:8pt;}
 .myBtnDis a:link, .myBtnDis a:visited, .myBtnCont a:hover, .myBtnDis a:hover, .myBtnDis a:active {color:#f7f7f7;}
 
 /* .myBtnLeftA {background: transparent url('ajax/btn.png') no-repeat 0 -80px;} */
@@ -196,7 +196,7 @@
 .u-combo {padding:0;white-space:nowrap;border-collapse: separate;border:1px solid #43423D}
 .u-combofocus .u-comboeditcell {}
 .u-comboeditcell {background:#101010;vertical-align:top;border-right:1px solid #43423D;border-spacing:0}
-.u-comboedit {color:#676767;font-weight:normal;outline:none;font-size:11px;font-family:Verdana,Tahoma,Arial;background:transparent no-repeat 2px 2px;vertical-align:top;border:0;padding:0 0 0 2px;margin-top:2px;text-align:left;}
+.u-comboedit {color:#676767;font-weight:normal;outline:none;font-size:11px;font-family:"Trebuchet MS",Tahoma,Arial;background:transparent no-repeat 2px 2px;vertical-align:top;border:0;padding:0 0 0 2px;margin-top:2px;text-align:left;}
 .u-comboedit::-moz-focus-inner { border: 0; }
 .u-comboeditimg {padding-left:20px !important}
 .u-combobut {width:16px;height:18px;background:url('../.s/img/wd/6/trigger.gif') no-repeat 0 0;vertical-align:top;padding:0;margin:0}
@@ -205,7 +205,7 @@
 
 .u-combolist {color:#676767;font-weight:normal;overflow:auto;position:relative;border:1px solid #43423D;border-top:0px;background:#000000;}
 .u-combocont {border-collapse:separate;border-spacing:0;}
-.u-combocont td {font-size:11px;font-family:Verdana,Tahoma,Arial;}
+.u-combocont td {font-size:11px;font-family:"Trebuchet MS",Tahoma,Arial;}
 .u-comborowhl {background:#111111 !important; cursor:pointer;}
 .u-comborowsel {}
 .u-comborowicon {vertical-align:0px;margin:0 3px 0 1px}

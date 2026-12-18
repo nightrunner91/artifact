@@ -1,3 +1,33 @@
+/* Local Trebuchet MS webfont (regular, bold, italic, bold italic) */
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Trebuchet MS"), url("../res/fonts/trebuc.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Trebuchet MS Bold"), url("../res/fonts/trebucbd.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Trebuchet MS Italic"), url("../res/fonts/trebucit.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Trebuchet MS";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Trebuchet MS Bold Italic"), url("../res/fonts/trebucbi.woff2") format("woff2");
+}
+
 
 
 
@@ -408,7 +438,7 @@ filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00141414', e
 /* Scripts
 -------------------------------------------------------------------------------*/
 /* Shadowbox */
-#sb-title-inner,#sb-info-inner,#sb-loading-inner,div.sb-message{font-family:Century Gothic, Verdana, sans-serif;font-weight:200;color:#fff;}
+#sb-title-inner,#sb-info-inner,#sb-loading-inner,div.sb-message{font-family:Century Gothic, "Trebuchet MS", sans-serif;font-weight:200;color:#fff;}
 #sb-container{position:fixed;margin:0;padding:0;top:0;left:0;z-index:99999;text-align:left;visibility:hidden;display:none;}
 #sb-overlay{position:relative;height:100%;width:100%;}
 #sb-wrapper{position:absolute;visibility:hidden;width:100px;}
@@ -478,7 +508,7 @@ div.sb-message a:link,div.sb-message a:visited{color:#fff;text-decoration:underl
 #rightSwch:hover {}
 /* Articles */
 .atcMsg {font-size:13px; line-height:18px; text-align:justify;}
-.atcMsg h1, .atcMsg h2, .atcMsg h3, .atcMsg h4, .atcMsg h5, .atcMsg h6 {font-weight:bold; margin:15px 0 5px 0; color:#737373; font-family:Century Gothic, Verdana, Geneva, sans-serif;}
+.atcMsg h1, .atcMsg h2, .atcMsg h3, .atcMsg h4, .atcMsg h5, .atcMsg h6 {font-weight:bold; margin:15px 0 5px 0; color:#737373; font-family:Century Gothic, "Trebuchet MS", Geneva, sans-serif;}
 .atcMsg h1 {font-size:23px; text-align:center; margin:25px 0 10px 0; text-shadow:3px 3px 0px #000;}
 .atcMsg h2 {font-size:20px; margin:25px 0 10px 0; text-shadow:3px 3px 0px #0d0d0d;}
 .atcMsg h3 {font-size:18px; margin:25px 0 10px 0; padding-bottom:7px; color:#8c8c8c; text-shadow:3px 3px 0px #000; border-bottom:1px dashed #737373;}
@@ -501,7 +531,7 @@ div.sb-message a:link,div.sb-message a:visited{color:#fff;text-decoration:underl
 .atcInfTable td.odd {color:#8c8c8c; background:none;}
 .atcCover {-width:220px; float:left; margin-right:10px; padding:10px 0; background:#171717; border-radius:7px; -moz-border-radius:7px; -webkit-border-radius:7px;}
 .atcCover img {border:1px solid #333333;}
-.atcCover p {margin:0; text-align:center; font-size:13px; font-family:Century Gothic, Verdana, sans-serif;}
+.atcCover p {margin:0; text-align:center; font-size:13px; font-family:Century Gothic, "Trebuchet MS", sans-serif;}
 #atcStatsCont {margin-top:15px; border-top:2px dashed #666666;}
 .atcStats {text-align:center; float:right; font-size:10px; padding:5px 5px 0 5px; color:#666;}
 .atcStats img {margin:0 3px; border:0;}
@@ -511,12 +541,12 @@ div.sb-message a:link,div.sb-message a:visited{color:#fff;text-decoration:underl
 /* Files */
 .fileView {overflow:hidden; padding-bottom:15px; border-bottom:2px dashed #2b2b2b; margin-bottom:15px;}
 .fileViewSm {box-shadow:0px 0px 10px #0f0f0f; float:left; margin:10px; position:relative; width:190px; background:#000; border:1px solid #000;}
-.fileViewSm h1 {width:182px; padding:2px 4px 3px 4px; position:absolute; top:0; left:0; text-shadow:1px 1px 1px #000, 1px 1px 0px #000; color:#fff; font-size:13px; font-weight:bold; text-transform: uppercase; font-family:Century Gothic, Verdana, sans-serif; letter-spacing:0.5px;}
+.fileViewSm h1 {width:182px; padding:2px 4px 3px 4px; position:absolute; top:0; left:0; text-shadow:1px 1px 1px #000, 1px 1px 0px #000; color:#fff; font-size:13px; font-weight:bold; text-transform: uppercase; font-family:Century Gothic, "Trebuchet MS", sans-serif; letter-spacing:0.5px;}
 .fileViewSm img {width:190px; cursor:pointer;}
 .fileSmMP {padding:2px 4px; position:absolute; bottom:23px; right:0;}
 .fileSmMP img {width:auto;}
 .fileViewSm p {color:#737373; text-align:center; font-size:11px; padding:3px 1px;}
-.fileViewSm p b {color:#737373; font-size:11px; font-weight:bold; text-transform: uppercase; font-family:Century Gothic, Verdana, sans-serif; letter-spacing:1px;}
+.fileViewSm p b {color:#737373; font-size:11px; font-weight:bold; text-transform: uppercase; font-family:Century Gothic, "Trebuchet MS", sans-serif; letter-spacing:1px;}
 .fileViewSm p a {color:#737373;}
 .fileViewSm p a:hover {color:#aa0a0a;}
 .fileScrMain {float:left; cursor:pointer;}
@@ -524,7 +554,7 @@ div.sb-message a:link,div.sb-message a:visited{color:#fff;text-decoration:underl
 .fileScrMain .filePlay {position:absolute; bottom:25px; left:-193px; opacity: 0.5;}
 .fileScrMain .filePlay:hover {opacity: 1;}
 .fileViewR {float:left; margin-left:20px;}
-.fileViewR h1 {margin:0 0 20px 0; color:#808080; font-weight:bold; font-size:19px; letter-spacing:1px; font-family:century gothic, verdana, sans-serif; }
+.fileViewR h1 {margin:0 0 20px 0; color:#808080; font-weight:bold; font-size:19px; letter-spacing:1px; font-family:century gothic, "Trebuchet MS", sans-serif; }
 .fileDwn {float:left; width:150px; height:35px; margin:0 10px 20px 0; background:url(../res/load_btn.png) no-repeat 0 0; text-indent:-99999px;}
 .fileDwn:hover {background-position: 0 -35px;}
 .fileDescr {float:left; height:31px; margin:2px 0; padding:0 10px; background:url(../res/ul_1.gif) no-repeat center left;}
@@ -534,7 +564,7 @@ div.sb-message a:link,div.sb-message a:visited{color:#fff;text-decoration:underl
 .fileInf .fileStats img {margin:0 3px; border:0;}
 .fileInf .fileStats a {text-decoration:none; color:#666;}
 /* Profile */
-.prfInf, .prfStat, .prfCont, .prfSign {width:610px; margin-bottom:20px; padding:3px 10px 10px 10px; border:1px solid #121212; border-top:1px solid #555; font-family:century gothic, verdana, sans-serfi; font-size:13px; background:url(../res/prf_bg.gif) #121212 repeat-x top center; 
+.prfInf, .prfStat, .prfCont, .prfSign {width:610px; margin-bottom:20px; padding:3px 10px 10px 10px; border:1px solid #121212; border-top:1px solid #555; font-family:century gothic, "Trebuchet MS", sans-serfi; font-size:13px; background:url(../res/prf_bg.gif) #121212 repeat-x top center; 
 border-top-right-radius:6px; border-top-left-radius:6px; 
 -moz-border-radius-topright:6px; -moz-border-radius-topleft:6px; 
 -webkit-border-top-right-radius:6px; -webkit-border-top-left-radius:6px;}
@@ -564,19 +594,19 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 .prfName5:first-letter, .prfNameTitle5 {color:#4e98c2;}
 .prfInfRank {float:left; padding-left:15px; height:40px; border-left:1px solid #282828; font-size:14px;}
 .prfInfRank img {margin-top:5px; height:13px;}
-.prfInfPers {margin-top:10px; float:left; font-size:12px; font-family:Verdana, Geneva, sans-serif;}
+.prfInfPers {margin-top:10px; float:left; font-size:12px; font-family:"Trebuchet MS", Geneva, sans-serif;}
 .prfInfPers table {min-width:450px; border-collapse:separate; border-spacing:0;} 
 .prfInfPers td {max-width:200px; padding:5px; border-bottom:1px dashed #262626;}
 .prfCont table {width:275px;}
 .prfStat table {width:275px;}
 .prfCont td, .prfStat td {padding:5px 0; vertical-align:top; border-bottom:1px solid #1d1d1d;}
-.prfSig {width:595px; padding:7px; float:left; background:#1b1b1b; height:100%; line-height:17px; color:#676767; font-size:11px; font-family:Verdana, Geneva, sans-serif;}
+.prfSig {width:595px; padding:7px; float:left; background:#1b1b1b; height:100%; line-height:17px; color:#676767; font-size:11px; font-family:"Trebuchet MS", Geneva, sans-serif;}
 .prfChange {font-weight:bold; text-align:center; margin-bottom:20px;}
 /* PM */
 #pmBody {padding:20px; background:#0d0d0d;}
-#pmTitle {margin:10px 0 20px 0; text-align:center; font-weight:bold; font-family:century gothic, verdana, sans-serif; font-size:23px;}
+#pmTitle {margin:10px 0 20px 0; text-align:center; font-weight:bold; font-family:century gothic, "Trebuchet MS", sans-serif; font-size:23px;}
 .pmViewTable {background:#1a1a1a;}
-.pmViewTable a {color:#a3a3a3; font-family:century gothic, verdana, sans-serif; font-size:13px;}
+.pmViewTable a {color:#a3a3a3; font-family:century gothic, "Trebuchet MS", sans-serif; font-size:13px;}
 .pmViewTable a:hover {color:#d9d9d9;}
 .pmViewTr {padding:0; margin:0;}
 .pmViewTr1 {background:#242424;}
@@ -584,7 +614,7 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 .pmViewTr td {padding:0;}
 .pmViewNumTd {color:#595959; text-align:center;}
 .pmViewTitleTd {padding:20px;}
-.pmViewTitle, .pmViewAut {font-family:century gothic, verdana, sans-serif; font-size:14px;}
+.pmViewTitle, .pmViewAut {font-family:century gothic, "Trebuchet MS", sans-serif; font-size:14px;}
 .pmViewTitle {color:#a3a3a3; display:block; height:20px; margin-left:5px; padding:10px 5px 5px 30px; background:url(../res/pm_nonew.png) no-repeat left center;}
 .pmViewAut {display:block; height:20px; padding:3px 3px 0 7px; margin:7px 2px 2px 0; border-left:2px solid #1a1a1a;}
 .pmViewDateTd {text-align:left; padding:5px !important; color:#595959; font-size:11px;}
