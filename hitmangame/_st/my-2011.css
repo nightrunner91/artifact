@@ -512,4 +512,5 @@ border-top-right-radius:6px; border-top-left-radius:6px;
 .tabs a.w1 {width:93px; background-position: 0 0;}
 .tabs a.w1:hover {width:93px; background-position: -93px 0;}
 .tabs a.w1.current {width:93px; background-position: -186px 0;}
+.panesMq {clear:both;}
 .panes div {padding:35px 15px 15px 15px; color:#808080;}
