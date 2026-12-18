@@ -20,7 +20,10 @@
 
   function updateBarHeight() {
     if (!bar) return;
-    document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px");
+    var h = bar.offsetHeight + "px";
+    if (document.documentElement.style.getPropertyValue("--bar-h") !== h) {
+      document.documentElement.style.setProperty("--bar-h", h);
+    }
   }
 
   function currentPageFromUrl() {
