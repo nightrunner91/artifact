@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Артефакт: архив восстановленных сайтов из веб-архива</title>
-  <meta name="description" content="Артефакт собирает сайты из снимков Wayback Machine и показывает, какими они были в разные годы. Первый выпуск: HitmanGame.Ru, 2009, 2010, 2011 и 2017.">
+  <meta name="description" content="Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: четыре версии сайта и форума за 2009, 2010, 2011 и 2017 годы.">
   <meta name="theme-color" content="#efeae0">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -16,261 +16,150 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Артефакт">
   <meta property="og:title" content="Артефакт: архив восстановленных сайтов">
-  <meta property="og:description" content="Четыре версии HitmanGame.Ru из снимков Wayback Machine: 2009, 2010, 2011 и 2017. Открывайте старые сайты как есть.">
+  <meta property="og:description" content="Выпуск 01 — HitmanGame.Ru: семь страниц из снимков Wayback Machine за 2009, 2010, 2011 и 2017 годы.">
   <meta property="og:image" content="https://artifact-theta-two.vercel.app/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Артефакт: архив восстановленных сайтов">
-  <meta name="twitter:description" content="Четыре версии HitmanGame.Ru из снимков Wayback Machine: 2009, 2010, 2011 и 2017.">
+  <meta name="twitter:description" content="Выпуск 01 — HitmanGame.Ru: семь страниц из снимков Wayback Machine за 2009, 2010, 2011 и 2017 годы.">
   <meta name="twitter:image" content="https://artifact-theta-two.vercel.app/assets/og.jpg">
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <a class="skip-link" href="#issue-01">Перейти к содержанию</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="Артефакт, на главную">
-        <span class="brand__mark" aria-hidden="true">А</span>
-        <span class="brand__name">Артефакт</span>
+  <main class="triptych" id="main">
+    <article class="col issue" id="issue-01" tabindex="-1" aria-labelledby="issue-title">
+      <header class="col__bar">
+        <a class="brand" href="./" aria-label="Артефакт, на главную">
+          <span class="brand__name">Артефакт</span><span class="brand__dot" aria-hidden="true">.</span>
+        </a>
+        <span class="col__meta">выпуск 01 / 03</span>
+      </header>
+
+      <div class="issue__head">
+        <p class="kicker rise" style="--d:60ms">
+          <span class="kicker__tag">Выпуск 01</span>
+          <span>Фанатский сайт о серии Hitman</span>
+        </p>
+        <h1 id="issue-title" class="rise" style="--d:120ms">HitmanGame.Ru</h1>
+        <p class="issue__lead rise" style="--d:190ms">Новости, статьи, галереи и форум о серии Hitman. В архиве — семь страниц из публичных снимков Wayback Machine за 2009, 2010, 2011 и 2017 годы.</p>
+        <div class="issue__actions rise" style="--d:250ms">
+          <a class="btn" href="hitmangame/2017/">Открыть 2017 <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="link-more" href="#versions">Все версии <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <a class="exhibit rise" href="hitmangame/2017/?page=forum" style="--d:300ms" aria-label="Открыть форум HitmanGame.Ru 2017 года в просмотрщике">
+        <span class="exhibit__bar">
+          <span class="exhibit__url">hitmangame.ru/forum</span>
+          <span>снимок 30.05.2017</span>
+        </span>
+        <span class="exhibit__shot">
+          <img src="assets/shots/hero-2017.webp" width="1200" height="900" fetchpriority="high" alt="Форум HitmanGame.Ru в дизайне 2017 года: тёмная шапка с силуэтом Агента 47 и списком разделов">
+        </span>
       </a>
-      <nav class="site-nav" aria-label="Основная навигация">
-        <div class="site-nav__links">
-          <a class="site-nav__link" href="#collection">Коллекция</a>
-          <a class="site-nav__link" href="#about">О проекте</a>
-        </div>
-        <a class="btn btn--primary btn--sm" href="hitmangame/2017/">Открыть 2017 <span class="btn__arrow" aria-hidden="true">→</span></a>
-      </nav>
-    </div>
-  </header>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow rise" style="--d:40ms">
-            <span class="eyebrow__tag">Выпуск 01</span>
-            <span>HitmanGame.Ru · 2009–2017</span>
-          </p>
-          <h1 id="hero-title" class="rise" style="--d:120ms">Сайты, какими их <em>сохранил</em> веб-архив</h1>
-          <p class="hero__lead rise" style="--d:210ms">Артефакт собирает сайты, восстановленные из снимков Wayback Machine. Первый выпуск: фанатский сайт о серии Hitman, четыре версии с 2009 по 2017 год со своей вёрсткой, текстами и ссылками.</p>
-          <div class="hero__actions rise" style="--d:300ms">
-            <a class="btn btn--primary" href="hitmangame/2017/">Открыть 2017 <span class="btn__arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="#collection">Смотреть версии</a>
-          </div>
-          <dl class="facts rise" style="--d:380ms">
-            <div class="facts__item">
-              <dt>Версии</dt>
-              <dd>2009 · 2010 · 2011 · 2017</dd>
-            </div>
-            <div class="facts__item">
-              <dt>Сохранено страниц</dt>
-              <dd>7</dd>
-            </div>
-            <div class="facts__item">
-              <dt>Источник</dt>
-              <dd>Wayback Machine</dd>
-            </div>
-          </dl>
+      <section class="versions" id="versions" aria-labelledby="versions-title">
+        <div class="sec-row">
+          <h2 id="versions-title">Версии</h2>
+          <span class="sec-row__count">04</span>
         </div>
-
-        <div class="hero__visual rise" style="--d:260ms">
-          <a class="specimen" href="hitmangame/2017/" aria-label="Открыть версию HitmanGame.Ru 2017 года">
-            <span class="specimen__inner">
-              <span class="specimen__bar">
-                <span class="specimen__url">hitmangame.ru/forum</span>
-                <span>снимок 30.05.2017</span>
+        <ol class="ver-list">
+          <li>
+            <a class="ver" href="hitmangame/2009/">
+              <span class="ver__year">2009</span>
+              <span class="ver__thumb"><img src="assets/shots/2009.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Главная страница HitmanGame.Ru 2009 года с боковым меню, опросами и чатом"></span>
+              <span class="ver__body">
+                <span class="ver__name">Табличная вёрстка на Ucoz</span>
+                <span class="ver__meta">главная · 1 страница · 21.01.2009</span>
               </span>
-              <span class="specimen__shot">
-                <img src="assets/shots/hero-2017.webp" width="1200" height="900" alt="Форум HitmanGame.Ru в дизайне 2017 года: тёмная шапка с силуэтом Агента 47 и списком разделов">
+              <span class="ver__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="ver" href="hitmangame/2010/">
+              <span class="ver__year">2010</span>
+              <span class="ver__thumb"><img src="assets/shots/2010.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Форум HitmanGame.Ru 2010 года с логотипом форума, разделами серии Hitman и статистикой"></span>
+              <span class="ver__body">
+                <span class="ver__name">Форум на Ucoz</span>
+                <span class="ver__meta">форум · 1 страница · 23.03.2010</span>
               </span>
-            </span>
-            <span class="specimen__tag">
-              <span class="specimen__tag-small">Выпуск 01</span>
-              <strong>HitmanGame.Ru</strong>
-              <em>Открыть версию 2017 →</em>
-            </span>
-          </a>
+              <span class="ver__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="ver" href="hitmangame/2011/">
+              <span class="ver__year">2011</span>
+              <span class="ver__thumb"><img src="assets/shots/2011.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Главная страница HitmanGame.Ru 2011 года с шапкой Hitman: Absolution"></span>
+              <span class="ver__body">
+                <span class="ver__name">Шапка с Hitman: Absolution</span>
+                <span class="ver__meta">сайт и форум · 2 страницы · 24.09.2011</span>
+              </span>
+              <span class="ver__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="ver" href="hitmangame/2017/">
+              <span class="ver__year">2017</span>
+              <span class="ver__thumb"><img src="assets/shots/2017.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Главная страница HitmanGame.Ru 2017 года с тёмным журнальным дизайном"></span>
+              <span class="ver__body">
+                <span class="ver__name">Тёмный журнальный дизайн</span>
+                <span class="ver__meta">сайт, форум и тема · 3 страницы · 17.06.2017</span>
+              </span>
+              <span class="ver__arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title">Как это устроено</h2>
+        <p>Каждая версия открывается в просмотрщике: год и страницу можно переключить на месте, а оригинальный снимок — открыть в Wayback Machine. Стили, изображения, скрипты и тексты остались такими, какими их сохранил архив.</p>
+      </section>
+
+      <footer class="col__foot issue__foot">
+        <div class="foot__links">
+          <a href="https://github.com/nightrunner91/artifact" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://web.archive.org/web/*/hitmangame.ru/*" target="_blank" rel="noopener">Снимки в Wayback <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="foot__legal">© 2026 Артефакт. Снимки страниц — Wayback Machine (Internet Archive). HitmanGame.Ru — фанатский сайт, права на материалы принадлежат авторам.</p>
+      </footer>
+    </article>
+
+    <aside class="col slot slot--paper" aria-labelledby="slot-2-title">
+      <header class="col__bar">
+        <span class="col__label">Выпуск 02</span>
+        <span class="col__meta">свободно</span>
+      </header>
+      <div class="slot__frame rise" style="--d:180ms">
+        <span class="slot__num" aria-hidden="true">02</span>
+        <div class="slot__copy">
+          <h2 id="slot-2-title">Свободный слот</h2>
+          <p>Здесь появится следующий сайт, восстановленный из веб-архива.</p>
         </div>
       </div>
-    </section>
+      <footer class="col__foot slot__foot">
+        <span>Артефакт</span>
+        <span>02 / 03</span>
+      </footer>
+    </aside>
 
-    <section class="collection" id="collection" aria-labelledby="collection-title">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-head__main">
-            <p class="eyebrow">Коллекция · выпуск 01</p>
-            <h2 id="collection-title">Четыре версии HitmanGame.Ru</h2>
-          </div>
-          <div class="sec-head__aside">
-            <p>Фанатский сайт о серии Hitman: новости, статьи, галереи и форум. В архиве главные страницы и форум четырёх периодов: от табличной вёрстки на Ucoz до тёмного дизайна с крупными обложками.</p>
-          </div>
-        </div>
-
-        <div class="tiles">
-          <a class="tile" href="hitmangame/2009/" aria-label="Открыть версию HitmanGame.Ru 2009 года">
-            <div class="tile__head">
-              <span class="tile__year">2009</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="tile__shot">
-              <img src="assets/shots/2009.webp" width="1000" height="750" loading="lazy" alt="Главная страница HitmanGame.Ru 2009 года с боковым меню, опросами и чатом">
-            </div>
-            <div class="tile__body">
-              <h3>Табличная вёрстка на Ucoz</h3>
-              <p>Тёмный форум с боковым меню, опросами, мини-чатом и лентой новостей. Сохранена главная страница 2009 года.</p>
-              <div class="tile__meta">
-                <span>1 страница</span>
-                <span>снимок 21.01.2009</span>
-              </div>
-            </div>
-          </a>
-
-
-          <a class="tile" href="hitmangame/2010/" aria-label="Открыть версию форума HitmanGame.Ru 2010 года">
-            <div class="tile__head">
-              <span class="tile__year">2010</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="tile__shot">
-              <img src="assets/shots/2010.webp" width="1000" height="750" loading="lazy" alt="Форум HitmanGame.Ru 2010 года с логотипом форума, разделами серии Hitman и статистикой">
-            </div>
-            <div class="tile__body">
-              <h3>Форум на Ucoz</h3>
-              <p>Тёмный табличный форум с логотипом на шапке, разделами серии Hitman, статистикой, днями рождения и мини-чатом. Сохранена главная страница форума.</p>
-              <div class="tile__meta">
-                <span>1 страница</span>
-                <span>снимок 23.03.2010</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="tile" href="hitmangame/2011/" aria-label="Открыть версию HitmanGame.Ru 2011 года">
-            <div class="tile__head">
-              <span class="tile__year">2011</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="tile__shot">
-              <img src="assets/shots/2011.webp" width="1000" height="750" loading="lazy" alt="Главная страница HitmanGame.Ru 2011 года с шапкой Hitman: Absolution">
-            </div>
-            <div class="tile__body">
-              <h3>Шапка с Hitman: Absolution</h3>
-              <p>Тёмный дизайн с крупной шапкой, боковыми рубриками и форумом. Сохранены главная страница и список разделов форума.</p>
-              <div class="tile__meta">
-                <span>2 страницы</span>
-                <span>снимок 24.09.2011</span>
-              </div>
-            </div>
-          </a>
-
-          <a class="tile" href="hitmangame/2017/" aria-label="Открыть версию HitmanGame.Ru 2017 года">
-            <div class="tile__head">
-              <span class="tile__year">2017</span>
-              <span class="tile__arrow" aria-hidden="true">↗</span>
-            </div>
-            <div class="tile__shot">
-              <img src="assets/shots/2017.webp" width="1000" height="750" loading="lazy" alt="Главная страница HitmanGame.Ru 2017 года с тёмным журнальным дизайном">
-            </div>
-            <div class="tile__body">
-              <h3>Тёмный журнальный дизайн</h3>
-              <p>Крупные обложки новостей, форум с разделами и тема о Hitman: Blood Money. Самый поздний снимок сайта в коллекции.</p>
-              <div class="tile__meta">
-                <span>3 страницы</span>
-                <span>снимок 17.06.2017</span>
-              </div>
-            </div>
-          </a>
+    <aside class="col slot slot--ink" aria-labelledby="slot-3-title">
+      <header class="col__bar">
+        <span class="col__label">Выпуск 03</span>
+        <span class="col__meta">свободно</span>
+      </header>
+      <div class="slot__frame rise" style="--d:260ms">
+        <span class="slot__num" aria-hidden="true">03</span>
+        <div class="slot__copy">
+          <h2 id="slot-3-title">Свободный слот</h2>
+          <p>Место для третьего сайта коллекции.</p>
         </div>
       </div>
-
-      <div class="years" aria-label="Годы версий HitmanGame.Ru">
-        <div class="wrap years__row">
-          <div class="years__item">
-            <span class="years__num">2009</span>
-            <span class="years__label">Ucoz</span>
-          </div>
-          <div class="years__item">
-            <span class="years__num">2010</span>
-            <span class="years__label">Форум Ucoz</span>
-          </div>
-          <div class="years__item">
-            <span class="years__num">2011</span>
-            <span class="years__label">Absolution</span>
-          </div>
-          <div class="years__item">
-            <span class="years__num">2017</span>
-            <span class="years__label">Тёмный дизайн</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about__grid">
-        <div class="about__intro">
-          <p class="eyebrow">О проекте</p>
-          <h2 id="about-title">Что хранит архив</h2>
-          <p>Артефакт собирает сайты, которые уже трудно найти вживую. Каждая версия восстановлена из публичных снимков Internet Archive и лежит локально: её можно открыть целиком, переключить год или страницу и вернуться к коллекции.</p>
-          <p>Первый выпуск: HitmanGame.Ru. Следующие два сайта добавятся в коллекцию позже.</p>
-        </div>
-
-        <div class="notes">
-          <div class="note">
-            <span class="note__num" aria-hidden="true">01</span>
-            <div>
-              <h3>Снимки Wayback Machine</h3>
-              <p>Страницы взяты из публичных снимков Internet Archive за 2009, 2010, 2011 и 2017 годы. Даты снимков указаны на плитках и в просмотрщике.</p>
-            </div>
-          </div>
-          <div class="note">
-            <span class="note__num" aria-hidden="true">02</span>
-            <div>
-              <h3>Оригинальная вёрстка</h3>
-              <p>Стили, изображения, скрипты и тексты остались на месте. Старый дизайн открывается как есть, без перерисовки под современные экраны.</p>
-            </div>
-          </div>
-          <div class="note">
-            <span class="note__num" aria-hidden="true">03</span>
-            <div>
-              <h3>Переход по годам</h3>
-              <p>Внутри версии можно переключить год или страницу снимка. Ссылки ведут обратно в коллекцию и на исходный снимок в веб-архиве.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <footer class="col__foot slot__foot">
+        <span>Артефакт</span>
+        <span>03 / 03</span>
+      </footer>
+    </aside>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <p class="footer__word">Артефакт<span>.</span></p>
-          <p class="footer__tagline">Коллекция сайтов, восстановленных из снимков веб-архива. Выпуск 01: HitmanGame.Ru, 2009–2017.</p>
-        </div>
-        <div class="footer__cols">
-          <div class="footer__col">
-            <h3>Версии</h3>
-            <ul>
-              <li><a class="footer__link" href="hitmangame/2009/">2009 · Ucoz <span class="u" aria-hidden="true">↗</span></a></li>
-              <li><a class="footer__link" href="hitmangame/2010/">2010 · Форум <span class="u" aria-hidden="true">↗</span></a></li>
-              <li><a class="footer__link" href="hitmangame/2011/">2011 · Absolution <span class="u" aria-hidden="true">↗</span></a></li>
-              <li><a class="footer__link" href="hitmangame/2017/">2017 · Тёмный дизайн <span class="u" aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h3>Проект</h3>
-            <ul>
-              <li><a class="footer__link" href="#collection">Коллекция</a></li>
-              <li><a class="footer__link" href="#about">О проекте</a></li>
-              <li><a class="footer__link" href="https://github.com/nightrunner91/artifact" target="_blank" rel="noopener">GitHub <span class="u" aria-hidden="true">↗</span></a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <p class="footer__copy">© 2026 Артефакт</p>
-        <p>Снимки страниц: Wayback Machine (Internet Archive). HitmanGame.Ru: фанатский сайт, права на его материалы принадлежат авторам.</p>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
