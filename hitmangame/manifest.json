@@ -1,0 +1,50 @@
+{
+  "id": "hitmangame",
+  "title": "HitmanGame.Ru",
+  "originalUrl": "http://hitmangame.ru/",
+  "created": "2016",
+  "pages": [
+    {
+      "file": "forum-main.html",
+      "title": "Форум — главная",
+      "url": "http://hitmangame.ru/forum/index.html",
+      "snapshot": "20170530010332",
+      "restored": "2026-12-18"
+    },
+    {
+      "file": "forum-2011.html",
+      "title": "Форум — главная (2011)",
+      "url": "http://hitmangame.ru/forum/",
+      "snapshot": "20110918130840",
+      "restored": "2026-12-18"
+    },
+    {
+      "file": "index.html",
+      "title": "Форум — Hitman: Blood Money",
+      "url": "http://hitmangame.ru/forum/18.html",
+      "snapshot": "20170601125956",
+      "restored": "2026-12-18"
+    },
+    {
+      "file": "site-main.html",
+      "title": "Сайт — главная",
+      "url": "http://hitmangame.ru/",
+      "snapshot": "20170617043224",
+      "restored": "2026-12-18"
+    },
+    {
+      "file": "site-2009.html",
+      "title": "Сайт — главная (2009)",
+      "url": "http://hitmangame.ru/",
+      "snapshot": "20090121125233",
+      "restored": "2026-12-18"
+    },
+    {
+      "file": "site-2011.html",
+      "title": "Сайт — главная (2011)",
+      "url": "http://hitmangame.ru/",
+      "snapshot": "20110924232813",
+      "restored": "2026-12-18"
+    }
+  ]
+}

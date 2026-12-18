@@ -1,0 +1,515 @@
+* {margin:0; padding:0;}
+body {background: #000; color:#8c8c8c; line-height:15px; font-size:12px; font-family:Verdana, Geneva, sans-serif;}
+td {font-size:12px;}
+h1, h2, h3, h4, h5, h6 {margin-bottom:10px; color:#5a5a5a; font-weight:normal; font-family:Verdana, Geneva, sans-serif;}
+h1 {font-size:19px;}
+h2 {font-size:17px;}
+h3 {font-size:15px;}
+h4 {font-size:13px; margin-bottom:7px;}
+h5 {font-size:12px; font-weight:bold; margin-bottom:5px;}
+h6 {font-size:12px; font-weight:bold; margin-bottom:5px;}
+a:link, a:active, a:visited {text-decoration:none; color:#b7b7b7;}
+a:hover {text-decoration:none; color:#cc1414;}
+/*
+input[type="button"], input[type="submit"] {padding:3px; border:1px solid #000; color:#b2b2b2; background:url(../res/button.gif) repeat-x top center #2b2b2b; border-radius:3px; -moz-border-radius:3px; -webkit-border-radius:3px;}
+input[type="button"]:hover, input[type="submit"]:hover {background:url(../res/button_.gif) repeat-x top center #333333;}
+*/
+img {border:0;}
+ul {list-style: url(../res/ul_1.gif); padding-left:20px;}
+li {margin:2px 0 0 0;}
+.clear {clear:both; height:0; font-size:1px; line-height:0px;}
+.eBlock {font-size:12px;}
+.replaceBody, .replaceTable {text-align:center; vertical-align:middle; margin:0 auto; font-size:13px;}
+.replaceTable {padding:30px; background:#171717; border:10px solid #141414;}
+
+/* Main */
+
+#wrapper {width:1000px; margin:0 auto; text-align:left;}
+#wrapper table {border-collapse:separate; border-spacing:0; vertical-align:top;}
+#wrapper td {vertical-align:top;}
+#header {width:100%; height:240px; vertical-align:bottom !important;}
+#header p {DISPLAY:NONE; width:210px; font-style:italic; font-size:12px; font-family:Century Gothic, Verdana, sans-serif; color:#ececec; text-shadow: 0 0 6px #000, 0 0 6px #000, 0 0 6px #000, 0 0 6px #000;}
+#header3d {margin:0 auto; width:930px; height:240px; overflow:hidden;}
+#center {width:670px; height:100%; background: #121212;}
+.cont {width:655px; padding:15px; background: #1e1e1e; box-shadow:inset 0 0 20px #0a0a0a; -moz-box-shadow:inset 0 0 20px #0a0a0a; -webkit-box-shadow:inset 0 0 20px #0a0a0a;}
+.contInf {width:635px; height:34px; padding:9px 20px; background: url(../res/center_inf.jpg) no-repeat top center #000; font-size:11px;}
+#footer {width:1000px; margin:0 auto; padding-top:10px; background:url(../res/menu_top_bg.jpg) no-repeat center -40px;}
+.left, .right {width:163px; height:100%; vertical-align:top; border-right:1px solid #494949; border-left:1px solid #494949; background:url(../res/menu_side_bg.gif) repeat-y top center #151515;}
+
+/* Search */
+
+#headerSearch {position:absolute; float:left; top:200px; }
+.searchfrm {float:left; width:160px; text-align:left; -moz-box-shadow:7px 0 8px #000; -webkit-box-shadow:7px 0 8px #000; box-shadow:7px 0 8px #000;} 
+.schqur {float:left; width:100px;} 
+.schbt {float:right; width:30px;} 
+.qurfld {width:133px; height:23px; padding:0 5px 0 27px; border:0; color:#747474; font-size:12px; line-height:10px; background:#1e1e1e; border:1px solid #3e3e3e; border-radius:2px; -moz-border-radius:2px; -webkit-border-radius:2px;}
+.searchfrm input[type="submit"] {cursor:pointer; float:right; position:relative; width:16px; height:16px; left:-137px; bottom:-5px; border:0; text-indent:-9999px; background:url(../res/header_search_btn.gif) no-repeat 0 0;}
+
+/* Social */
+
+#headerSoc {position:absolute; float:right; top:200px; margin-left:750px;}
+#socVk {background: url(../res/header_soc_vk.png) no-repeat 0 0;}
+#socYt {background: url(../res/header_soc_yt.png) no-repeat 0 0;}
+#socTw {background: url(../res/header_soc_tw.png) no-repeat 0 0;}
+#socSt {background: url(../res/header_soc_st.png) no-repeat 0 0;}
+#socRss {background: url(../res/header_soc_rss.png) no-repeat 0 0;}
+#socVk, #socYt, #socTw, #socSt, #socRss {text-indent:-99999px; display:block; margin-left:25px; float:left; width:24px; height:24px; color:#555; font-family:Century Gothic, Verdana, sans-serif; font-size:15px; font-weight:bold; line-height:1.9;}
+
+/* Menu Top */
+
+#hgLogo {clear:both; float:left; position:relative; text-align:center;}
+#hgLogo h1 {position:absolute; overflow:hidden; top:-90px; left:260px; width:482px; height:200px; background:url(../res/logo.png) no-repeat 0 0; text-indent: -9999em;}
+#hgLogo h1 a {margin: 0 auto; position:relative; overflow:hidden; display:block; width:275px; height:175px; z-index:9999;}
+#menuTop {clear:both; float:left; width:1000px; height:41px; background:url(../res/menu_top_bg.jpg) no-repeat center;
+border-top-right-radius:4px; border-top-left-radius:4px; 
+-moz-border-radius-topright:4px; -moz-border-radius-topleft:4px; 
+-webkit-border-top-right-radius:4px; -webkit-border-top-left-radius:4px;}
+#menuTop ul {list-style:none; float:left; position:relative; left:5px; top:-1px;}
+#menuTop ul li {float:left;}
+#menuTop ul li a {display:block; position:relative; height:41px; color:#fff; font-size:1.4em; text-indent:-9999em; z-index:9999;}
+#menuTop ul li.menuNews a {left:-10px; background: url(../res/menu_top_main.gif) no-repeat 0 0; width: 117px;}
+#menuTop ul li.menuForum a {background: url(../res/menu_top_forum.gif) no-repeat 0 0; width: 117px;}
+#menuTop ul li.menuAbout a {background: url(../res/menu_top_about.gif) no-repeat 0 0; width: 117px;}
+#menuTop ul li.menuLogo {height: 41px; width: 249px; position: relative; z-index: 1;}
+#menuTop ul li.menuFaq a {background: url(../res/menu_top_faq.gif) no-repeat 0 0; width: 117px;}
+#menuTop ul li.menuShop a {background: url(../res/menu_top_shop.gif) no-repeat 0 0; width: 117px;}
+#menuTop ul li.menuPlayer a {left:10px; background: url(../res/menu_top_player.gif) no-repeat 0 0; width: 117px;}
+#menuTop ul li.menuNews a:hover, #menuTop ul li.menuForum a:hover, #menuTop ul li.menuAbout a:hover, 
+#menuTop ul li.menuFaq a:hover, #menuTop ul li.menuShop a:hover, #menuTop ul li.menuPlayer a:hover {background-position: 0 -41px;}
+
+/* Menu Left */
+
+#menuLeft {width:163px; padding-bottom:20px;}
+#menuLeft a:link, #menuLeft a:active, #menuLeft a:visited {height:20px; padding:1px 0 1px 20px; border-bottom:1px dashed #252525; display:block; background:url(../res/menu_side_act.png) no-repeat left center; text-decoration:none; color:#b2b2b2;}
+#menuLeft a:hover {background:url(../res/menu_side_act_.png) no-repeat left center; text-decoration:none; color:#be1919;}
+#menuLeft h3, #menuLeft h2 {text-align:center; cursor:pointer; width:163px; height:30px; line-height:30px; margin:0; background:url('../res/menu_side.jpg') no-repeat right top; color:#a6a6a6; font-size:13px; font-family:Century Gothic, Verdana, sans-serif;}
+#menuLeft h3:hover {background:url('../res/menu_side.jpg') no-repeat right -30px; color:#dedede;}
+#menuLeft h2 {text-shadow:0 4px 4px #000; background:url('../res/menu_side.jpg') no-repeat right -30px; text-align:center; color:#dedede; font-size:15px; letter-spacing:3px;}
+#menuLeft ul {list-style:none;}
+#menuLeft li {color:#a1a1a1; margin:0 10px 0 8px;}
+#menuLeft li.b {font-weight:bold;}
+#menuLeft li.menulast a:link {border:0; height:18px; }
+#mlh1, #mlh2, #mlh3, #mlh4, #mlh5, #mlhs, #mlhm, #mlhew {padding:5px 0;}
+#mlh1 {background:url(../res/menu_side_h1.jpg) no-repeat right bottom #000;}
+#mlh2 {background:url(../res/menu_side_h2.jpg) no-repeat right bottom #000;}
+#mlh3 {background:url(../res/menu_side_h3.jpg) no-repeat right bottom #000;}
+#mlh4 {background:url(../res/menu_side_h4.jpg) no-repeat right bottom #000;}
+#mlh5 {background:url(../res/menu_side_h5.jpg) no-repeat right bottom #000;}
+#mlhs {background:url(../res/menu_side_hs.jpg) no-repeat right bottom #000;}
+#mlhm {background:url(../res/menu_side_hm.jpg) no-repeat right bottom #000;}
+#mlhew {background:url(../res/menu_side_hew.jpg) no-repeat right bottom #000;}
+
+/* Menu Blocks */
+
+.sideblock {width:163px; margin:0 0 20px 0; color:#898989; font-size:10px;}
+.sideblock a:link, .sideblock a:active, .sideblock a:visited {text-decoration:none; color:#898989;}
+.sideblock a:hover {text-decoration:none; color:#cecece;}
+.sideblock h3, .sideblock h4 {margin:0 0 10px 0; height:30px; line-height:30px; text-align:center; font-family:Century Gothic, Verdana, sans-serif; font-size:14px; color:#9e9e9e;}
+.sideblock h3 {background:url(../res/menu_side.jpg) no-repeat right -60px;}
+.sideblock h4 {background:url(../res/menu_side.jpg) no-repeat right top;}
+.sideblock ul {list-style: url(../res/ul_2.gif); font-size:10px; padding-left:20px;}
+.sideblock li {margin:2px 0 0 0;}
+.sideblock td {font-size:11px;}
+
+/* Comments */
+
+.comm {width:100%; border:1px solid #242424; margin-bottom:15px; padding:3px 12px 12px 12px; background:url(../res/comm_bg.gif) #121212 repeat-x top center;}
+.commName {float:left; margin:3px 15px 10px 0; color:#99999a; letter-spacing:1px; font-weight:bold; font-size:18px; font-family:Century Gothic, Verdana, sans-serif;}
+.commName a:link {color:#8c8c8c;}
+.commName a:active {color:#8c8c8c;}
+.commName a:visited {color:#8c8c8c;}
+.commName a:hover {color:#8c8c8c;}
+.commDate {float:left; margin-top:5px; color:#4e4e4e; font-size:10px;}
+.commAva {float:left; width:70px; margin-right:7px;}
+.commAnsw {float:right; vertical-align:bottom;}
+.commThmb {float:right; font-weight:bold; font-size:11px; font-family:century gothic, verdana, sans-serif; }
+.commThmb img {border:0; text-align:right;}
+.commSelector {text-align:center; margin:10px 0 25px 0;}
+.swchItem1, .swchItem {margin:0 2px; padding:2px; background:#171717; border:3px solid #141414;}
+.swchItem1:hover, .swchItem:hover {background:#1a1a1a; border:3px solid #171717;}
+.commSelector a:link, .commSelector a:visited, .commSelector a:active {color:#808080;}
+.commSelector a:hover {color:#999;}
+.commMsg img {max-width:400px; margin:10px 5px;}
+
+/* Categories */
+
+.catTitle {margin:0 0 20px 0; text-align:center;}
+.catTitle b {color:#999; line-height:30px; font-weight:bold; letter-spacing:1.5px; font-size:23px; font-family:Century Gothic, Verdana, sans-serif;}
+.catHr {width:610px; height:1px; margin:0 auto; background:url(../res/cat_hr.jpg) no-repeat 0 0;}
+.catBg {width:610px; margin:0 auto; background:url(../res/cat_bg.jpg) repeat-y top center; text-align:center;}
+.catBg a {font-size:13px; display:block; padding:10px;}
+.catBg a:hover {color:#ccc; text-shadow:0 0 10px #808080;}
+.catNumData {font-size:10px;}
+
+/* News */
+
+.newsFeed {float:left; width:200px;}
+.newsView {padding-bottom:15px; margin-bottom:40px; border-bottom:2px dashed #4d4d4d;}
+.newsTitle {line-height:20px; float:left; margin-bottom:15px; font-weight:bold; letter-spacing:0.5px; font-size:19px; font-family:Century Gothic, Verdana, sans-serif;}
+.newsTitle a {text-decoration:none; color:#b7b7b7;}
+.newsStats {text-align:center; float:right; background:#171717; font-size:10px; padding:5px; color:#666;}
+.newsStats img {margin:0 3px; border:0;}
+.newsStats a {text-decoration:none; color:#666;}
+.newsImg {clear:both; max-width:630px; text-align:center;}
+.newsImg img {max-width:630px; -width:550px; border:7px solid #171717;}
+.newsMsg {margin-top:15px; font-size:12px; font-family:Verdana, sans-serif;}
+.newsMsg iframe {margin:10px 0; text-align:center; margin-left:20px; -display:none;}
+.newsInf1, .newsInf2 {background:#171717; font-size:11px; margin-top:15px; padding:7px;}
+.newsInf1 {float:left;}
+.newsInf2 {text-align:right;}
+.newsMsg a:link, .newsMsg a:active, .newsMsg a:visited {text-decoration:underline; color:#b7b7b7;}
+.newsMsg a:hover {text-decoration:none; color:#cc1414;}
+
+/* Photo */
+
+#photoView {list-style:none; padding:0; margin-top:10px; width:635px;}
+#photoView li {float:left; margin:15px; width:130px; height:90px; position:relative; color:#000;}
+#photoView li img {-moz-box-shadow:0 0 10px #0e0e0e; -webkit-box-shadow:0 0 10px #0e0e0e; box-shadow:0 0 10px #0e0e0e;}
+#photoView li h3 {font: bold 11px Helvetica, Arial, sans-serif; padding:0; margin:0; color:#fff;}
+#photoView li span {display:none; font-size:10px; position:absolute; bottom:0; left:0; color:#999; padding:5px; background:url(../res/photo_capt.png) repeat; width:120px; line-height:1.2em;}
+#photoFull {text-align:center; background:#171717; padding:10px 10px 30px 10px; margin:0 7px;}
+#photoFull img {border:1px solid #1c1c1c;}
+#photoFull span {color:#4d4d4d; text-align:left;}
+#photoOther {text-align:center;}
+#photoNear {margin:15px 0 15px 60px;}
+#photoNear td {vertical-align:middle;}
+.photoActive {margin:0 10px; -moz-box-shadow:0 0 7px #731111; border:0 !important;}
+.otherPhoto {margin:0 10px; -moz-box-shadow:0 0 7px #000; border:0 !important;}
+.otherPhoto:hover {-moz-box-shadow:0 0 7px #731111;}
+
+#leftSwch {width:21px !important; height:31px !important; background:url(../res/scrollable.png) no-repeat 0 0 !important;}
+#leftSwch:hover {}
+#rightSwch {width:21px !important; height:31px !important; background:url(../res/scrollable.png) no-repeat -21px 0 !important;}
+#rightSwch:hover {}
+
+/* Articles - Full */
+
+.atcMsg {font-size:13px; line-height:18px; text-align:justify;}
+.atcInfTable td {padding:10px;}
+
+/* Profile */
+
+.prfInf, .prfStat, .prfCont, .prfSign {width:610px; margin-bottom:20px; padding:3px 10px 10px 10px; border:1px solid #121212; border-top:1px solid #555; font-family:century gothic, verdana, sans-serfi; font-size:13px; background:url(../res/prf_bg.gif) #121212 repeat-x top center; 
+border-top-right-radius:6px; border-top-left-radius:6px; 
+-moz-border-radius-topright:6px; -moz-border-radius-topleft:6px; 
+-webkit-border-top-right-radius:6px; -webkit-border-top-left-radius:6px;}
+.prfStat, .prfCont {width:280px; float:left;}
+.prfCont, .prfSign {clear:both;}
+.prfStat {margin-left:30px;}
+
+.prfTitleInf, .prfTitleCont, .prfTitleStat, .prfTitleSign {height:25px; padding-left:35px; margin-bottom:15px; font-size:15px; color:#787878; background:url(../res/prf_ico.png) no-repeat;}
+.prfTitleCont {background-position:0 -23px;}
+.prfTitleStat {background-position:0 -46px;}
+.prfTitleSign {background-position:0 -69px;}
+
+.prfInfAva1, .prfInfAva2, .prfInfAva3, .prfInfAva4, .prfInfAva5 {min-width:110px; float:left; margin-right:10px; text-align:center;}
+.prfInfAva1 img, .prfInfAva2 img, .prfInfAva3 img, .prfInfAva4 img, .prfInfAva5 img {margin-bottom:10px;}
+.prfInfAva1 img {max-width:150px; max-height:225px;}
+.prfInfAva2 img, .prfInfAva3 img, .prfInfAva4 img, .prfInfAva5 img {max-width:150px; max-height:225px;}
+
+.prfInfName {height:35px;}
+.prfNameGr1, .prfNameGr2, .prfNameGr3, .prfNameGr4, .prfNameGr5, .prfNameGr255 {float:left; height:40px; padding:0 15px 0 45px; border-right:1px solid #000;}
+.prfName1, .prfName2, .prfName3, .prfName4, .prfName5, .prfName255 {margin:4px 0; font-size:17px; font-weight:bold; letter-spacing:1px;}
+.prfNameTitle1, .prfNameTitle2, .prfNameTitle3, .prfNameTitle4, .prfNameTitle5, .prfNameTitle255 {font-size:11px; font-weight:bold; letter-spacing:0.5px;}
+.prfNameGr1, .prfNameGr2, .prfNameGr3, .prfNameGr4, .prfNameGr5, .prfNameGr255 {background:url(../res/prf_groups.jpg) no-repeat;}
+.prfNameGr2 {background-position:0 -40px;}
+.prfNameGr3 {background-position:0 -80px;}
+.prfNameGr4 {background-position:0 -120px;}
+.prfName2:first-letter, .prfNameTitle2 {color:#7ca942;}
+.prfName3:first-letter, .prfNameTitle3 {color:#c52d2d;}
+.prfName4:first-letter, .prfNameTitle4 {color:#de8d46;}
+
+.prfInfRank {float:left; padding-left:15px; height:40px; border-left:1px solid #282828; font-size:14px;}
+.prfInfRank img {margin-top:5px; height:13px;}
+.prfInfPers {margin-top:10px; float:left; font-size:12px; font-family:Verdana, Geneva, sans-serif;}
+.prfInfPers table {min-width:450px; border-collapse:separate; border-spacing:0;} 
+.prfInfPers td {max-width:200px; padding:5px; border-bottom:1px dashed #262626;}
+
+.prfCont table {width:275px;}
+.prfStat table {width:275px;}
+.prfCont td, .prfStat td {padding:5px 0; vertical-align:top; border-bottom:1px solid #1d1d1d;}
+
+.prfSig {width:595px; padding:7px; float:left; background:#1b1b1b; height:100%; line-height:17px; color:#676767; font-size:11px; font-family:Verdana, Geneva, sans-serif;}
+.prfChange {font-weight:bold; text-align:center; margin-bottom:20px;}
+
+/* Other */
+
+#entreg {width:630px; z-index:999999; top:-5px; font-size:11px; font-family:century gothic, sans-serif; margin:0 0 40px 0;}
+.entreg1 {float:left; position:relative;}
+.entreg2 {float:right; position:relative; color:#6b6b6b; font-size:12px;}
+.modpanelview {margin:6px 0;}
+
+/* Forum */
+
+#forumBody {background:url(../res/forum/head/head_01.jpg) no-repeat top left #000;}
+.forumInfTd fieldset {width:160px; margin-right:30px; padding:15px 20px; border:1px solid #2f2f2f; background:#121212; border-radius:5px; -moz-border-radius:5px; -webkit-border-radius:5px;}
+.forumInfTd span {font-size:11px;}
+#forumLinksl {width:55px; height:1px; background:url(../res/forum/hr_l.gif) no-repeat center left;}
+#forumLinksc {padding:0 10px; font-size:11px; text-shadow:0 0 3px #000; -moz-text-shadow:0 0 3px #000; -webkit-text-shadow:0 0 3px #000;}
+#forumLinksr {float:left; width:auto; height:1px; background:url(../res/forum/hr_r.gif) no-repeat center right #585858;}
+
+
+/* Forum - Message */
+
+.forumMsg {width:100%; margin-bottom:10px; background:#1e1e1e; border:1px solid #2c2c2c; color:#8c8c8c; font-family:Verdana;}
+.forumMsg table, .forumMsg tr, .forumMsg td {border:0; border-collapse:separate; border-spacing:0;}
+.forumMsgTop {padding:0 5px; height:23px; border-bottom:1px solid #242424; background:url(../res/prf_bg.gif) #1d1d1d repeat-x bottom center; text-align:left; font-size:10px; color:#4e4e4e;}
+.forumMsgLeft1, .forumMsgLeft2 {width:150px; padding:5px 10px; vertical-align:top; background:#121212; border-right:1px solid #1e1e1e;}
+.forumMsgLeft2 {vertical-align:bottom;}
+.forumMsgRight {padding:10px; vertical-align:top; font-size:13px;}
+.forumMsgRight ul {list-style-type: disc; margin-left:13px;}
+.forumMsgRight p {margin:10px 0 10px 0;}
+.forumMsgRight img {max-width:600px;}
+.forumMsgRight hr {clear:both; width:250px; height:1px; background-color:#484848; margin:15px 0 7px 0; border:0; }
+.clear {clear:both;}
+
+.forumName {margin-top:5px; font-family:Century Gothic; height:40px;}
+.forumName a:link {color:#8c8c8c;}
+.forumName a:active {color:#8c8c8c;}
+.forumName a:visited {color:#8c8c8c;}
+.forumName a:hover {color:#8c8c8c;}
+.forumName1 a, .forumName2 a, .forumName3 a, .forumName4 a, .forumName5 a, .forumName255 a {margin-bottom:5px; padding:0; float:left; font-size:18px; font-weight:bold; letter-spacing:1px;}
+.forumNameTitle, .forumNameTitle1, .forumNameTitle2, .forumNameTitle3, .forumNameTitle4, .forumNameTitle5, .forumNameTitle255 {clear:both; margin-top:5px; font-size:11px; font-weight:bold; letter-spacing:1px;}
+.forumName2 a:first-letter, .forumNameTitle2 {color:#7ca942;}
+.forumName3 a:first-letter, .forumNameTitle3 {color:#c52d2d;}
+.forumName4 a:first-letter, .forumNameTitle4 {color:#de8d46;}
+
+.forumAva {margin:10px 0 15px 0;}
+.forumAva1, .forumAva255 {max-width:150px; max-height:225px;}
+.forumAva2, .forumAva3, .forumAva4 {max-width:150px; max-height:225px;}
+
+.forumMsgInfo {font-size:11px; line-height:16px;}
+.forumMsgStatus {vertical-align:bottom; font-size:12px;}
+.forumMsgSign {line-height:17px; color:#676767; font-size:11px;}
+.forumMsgBut {vertical-align:bottom;}
+.forumMsgEdited {float:right; color:#5d5d5d;}
+
+.statusBlock {padding-top:3px;}
+.statusOnline {color:#8fcd83;}
+.statusOffline {color:#a8a8a8;}
+
+.quoteMessage, .codeMessage {background: #252525; width:60%; color:#878787; font-style:italic; font-size: 11px; border: 1px solid #191919!important; padding: 5px; margin: 0 0 0 15px; }
+.bbQuoteName, .bbCodeName {width:60%; color:#5e5e5e; background: #191919; padding:5px; margin:15px 0 0 15px; font-size: 11px !important;}
+
+.posttdMessage img {max-width:400px; max-height:400px;}
+
+.forumPostInfo, .forumPostAlert {min-height:50px; margin:5px 0 10px 0; padding:10px 0 10px 15px;}
+.forumPostInfo {color:#48aded; background:url(../res/forum/forum_info.gif) repeat-x top center #005383;}
+.forumPostAlert {color:#ed4848; background:url(../res/forum/forum_alert.gif) repeat-x top center #830000;}
+.forumPostInfo img, .forumPostAlert img {float:left; margin-right:10px; }
+.forumPostInfo b, .forumPostAlert b {display:block; font-size:16px; font-family:century gothic, verdana, sans-serif;}
+
+.uSpoilerButton {background:#202020;border:1px solid #4a4a4a;color:#858585;font-family:Verdana;font-size:10px;vertical-align:middle;padding:2px;}
+.uSpoilerText {border-top: 0; text-align: justify; padding: 1px;}
+
+
+/* Comments Form Style */
+.commTable {border:1px solid #4D4D56;background:#2d2d2d;}
+.commTd1 {color:#4D4D56;font-weight:bold;padding-left:5px;}
+.commTd2 {padding-bottom:2px;}
+.commFl {width:100%;color:#636363;background:#121212;border:1px solid #4D4D56;}
+.smiles {border:1px solid #4D4D56;background:#121212;}
+.commReg {padding: 10 0 10 0px; text-align:center;}
+.commError {color:#FF0000;}
+.securityCode {color:#636363;background:#121212;border:1px solid #4D4D56;}
+
+/* Poll styles */
+.answer {line-height:1.5; font-size:8pt;}
+.pollBut {line-height:1.5; width:110px;}
+
+.pollBody {padding:7px; margin:0px; line-height:2; background:#000000}
+.textResults {background:#FFFFFF}
+.textResultsTd {background:#700000}
+
+.pollNow {background:#FFFFFF}
+.pollNowTd {background:#700000}
+
+.totalVotesTable {background:#FFFFFF}
+.totalVotesTd {background:#700000}
+
+/* Login Form */
+.forRegTd {height:30px;}
+.forRegLink {font-size:7pt;}
+.loginError {color:#FF0000;}
+.logButton {font-size:7pt;background: #202020;color:#848484;border:1px solid #4a4a4a;}
+
+/* User Group Marks */
+a.groupModer:link,a.groupModer:visited,a.groupModer:hover {font-weight:bold; color:#c52d2d;}
+a.groupAdmin:link,a.groupAdmin:visited,a.groupAdmin:hover {font-weight:bold; color:#de8d46;}
+a.groupVerify:link,a.groupVerify:visited,a.groupVerify:hover {font-weight:bold; color:#7ca942;}
+
+/* Other Styles */
+.replaceTable {text-align:center !important;background:#2d2d2d;height:100px;width:300px;border:1px solid #4D4D56;}
+.replaceBody {background:#000000;}
+li.fastHelp {margin: 0; padding: 0 0 0 13px; background: url('../ext/src.ucoz.ru/t/731/28.gif') no-repeat 0px 0px; margin-bottom: .6em;}
+.noEntriesOnMain {text-align:justify;color:#E2B4B4;}
+.funcBlock {padding-top:5px; padding-right:3px;}
+.legendTd {font-size:7pt;}
+
+/* ===== forum Start ===== */
+
+/* General forum Table View */
+.gTable {font-family:verdana, sans-serif;color:#6a6a6a; text-align:left; vertical-align:middle;background:#000; padding:0 15px;font-size:11px;}
+.gTableTop {padding-left:85px; vertical-align:middle;letter-spacing:1; background: url('../res/forum/top.png') no-repeat top left #0d0d0d; border:0; color:#6b6b6b; height:44px; font-size:18px; font-family:century gothic, verdana, sans-serif; text-shadow: #000 0px 0px 3px;}
+.gTableSubTop {padding-left:5; background:#1b1b1b; color:#555555; height:20px; font-size:10px; padding-left:5px;}
+.gTableBody, .gTableBody1 {text-align:left; padding:2px; background:#1a1a1a; color:#6E6E6E}
+.gTableBody ul {list-style-type: disc; margin-left:13px;}
+.gTableBody ol {margin-left:20px;}
+.gTableBody p {margin:10px 0 10px 0;}
+.gTableBody1, .gTableBottom, .gTableLeft, .gTableError {vertical-align:top;padding:2px; background:#1a1a1a; color:#6E6E6E}
+.gTableRight {padding:2px; background:#151515; color:#6E6E6E}
+.legendBlock {text-align:left;margin:0 0 0 15px;color:#6a6a6a;}
+.pollAnswer {text-align:left;}
+.pollButtons {padding-top:7px;}
+.pollPos {padding-bottom:3px; text-align:left;}
+.pollAnsw {padding-bottom:3px; text-align:left;}
+.pollBar {text-align:right;}
+.pollResult {padding:0 7px;}
+.pollQuestion {font-size:13px;padding:0 0 7px 0;}
+.frmBtns {text-align:right;}
+.forumModerFuncs {text-align:right;}
+.forumMemNum {padding-left:15px;}
+.forumMemSwch {text-align:right;padding-right:15px;}
+.uTable {padding:0 15px; font-family:verdana, sans-serif;color:#6a6a6a; font-size:11px;}
+.gDivRight hr {background:#3d3d3d;}
+/* ------------------------ */
+
+/* forum Titles & other */
+.forum {font-weight:bold; font-size:14px;}
+.forumDescr,.forumModer {color:#585858; font-size:10px; text-shadow: 2px 2px 0 #000;}
+.forumViewed {font-size:9px;}
+a.forum:link, a.lastPostUserLink:link, a.forumLastPostLink:link, a.threadAuthorLink:link {text-decoration:none; color:#8d8d8d;}
+a.forum:visited, a.lastPostUserLink:visited, a.forumLastPostLink:visited, a.threadAuthorLink:visited {text-decoration:none; color:#8d8d8d;}
+a.forum:hover, a.lastPostUserLink:hover, a.forumLastPostLink:hover, a.threadAuthorLink:hover {text-decoration:none; color:#bababa;}
+a.forum:active, a.lastPostUserLink:active, a.forumLastPostLink:active, a.threadAuthorLink:active {text-decoration:none; color:#8d8d8d;}
+/* -------------------- */
+
+/* Forums Styles */
+.forumNameTd,.forumLastPostTd {text-shadow: 2px 2px 1px #000; color:#6b6b6b;padding-left:8px; background:#1a1a1a}
+td.forumNameTd:hover {background:#1d1d1d}
+.forumIcoTd,.forumThreadTd,.forumPostTd {text-align:center; color:#6b6b6b;padding:5px; background:#151515}
+.forumLastPostTd,.forumArchive {padding:4px;font-size:9px;}
+
+a.catLink:link, a.catLink:visited, a.catLink:active, a.catLink:hover {text-decoration:none; font-size:18px; font-family:century gothic, verdana, sans-serif; text-shadow: #000 0px 0px 3px;}
+a.catLink:link {color:#6b6b6b;}
+a.catLink:visited {color:#6b6b6b;}
+a.catLink:active {color:#6b6b6b;}
+a.catLink:hover {color:#909090;}
+
+.lastPostGuest,.lastPostUser,.threadAuthor {color:#6b6b6b; font-weight:bold}
+.archivedForum {font-size:7pt; color:#FF0000; font-weight:bold;}
+/* ------------- */
+
+/* forum Threads Style */
+.threadNametd,.threadAuthTd,.threadLastPostTd {font-size:13px;color:#6b6b6b;padding:3px 0 3px 8px; background:#1a1a1a}
+td.threadNametd:hover {background:#1d1d1d}
+.threadIcoTd,.threadPostTd,.threadViewTd {vertical-align:middle; text-align:center; color:#6b6b6b;padding:2px; background:#151515}
+.threadLastPostTd {padding:2px;font-size:7pt;}
+.threadDescr {color:#454545; font-size:10px;}
+.threadNoticeLink {padding:2px; font-weight:bold;}
+.threadsType {padding:2px;background:#AAAAAAheight:20px;font-weight:bold;font-size:7pt;color:#FFFFFF;padding-left:40px; }
+.threadsDetails {padding:2px;background:#AAAAAAheight:20px;color:#6E6E6E;}
+.forumOnlineBar {padding:2px;background:#AAAAAAheight:20px;color:#6E6E6E;}
+
+a.threadPinnedLink:link {font-weight:bold; text-decoration:none; color:#8d8d8d;}
+a.threadPinnedLink:visited {font-weight:bold; text-decoration:none; color:#8d8d8d;}
+a.threadPinnedLink:hover {font-weight:bold; text-decoration:none; color:#cfcfcf;}
+a.threadPinnedLink:active {font-weight:bold; text-decoration:none; color:#8d8d8d;}
+
+a.threadLink:link {text-decoration:none; color:#8d8d8d;}
+a.threadLink:visited {text-decoration:none; color:#8d8d8d;}
+a.threadLink:hover {text-decoration:none; color:#cfcfcf;}
+a.threadLink:active {text-decoration:none; color:#8d8d8d;}
+
+.postpSwithces {font-size:7pt;}
+.thDescr {font-weight:normal;}
+.threadFrmBlock {font-size:7pt;text-align:right;}
+/* ------------------- */
+
+/* forum Navigation Bar */
+.forumNamesBar {text-align:left;padding-left:20px; font-weight:bold; font-size:11px; color:#c8c8c8;}
+.forumBarKw {font-weight:normal;}
+a.forumBarA:link {text-decoration:none; color:#c8c8c8;}
+a.forumBarA:visited {text-decoration:none; color:#c8c8c8;}
+a.forumBarA:hover {text-decoration:none; color:#f1f1f1;}
+a.forumBarA:active {text-decoration:none; color:#c8c8c8;}
+/* -------------------- */
+
+/* forum Fast Navigation Blocks */
+.fastNav,.fastSearch,.fastLoginForm {color:#707070; padding:2px; background:#282828;border:1px solid #404040;font-size:12px;}
+/* ---------------------------- */
+
+/* forum Fast Navigation Menu */
+.fastNavMain {background:#EFEFEF;}
+.fastNavCat {background:#EFEFEF;}
+.fastNavCatA {background:#EFEFEF; color:#c44179}
+.fastNavForumA {color:#c44179}
+/* -------------------------- */
+
+/* forum Page switches */
+.switches {font-size:11px;margin:0 0 0 15px; color:#c3c3c3; padding:5px; border-spacing:1px;}
+.pagesInfo {font-size:11px;padding-right:10px;color:c3c3c3;}
+.switch {text-align:center;font-size:12px;background:#282828;width:15px;color:c3c3c3;}
+.switchActive {text-align:center;font-size:12px;background:#3a3a3a;font-weight:bold;color:#b7b7b7;width:15px;}
+a.switchDigit:link,a.switchBack:link,a.switchNext:link {text-decoration:none; color:#8d8d8d;}
+a.switchDigit:visited,a.switchBack:visited,a.switchNext:visited {text-decoration:none; color:#8d8d8d;}
+a.switchDigit:hover,a.switchBack:hover,a.switchNext:hover {text-decoration:none; color:#ececec;}
+a.switchDigit:active,a.switchBack:active,a.switchNext:active {text-decoration:none; color:#8d8d8d;}
+/* ------------------- */
+
+/* forum AllInOne Fast Add */
+.newThreadBlock {text-align:;background: #F9F9F9;border: 1px solid #B2B2B2;}
+.newPollBlock {background: #F9F9F9;border: 1px solid #B2B2B2;}
+.newThreadItem {padding: 0 0 0 8px; background: url('../ext/src.ucoz.ru/t/844/7.gif') no-repeat 0px 4px;}
+.newPollItem {padding: 0 0 0 8px; background: url('../ext/src.ucoz.ru/t/844/7.gif') no-repeat 0px 4px;}
+/* ----------------------- */
+
+/* forum Post Form */
+.codeButtons {margin:2px;cursor:pointer;}
+.codeCloseAll {font-size:7pt; color:#6E6E6E;font-weight:bold;background:#454545;border:1px solid #6E6E6E;color:#a0a0a0;}
+.postNameFl,.postDescrFl {padding:2px; background:#454545;border:1px solid #454545;width:843px!important; color:#a0a0a0;}
+.postPollFl,.postQuestionFl {padding:2px; background:#454545;border:1px solid #454545;width:843px!important; color:#a0a0a0;}
+.postResultFl {background:#454545;border:1px solid #6E6E6E;width:50px}
+.postAnswerFl {padding:2px; background:#454545;border:1px solid #454545;width:843px!important; color:#a0a0a0;}
+.postTextFl {margin:2px;padding:2px; background:#454545;border:1px solid #454545; width:843px!important; color:#a0a0a0; -moz-border-radius-topright: 4px; -khtml-border-radius-topright: 4px; -webkit-border-top-right-radius: 4px; border-top-right-radius: 4px; -moz-border-radius-topleft: 4px; -khtml-border-radius-topleft: 4px; -webkit-border-top-left-radius: 4px; border-top-left-radius: 4px; -moz-border-radius-bottomright: 4px; -khtml-border-radius-bottomright: 4px; -webkit-border-bottom-right-radius: 4px; border-bottom-right-radius: 4px; -moz-border-radius-bottomleft: 4px; -khtml-border-radius-bottomleft: 5px; -webkit-border-bottom-left-radius: 4px; border-bottom-left-radius: 4px;}
+.postUserFl {padding:2px; background:#454545;border:1px solid #454545; width:843px!important; color:#a0a0a0;}
+#frM60 {text-align:center;}
+.pollHelp {font-weight:normal;font-size:7pt;padding-top:3px;}
+.smilesPart {padding-top:5px;text-align:center}
+/* ----------------- */
+
+/* JQ */
+
+.scrollable {float:left; position:relative; overflow:hidden; width:550px; height:120px; margin-left:10px; background:#171717;}
+.scrollable .items {width:20000em; position:absolute; clear:both;}
+.items div {float:left; width:550px;}
+.scrollable img {cursor:pointer; float:left; margin:20px 5px 20px 21px; background:#8c8c8c; padding:2px; border:2px solid #000; width:100px; height:75px;}
+.scrollable img:hover {border:2px solid #000; position:relative; cursor:pointer; background:#8b1b1b;}
+.scrollable .active {border:2px solid #000; position:relative; cursor:default; background:#8b1b1b;}
+#image_wrap {width:550px; margin:15px 40px; padding:20px 0; text-align:center; background:#171717;}
+.image_wrap_link {cursor:pointer;}
+a.browse {border:0;background:url(../res/scrollable.png) no-repeat; display:block; width:21px; height:31px; float:left; margin:40px 10px; cursor:pointer; text-indent:-999999px;}
+a.right {border:0;background-position:-21px 0; margin-right:0px;}
+a.left {border:0;margin-left:0px;}
+a.disabled {visibility:hidden !important;} 
+
+.dropdown {width:230px; display:none; margin-left:198px; position:absolute; border:1px solid #141414; border-top:0; background:#242424;}
+.dropdown ul {list-style:none; padding:0;}
+.dropdown li {margin:0; border-top:1px solid #141414; border-bottom:1px solid #363636;}
+.dropdown li:hover {background:#111111;}
+.dropdown li a {display:block; padding:7px 18px;}
+.dropdown li a:link, #dropdown li a:active, #dropdown li a:visited {color:#898989;}
+.dropdown li a:hover {color:#cecece;}
+.tabsBg {margin-bottom:20px; border:1px solid #000; font-size:13px; background:url(tabs_bg.gif) #121212 repeat-x top center; 
+border-top-right-radius:6px; border-top-left-radius:6px; 
+-moz-border-radius-topright:6px; -moz-border-radius-topleft:6px; 
+-webkit-border-top-right-radius:6px; -webkit-border-top-left-radius:6px;}
+.tabs {list-style:none; padding:0; margin-left:10px;}
+.tabs li {margin:0;}
+.tabs a:link {width:91px; height:28px; float:left; margin:0; padding:3px 0; background:url(../res/tabs.gif) 0 -34px; color:#999; text-align:center; text-decoration:none; font-size:11px; font-family:century gothic, verdana, sans-serif;}
+.tabs a:hover {background-position: -91px -34px;}
+.tabs a.current {background-position: -182px -34px;}
+.tabs a.w1 {width:93px; background-position: 0 0;}
+.tabs a.w1:hover {width:93px; background-position: -93px 0;}
+.tabs a.w1.current {width:93px; background-position: -186px 0;}
+.panes div {padding:35px 15px 15px 15px; color:#808080;}
