@@ -878,3 +878,58 @@ hr { background: none; color: #0d0d0d; height: 1px; border: 0; border-top: 1px s
 .funcBlock {
   padding-right: 15px;
 }
+
+
+/* ===== 2010 forum stats: 2017-style red headings and rank stars ===== */
+.forumStats .gTableSubTop {
+  height: auto;
+  padding: 12px 10px;
+  text-align: center;
+  vertical-align: middle;
+  color: #920d0d;
+  font-family: "Century Gothic", "Trebuchet MS", sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: 0.4px;
+  text-shadow: 3px 3px 3px #000;
+}
+.forumStats .forumTopRow .forumTopTd {
+  background-repeat: no-repeat;
+  background-position: left center;
+}
+.forumStats .forumTop1 .forumTopTd {
+  background-image: url('../res/forum/forum_top_1.png');
+}
+.forumStats .forumTop2 .forumTopTd {
+  background-image: url('../res/forum/forum_top_2.png');
+}
+.forumStats .forumTop3 .forumTopTd {
+  background-image: url('../res/forum/forum_top_3.png');
+}
+.forumStats .forumTopNum {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  overflow: hidden;
+  text-indent: -9999px;
+  vertical-align: middle;
+}
+.forumStats tr.forumTop1 > td,
+.forumStats tr.forumTop1 > td a,
+.forumStats tr.forumTop1 > td span {
+  color: #b21313 !important;
+  font-weight: bold;
+}
+.forumStats tr.forumTop1 > td a {
+  font-size: 15px;
+}
+.forumStats tr.forumTop2 > td,
+.forumStats tr.forumTop3 > td,
+.forumStats tr.forumTop2 > td a,
+.forumStats tr.forumTop3 > td a,
+.forumStats tr.forumTop2 > td span,
+.forumStats tr.forumTop3 > td span {
+  color: #a6a6a6 !important;
+  font-weight: bold;
+}
