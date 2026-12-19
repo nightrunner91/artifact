@@ -12,11 +12,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
         <link rel="stylesheet" href="/assets/artifact.css" />
         <link rel="stylesheet" href="/assets/viewer.css" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var p=new URLSearchParams(location.search).get("page");if(p&&p!=="main")document.documentElement.classList.add("is-page-pending")}catch(e){}`,
+          }}
+        />
       </head>
       <body>{children}</body>
     </html>

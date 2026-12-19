@@ -38,34 +38,26 @@ export const sites: Site[] = [
     created: "2016",
     versions: [
       {
-        year: 2009,
-        title: "HitmanGame.Ru — 2009 · Артефакт",
+        year: 2010,
+        title: "HitmanGame.Ru — 2010 · Артефакт",
         description:
-          "Сохранённая главная страница HitmanGame.Ru 2009 года: табличная вёрстка на Ucoz, меню, опросы и чат. Снимок от 21 января 2009 года.",
+          "Сохранённые страницы HitmanGame.Ru 2010 года: главная с шапкой-логотипом, свежими новостями, меню разделов и опросом, а также форум с тёмным дизайном на Ucoz. Снимки от 6 и 23 марта 2010 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
-            file: "site-2009.html",
-            title: "HitmanGame.Ru — 2009 · Артефакт",
-            frameTitle: "Сохранённая главная страница HitmanGame.Ru за 2009 год",
-            direct: "страницу",
+            file: "site-2010.html",
+            title: "HitmanGame.Ru — 2010 · Артефакт",
+            frameTitle: "Сохранённая главная страница HitmanGame.Ru за 2010 год",
+            direct: "главную",
             original:
-              "https://web.archive.org/web/20090121125233/http://hitmangame.ru/",
+              "https://web.archive.org/web/20100306182528/http://hitmangame.ru/",
           },
-        ],
-      },
-      {
-        year: 2010,
-        title: "HitmanGame.Ru — 2010 · Артефакт",
-        description:
-          "Сохранённый форум HitmanGame.Ru 2010 года: тёмный дизайн на Ucoz, разделы серии Hitman, статистика и чат. Снимок от 23 марта 2010 года.",
-        pages: [
           {
-            id: "main",
+            id: "forum",
             label: "Форум",
             file: "forum-2010.html",
-            title: "HitmanGame.Ru — 2010 · Артефакт",
+            title: "Форум HitmanGame.Ru — 2010 · Артефакт",
             frameTitle: "Сохранённая страница форума HitmanGame.Ru за 2010 год",
             direct: "форум",
             original:
@@ -105,7 +97,7 @@ export const sites: Site[] = [
         year: 2017,
         title: "HitmanGame.Ru — 2017 · Артефакт",
         description:
-          "Сохранённые страницы HitmanGame.Ru 2017 года: главная с тёмным журнальным дизайном, форум и тема о Hitman: Blood Money. Снимки мая и июня 2017 года.",
+          "Сохранённые страницы HitmanGame.Ru 2017 года: главная с тёмным журнальным дизайном и форум. Снимки мая и июня 2017 года.",
         pages: [
           {
             id: "main",
@@ -126,18 +118,6 @@ export const sites: Site[] = [
             direct: "форум",
             original:
               "https://web.archive.org/web/20170530010332/http://hitmangame.ru/forum/index.html",
-          },
-          {
-            id: "thread",
-            label: "Тема",
-            hint: "Тема форума о Hitman: Blood Money",
-            file: "forum-topic.html",
-            title: "Тема форума Hitman: Blood Money — 2017 · Артефакт",
-            frameTitle:
-              "Сохранённая тема форума Hitman: Blood Money за 2017 год",
-            direct: "тему",
-            original:
-              "https://web.archive.org/web/20170601125956/http://hitmangame.ru/forum/18.html",
           },
         ],
       },

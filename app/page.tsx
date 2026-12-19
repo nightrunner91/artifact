@@ -5,10 +5,10 @@ const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: четыре версии сайта и форума за 2009, 2010, 2011 и 2017 годы.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru: семь страниц из снимков Wayback Machine за 2009, 2010, 2011 и 2017 годы.";
+  "Выпуск 01 — HitmanGame.Ru: шесть страниц из снимков Wayback Machine за 2010, 2011 и 2017 годы.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -75,9 +75,9 @@ export default function HomePage() {
               HitmanGame.Ru
             </h1>
             <p className="issue__lead rise" style={rise(190)}>
-              Новости, статьи, галереи и форум о серии Hitman. В архиве — семь
-              страниц из публичных снимков Wayback Machine за 2009, 2010, 2011 и
-              2017 годы.
+              Новости, статьи, галереи и форум о серии Hitman. В архиве — шесть
+              страниц из публичных снимков Wayback Machine за 2010, 2011 и 2017
+              годы.
             </p>
             <div className="issue__actions rise" style={rise(250)}>
               <a className="btn" href="/hitmangame/2017/">
@@ -120,33 +120,9 @@ export default function HomePage() {
           >
             <div className="sec-row">
               <h2 id="versions-title">Версии</h2>
-              <span className="sec-row__count">04</span>
+              <span className="sec-row__count">03</span>
             </div>
             <ol className="ver-list">
-              <li>
-                <a className="ver" href="/hitmangame/2009/">
-                  <span className="ver__year">2009</span>
-                  <span className="ver__thumb">
-                    <img
-                      src="/assets/shots/2009.webp"
-                      width={1000}
-                      height={750}
-                      loading="lazy"
-                      decoding="async"
-                      alt="Главная страница HitmanGame.Ru 2009 года с боковым меню, опросами и чатом"
-                    />
-                  </span>
-                  <span className="ver__body">
-                    <span className="ver__name">Табличная вёрстка на Ucoz</span>
-                    <span className="ver__meta">
-                      главная · 1 страница · 21.01.2009
-                    </span>
-                  </span>
-                  <span className="ver__arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              </li>
               <li>
                 <a className="ver" href="/hitmangame/2010/">
                   <span className="ver__year">2010</span>
@@ -157,13 +133,13 @@ export default function HomePage() {
                       height={750}
                       loading="lazy"
                       decoding="async"
-                      alt="Форум HitmanGame.Ru 2010 года с логотипом форума, разделами серии Hitman и статистикой"
+                      alt="Главная страница HitmanGame.Ru 2010 года с логотипом, меню разделов и лентой новостей"
                     />
                   </span>
                   <span className="ver__body">
-                    <span className="ver__name">Форум на Ucoz</span>
+                    <span className="ver__name">Тёмная главная с новостями</span>
                     <span className="ver__meta">
-                      форум · 1 страница · 23.03.2010
+                      сайт и форум · 2 страницы · 06.03.2010
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">
@@ -213,7 +189,7 @@ export default function HomePage() {
                   <span className="ver__body">
                     <span className="ver__name">Тёмный журнальный дизайн</span>
                     <span className="ver__meta">
-                      сайт, форум и тема · 3 страницы · 17.06.2017
+                      сайт и форум · 2 страницы · 17.06.2017
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">

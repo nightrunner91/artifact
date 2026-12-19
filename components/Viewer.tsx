@@ -9,9 +9,27 @@ const SCALE_KEY = "artifact-view-scale";
 
 type ScaleMode = "fit" | "actual";
 
+type FrameLayer = {
+  id: number;
+  key: string;
+  version: SiteVersion;
+  page: SnapshotPage;
+  loaded: boolean;
+};
+
 function currentPageFromUrl(): string {
   const params = new URLSearchParams(window.location.search);
   return params.get("page") || "main";
+}
+
+function versionFromUrl(site: Site): SiteVersion | undefined {
+  const segments = window.location.pathname.split("/").filter(Boolean);
+  if (segments[0] !== site.id) return undefined;
+  return site.versions.find((item) => String(item.year) === segments[1]);
+}
+
+function frameKey(version: SiteVersion, page: SnapshotPage): string {
+  return `${version.year}:${page.file}`;
 }
 
 export default function Viewer({
@@ -21,24 +39,39 @@ export default function Viewer({
   site: Site;
   version: SiteVersion;
 }) {
-  const pages = version.pages;
+  const [currentVersion, setCurrentVersion] = useState(version);
+  const [urlPageResolved, setUrlPageResolved] = useState(false);
+  const pages = currentVersion.pages;
   const mainPage = pages.find((page) => page.id === "main") ?? pages[0];
 
   const barRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLElement>(null);
-  const frameRef = useRef<HTMLIFrameElement>(null);
 
   const [activePageId, setActivePageId] = useState(mainPage.id);
   const [scaleMode, setScaleMode] = useState<ScaleMode>("fit");
   const [canScale, setCanScale] = useState(false);
 
-  const scaleModeRef = useRef<ScaleMode>("fit");
   const activePage =
     pages.find((page) => page.id === activePageId) ?? mainPage;
+  const activeKey = frameKey(currentVersion, activePage);
+
+  const nextLayerId = useRef(1);
+  const frameRefs = useRef(new Map<number, HTMLIFrameElement>());
+  const [layers, setLayers] = useState<FrameLayer[]>(() => [
+    {
+      id: 0,
+      key: frameKey(version, mainPage),
+      version,
+      page: mainPage,
+      loaded: true,
+    },
+  ]);
+
+  const scaleModeRef = useRef<ScaleMode>("fit");
 
   const findPage = useCallback(
-    (name: string): SnapshotPage | undefined =>
-      pages.find((page) => page.id === name),
+    (name: string, list: SnapshotPage[] = pages): SnapshotPage | undefined =>
+      list.find((page) => page.id === name),
     [pages],
   );
 
@@ -53,24 +86,28 @@ export default function Viewer({
 
   const layoutFrame = useCallback(() => {
     const stage = stageRef.current;
-    const frame = frameRef.current;
-    if (!stage || !frame) return;
+    if (!stage) return;
+    const frames = stage.querySelectorAll<HTMLIFrameElement>(".vframe");
+    if (!frames.length) return;
 
     const width = stage.clientWidth;
     const height = stage.clientHeight;
     const can = width < VIRTUAL_WIDTH;
     setCanScale((previous) => (previous === can ? previous : can));
 
-    if (can && scaleModeRef.current === "fit") {
-      const scale = width / VIRTUAL_WIDTH;
-      frame.style.width = `${VIRTUAL_WIDTH}px`;
-      frame.style.height = `${Math.ceil(height / scale)}px`;
-      frame.style.transform = `scale(${scale})`;
-    } else {
-      frame.style.width = "100%";
-      frame.style.height = "100%";
-      frame.style.transform = "none";
-    }
+    const fit = can && scaleModeRef.current === "fit";
+    const scale = fit ? width / VIRTUAL_WIDTH : 1;
+    frames.forEach((frame) => {
+      if (fit) {
+        frame.style.width = `${VIRTUAL_WIDTH}px`;
+        frame.style.height = `${Math.ceil(height / scale)}px`;
+        frame.style.transform = `scale(${scale})`;
+      } else {
+        frame.style.width = "100%";
+        frame.style.height = "100%";
+        frame.style.transform = "none";
+      }
+    });
   }, []);
 
   /* Заголовок вкладки для активной страницы. Next выставляет заголовок из
@@ -101,22 +138,89 @@ export default function Viewer({
     };
   }, [activePage]);
 
-  /* Переключение страниц по ?page=, состояние из адреса и история. */
+  /* Начальная страница из ?page=. */
   useEffect(() => {
     const name = currentPageFromUrl();
-    if (name !== mainPage.id) {
-      const page = findPage(name);
-      if (page) setActivePageId(page.id);
-    }
+    const page = findPage(name);
+    if (page) setActivePageId(page.id);
+    setUrlPageResolved(true);
+  }, [findPage]);
 
+  /* Переключение страниц и годов через историю браузера. */
+  useEffect(() => {
     const onPopState = () => {
-      const next = currentPageFromUrl();
-      const page = findPage(next);
-      if (page) setActivePageId(page.id);
+      const nextVersion = versionFromUrl(site) ?? version;
+      const nextMain =
+        nextVersion.pages.find((page) => page.id === "main") ??
+        nextVersion.pages[0];
+      const page =
+        nextVersion.pages.find((item) => item.id === currentPageFromUrl()) ??
+        nextMain;
+      setCurrentVersion(nextVersion);
+      setActivePageId(page.id);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [findPage, mainPage.id]);
+  }, [site, version]);
+
+  /* Каждый переход добавляет новый слой iframe. Старый остаётся видимым,
+     пока новый не загрузится, затем слои плавно сменяют друг друга. */
+  useEffect(() => {
+    setLayers((previous) => {
+      if (previous[previous.length - 1]?.key === activeKey) return previous;
+      return [
+        ...previous,
+        {
+          id: nextLayerId.current++,
+          key: activeKey,
+          version: currentVersion,
+          page: activePage,
+          loaded: false,
+        },
+      ];
+    });
+  }, [activeKey, currentVersion, activePage]);
+
+  /* Показываем просмотрщик, когда нужная страница из адреса уже отрисована. */
+  useEffect(() => {
+    if (!urlPageResolved) return;
+    let last = -1;
+    for (let index = layers.length - 1; index >= 0; index -= 1) {
+      if (layers[index].loaded) {
+        last = index;
+        break;
+      }
+    }
+    if (last >= 0 && layers[last].key === activeKey) {
+      document.documentElement.classList.remove("is-page-pending");
+    }
+  }, [urlPageResolved, layers, activeKey]);
+
+  /* Убираем старые слои после завершения плавного перехода. */
+  useEffect(() => {
+    let lastLoaded = -1;
+    for (let index = layers.length - 1; index >= 0; index -= 1) {
+      if (layers[index].loaded) {
+        lastLoaded = index;
+        break;
+      }
+    }
+    if (lastLoaded <= 0) return;
+
+    const timer = window.setTimeout(() => {
+      setLayers((previous) => {
+        let last = -1;
+        for (let index = previous.length - 1; index >= 0; index -= 1) {
+          if (previous[index].loaded) {
+            last = index;
+            break;
+          }
+        }
+        return last > 0 ? previous.slice(last) : previous;
+      });
+    }, 320);
+    return () => window.clearTimeout(timer);
+  }, [layers]);
 
   /* Размер панели, масштаб снимка на узких экранах, сохранённый режим. */
   useEffect(() => {
@@ -161,23 +265,52 @@ export default function Viewer({
 
   useEffect(() => {
     layoutFrame();
-  }, [scaleMode, layoutFrame]);
+  }, [scaleMode, layers.length, layoutFrame]);
+
+  const pushUrl = useCallback(
+    (targetVersion: SiteVersion, targetPage: SnapshotPage) => {
+      const targetMain =
+        targetVersion.pages.find((page) => page.id === "main") ??
+        targetVersion.pages[0];
+      const query =
+        targetPage.id === targetMain.id
+          ? ""
+          : `?page=${encodeURIComponent(targetPage.id)}`;
+      const url = `/${site.id}/${targetVersion.year}/${query}`;
+      try {
+        window.history.pushState(
+          { page: targetPage.id, version: targetVersion.year },
+          "",
+          url,
+        );
+      } catch {}
+    },
+    [site.id],
+  );
 
   const navigateToPage = useCallback(
     (name: string, push: boolean) => {
       const page = findPage(name);
       if (!page) return;
       setActivePageId(page.id);
-      if (push) {
-        const url =
-          window.location.pathname +
-          (name === mainPage.id ? "" : `?page=${encodeURIComponent(name)}`);
-        try {
-          window.history.pushState({ page: name }, "", url);
-        } catch {}
-      }
+      if (push) pushUrl(currentVersion, page);
     },
-    [findPage, mainPage.id],
+    [currentVersion, findPage, pushUrl],
+  );
+
+  const navigateToVersion = useCallback(
+    (targetVersion: SiteVersion, push: boolean) => {
+      const targetMain =
+        targetVersion.pages.find((page) => page.id === "main") ??
+        targetVersion.pages[0];
+      const targetPage =
+        targetVersion.pages.find((page) => page.id === activePage.id) ??
+        targetMain;
+      setCurrentVersion(targetVersion);
+      setActivePageId(targetPage.id);
+      if (push) pushUrl(targetVersion, targetPage);
+    },
+    [activePage.id, pushUrl],
   );
 
   const handlePageClick = (
@@ -197,6 +330,23 @@ export default function Viewer({
     navigateToPage(page.id, true);
   };
 
+  const handleYearClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    targetVersion: SiteVersion,
+  ) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    event.preventDefault();
+    navigateToVersion(targetVersion, true);
+  };
+
   const toggleScale = () => {
     const next: ScaleMode = scaleModeRef.current === "fit" ? "actual" : "fit";
     scaleModeRef.current = next;
@@ -209,8 +359,7 @@ export default function Viewer({
 
   /* Внешние ссылки внутри снимка открываем в новой вкладке, чтобы просмотрщик
      не терял страницу. */
-  const prepareFrame = useCallback(() => {
-    const frame = frameRef.current;
+  const prepareFrame = useCallback((frame: HTMLIFrameElement | null) => {
     if (!frame) return;
     try {
       const doc = frame.contentDocument;
@@ -224,6 +373,14 @@ export default function Viewer({
           link.setAttribute("rel", "noopener");
         }
       });
+
+      /* Документ мог загрузиться до гидратации: пересканирование ссылок
+         безопасно, а обработчик клика ставим только один раз. */
+      const preparedDoc = doc as Document & {
+        __artifactLinksPrepared?: boolean;
+      };
+      if (preparedDoc.__artifactLinksPrepared) return;
+      preparedDoc.__artifactLinksPrepared = true;
 
       doc.addEventListener(
         "click",
@@ -250,10 +407,51 @@ export default function Viewer({
     }
   }, []);
 
+  const handleFrameLoad = useCallback(
+    (id: number, frame: HTMLIFrameElement) => {
+      prepareFrame(frame);
+      setLayers((previous) =>
+        previous.map((layer) =>
+          layer.id === id && !layer.loaded
+            ? { ...layer, loaded: true }
+            : layer,
+        ),
+      );
+    },
+    [prepareFrame],
+  );
+
+  /* iframe может успеть загрузиться до гидратации — тогда React не получит
+     его onLoad. Сканируем документ после монтирования слоёв. */
+  useEffect(() => {
+    const prepareAll = () => {
+      layers.forEach((layer) => {
+        prepareFrame(frameRefs.current.get(layer.id) ?? null);
+      });
+    };
+
+    prepareAll();
+    const raf = window.requestAnimationFrame(prepareAll);
+    const timer = window.setTimeout(prepareAll, 250);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [layers, prepareFrame]);
+
   const toggleLabel =
     scaleMode === "fit"
       ? "Показать страницу в натуральную величину"
       : "Вписать страницу по ширине экрана";
+
+  let lastLoadedIndex = -1;
+  for (let index = layers.length - 1; index >= 0; index -= 1) {
+    if (layers[index].loaded) {
+      lastLoadedIndex = index;
+      break;
+    }
+  }
 
   return (
     <div className="viewer-page">
@@ -268,13 +466,23 @@ export default function Viewer({
           <span className="vbar__site">{site.title}</span>
           <nav className="vyears" aria-label="Год снимка">
             {site.versions.map((item) => {
-              const active = item.year === version.year;
+              const active = item.year === currentVersion.year;
+              const targetMain =
+                item.pages.find((page) => page.id === "main") ?? item.pages[0];
+              const targetPage = item.pages.find(
+                (page) => page.id === activePage.id,
+              );
+              const pageQuery =
+                targetPage && targetPage.id !== targetMain.id
+                  ? `?page=${encodeURIComponent(targetPage.id)}`
+                  : "";
               return (
                 <a
                   key={item.year}
                   className={`vyear${active ? " is-active" : ""}`}
-                  href={`/${site.id}/${item.year}/`}
+                  href={`/${site.id}/${item.year}/${pageQuery}`}
                   aria-current={active ? "page" : undefined}
+                  onClick={(event) => handleYearClick(event, item)}
                 >
                   {item.year}
                 </a>
@@ -324,7 +532,7 @@ export default function Viewer({
               href={activePage.original}
               target="_blank"
               rel="noopener"
-              aria-label={`Открыть оригинальный снимок ${version.year} года в веб-архиве`}
+              aria-label={`Открыть оригинальный снимок ${currentVersion.year} года в веб-архиве`}
             >
               <span className="vbar__origin-text">Оригинал</span>{" "}
               <span aria-hidden="true">↗</span>
@@ -334,14 +542,27 @@ export default function Viewer({
       </header>
 
       <main className="vstage" id="stage" ref={stageRef}>
-        <iframe
-          className="vframe"
-          id="frame"
-          ref={frameRef}
-          src={pageHref(site, activePage)}
-          title={activePage.frameTitle}
-          onLoad={prepareFrame}
-        />
+        {layers.map((layer, index) => {
+          const visible = index === lastLoadedIndex;
+          return (
+            <iframe
+              key={layer.id}
+              className={`vframe${visible ? " is-visible" : ""}`}
+              src={pageHref(site, layer.page)}
+              title={layer.page.frameTitle}
+              aria-hidden={visible ? undefined : true}
+              tabIndex={visible ? undefined : -1}
+              style={{ zIndex: index + 1 }}
+              ref={(node) => {
+                if (node) frameRefs.current.set(layer.id, node);
+                else frameRefs.current.delete(layer.id);
+              }}
+              onLoad={(event) =>
+                handleFrameLoad(layer.id, event.currentTarget)
+              }
+            />
+          );
+        })}
         <noscript>
           <p className="vnoscript">
             Для переключения {pages.length > 1 ? "страниц" : "версий"} включите
