@@ -193,7 +193,7 @@ export const sites: Site[] = [
         year: 2013,
         title: "AssassinGame.Ru — 2013 · Артефакт",
         description:
-          "Сохранённая страница AssassinGame.Ru 2013 года: главная в новом дизайне на Ucoz с шапкой Assassin's Creed IV: Black Flag, слайдером, лентой новостей, календарём, профилем и виджетом сообщества. Снимок от 25 июня 2013 года.",
+          "Сохранённые страницы AssassinGame.Ru 2013 года: главная в новом дизайне на Ucoz с шапкой Assassin's Creed IV: Black Flag, слайдером, лентой новостей, календарём, профилем и виджетом сообщества, а также форум со списком разделов, статистикой и посетителями. Снимки от 25 июня и 13 июня 2013 года.",
         pages: [
           {
             id: "main",
@@ -205,6 +205,17 @@ export const sites: Site[] = [
             direct: "главную",
             original:
               "https://web.archive.org/web/20130625131225/http://assassingame.ru/",
+          },
+          {
+            id: "forum",
+            label: "Форум",
+            file: "forum-2013.html",
+            title: "Форум AssassinGame.Ru — 2013 · Артефакт",
+            frameTitle:
+              "Сохранённая страница форума AssassinGame.Ru за 2013 год",
+            direct: "форум",
+            original:
+              "https://web.archive.org/web/20130613144413/http://assassingame.ru/forum/",
           },
         ],
       },

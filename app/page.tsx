@@ -378,7 +378,7 @@ export default function HomePage() {
                       Тёмный дизайн с шапкой Black Flag
                     </span>
                     <span className="ver__meta">
-                      главная · 1 страница · 25.06.2013
+                      главная и форум · 2 страницы · 25.06.2013
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">
