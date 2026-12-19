@@ -5,10 +5,10 @@ const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010, 2012 и 2013 годов.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2009, 2011 и 2013 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010, 2011, 2012 и 2013 годов.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010, 2012 и 2013 годов.";
+  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2009, 2011 и 2013 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010, 2011, 2012 и 2013 годов.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -76,12 +76,12 @@ export default function HomePage() {
             </h1>
             <p className="issue__lead rise" style={rise(190)}>
               Новости, статьи, галереи и форум о серии Hitman. В архиве — шесть
-              страниц из публичных снимков Wayback Machine за 2010, 2011 и 2017
+              страниц из публичных снимков Wayback Machine за 2009, 2011 и 2013
               годы.
             </p>
             <div className="issue__actions rise" style={rise(250)}>
-              <a className="btn" href="/hitmangame/2017/">
-                Открыть 2017{" "}
+              <a className="btn" href="/hitmangame/2013/">
+                Открыть 2013{" "}
                 <span className="btn__arrow" aria-hidden="true">
                   →
                 </span>
@@ -94,13 +94,13 @@ export default function HomePage() {
 
           <a
             className="exhibit rise"
-            href="/hitmangame/2017/?page=forum"
+            href="/hitmangame/2013/?page=forum"
             style={rise(300)}
-            aria-label="Открыть форум HitmanGame.Ru 2017 года в просмотрщике"
+            aria-label="Открыть форум HitmanGame.Ru 2013 года в просмотрщике"
           >
             <span className="exhibit__bar">
               <span className="exhibit__url">hitmangame.ru/forum</span>
-              <span>снимок 30.05.2017</span>
+              <span>снимок 30.05.2013</span>
             </span>
             <span className="exhibit__shot">
               <img
@@ -108,7 +108,7 @@ export default function HomePage() {
                 width={1200}
                 height={900}
                 fetchPriority="high"
-                alt="Форум HitmanGame.Ru в дизайне 2017 года: тёмная шапка с силуэтом Агента 47 и списком разделов"
+                alt="Форум HitmanGame.Ru в дизайне 2013 года: тёмная шапка с силуэтом Агента 47 и списком разделов"
               />
             </span>
           </a>
@@ -124,8 +124,8 @@ export default function HomePage() {
             </div>
             <ol className="ver-list">
               <li>
-                <a className="ver" href="/hitmangame/2010/">
-                  <span className="ver__year">2010</span>
+                <a className="ver" href="/hitmangame/2009/">
+                  <span className="ver__year">2009</span>
                   <span className="ver__thumb">
                     <img
                       src="/assets/shots/2010.webp"
@@ -133,13 +133,13 @@ export default function HomePage() {
                       height={750}
                       loading="lazy"
                       decoding="async"
-                      alt="Главная страница HitmanGame.Ru 2010 года с логотипом, меню разделов и лентой новостей"
+                      alt="Главная страница HitmanGame.Ru 2009 года с логотипом, меню разделов и лентой новостей"
                     />
                   </span>
                   <span className="ver__body">
                     <span className="ver__name">Тёмная главная с новостями</span>
                     <span className="ver__meta">
-                      сайт и форум · 2 страницы · 06.03.2010
+                      сайт и форум · 2 страницы · 06.03.2009
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">
@@ -174,8 +174,8 @@ export default function HomePage() {
                 </a>
               </li>
               <li>
-                <a className="ver" href="/hitmangame/2017/">
-                  <span className="ver__year">2017</span>
+                <a className="ver" href="/hitmangame/2013/">
+                  <span className="ver__year">2013</span>
                   <span className="ver__thumb">
                     <img
                       src="/assets/shots/2017.webp"
@@ -183,13 +183,13 @@ export default function HomePage() {
                       height={750}
                       loading="lazy"
                       decoding="async"
-                      alt="Главная страница HitmanGame.Ru 2017 года с тёмным журнальным дизайном"
+                      alt="Главная страница HitmanGame.Ru 2013 года с тёмным журнальным дизайном"
                     />
                   </span>
                   <span className="ver__body">
                     <span className="ver__name">Тёмный журнальный дизайн</span>
                     <span className="ver__meta">
-                      сайт и форум · 2 страницы · 17.06.2017
+                      сайт и форум · 2 страницы · 17.06.2013
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">
@@ -261,8 +261,8 @@ export default function HomePage() {
             </h1>
             <p className="issue__lead rise" style={rise(210)}>
               Новости, статьи, галереи и форум о серии Assassin&apos;s Creed. В
-              архиве — главные страницы и форумы 2010, 2012 и 2013 годов из
-              публичного архива Wayback Machine.
+              архиве — главные страницы и форумы 2010, 2011, 2012 и 2013 годов
+              из публичного архива Wayback Machine.
             </p>
             <div className="issue__actions rise" style={rise(270)}>
               <a className="btn" href="/assassingame/2013/">
@@ -305,7 +305,7 @@ export default function HomePage() {
           >
             <div className="sec-row">
               <h2 id="assassingame-versions-title">Версии</h2>
-              <span className="sec-row__count">03</span>
+              <span className="sec-row__count">04</span>
             </div>
             <ol className="ver-list">
               <li>
@@ -335,8 +335,8 @@ export default function HomePage() {
                 </a>
               </li>
               <li>
-                <a className="ver" href="/assassingame/2012/">
-                  <span className="ver__year">2012</span>
+                <a className="ver" href="/assassingame/2011/">
+                  <span className="ver__year">2011</span>
                   <span className="ver__thumb">
                     <img
                       src="/assets/shots/assassingame-2012.webp"
@@ -344,7 +344,7 @@ export default function HomePage() {
                       height={750}
                       loading="lazy"
                       decoding="async"
-                      alt="Главная страница AssassinGame.Ru 2012 года в обновлённом дизайне"
+                      alt="Главная страница AssassinGame.Ru 2011 года в обновлённом дизайне"
                     />
                   </span>
                   <span className="ver__body">
@@ -352,7 +352,33 @@ export default function HomePage() {
                       Обновлённый дизайн и переключатель тем
                     </span>
                     <span className="ver__meta">
-                      главная и форум · 2 страницы · 22.03.2012
+                      главная и форум · 2 страницы · 22.03.2011
+                    </span>
+                  </span>
+                  <span className="ver__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="ver" href="/assassingame/2012/">
+                  <span className="ver__year">2012</span>
+                  <span className="ver__thumb">
+                    <img
+                      src="/assets/shots/assassingame-2012-june.webp"
+                      width={1000}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      alt="Главная страница AssassinGame.Ru 2012 года с шапкой Assassin's Creed III и тёмным меню"
+                    />
+                  </span>
+                  <span className="ver__body">
+                    <span className="ver__name">
+                      Светлый дизайн с шапкой Assassin&apos;s Creed III
+                    </span>
+                    <span className="ver__meta">
+                      главная · 1 страница · 18.06.2012
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">
