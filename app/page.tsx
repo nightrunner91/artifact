@@ -5,10 +5,10 @@ const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010 и 2012 годов.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010, 2012 и 2013 годов.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010 и 2012 годов.";
+  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010, 2012 и 2013 годов.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -261,12 +261,12 @@ export default function HomePage() {
             </h1>
             <p className="issue__lead rise" style={rise(210)}>
               Новости, статьи, галереи и форум о серии Assassin&apos;s Creed. В
-              архиве — главные страницы и форумы 2010 и 2012 годов из
+              архиве — главные страницы и форумы 2010, 2012 и 2013 годов из
               публичного архива Wayback Machine.
             </p>
             <div className="issue__actions rise" style={rise(270)}>
-              <a className="btn" href="/assassingame/2012/">
-                Открыть 2012{" "}
+              <a className="btn" href="/assassingame/2013/">
+                Открыть 2013{" "}
                 <span className="btn__arrow" aria-hidden="true">
                   →
                 </span>
@@ -279,21 +279,21 @@ export default function HomePage() {
 
           <a
             className="exhibit rise"
-            href="/assassingame/2012/"
+            href="/assassingame/2013/"
             style={rise(330)}
-            aria-label="Открыть главную страницу AssassinGame.Ru 2012 года в просмотрщике"
+            aria-label="Открыть главную страницу AssassinGame.Ru 2013 года в просмотрщике"
           >
             <span className="exhibit__bar">
               <span className="exhibit__url">assassingame.ru</span>
-              <span>снимок 22.03.2012</span>
+              <span>снимок 25.06.2013</span>
             </span>
             <span className="exhibit__shot">
               <img
-                src="/assets/shots/assassingame-2012.webp"
+                src="/assets/shots/assassingame-2013.webp"
                 width={1000}
                 height={750}
                 fetchPriority="high"
-                alt="Главная страница AssassinGame.Ru 2012 года с логотипом, меню разделов и лентой новостей"
+                alt="Главная страница AssassinGame.Ru 2013 года с шапкой Assassin's Creed IV: Black Flag, меню и слайдером"
               />
             </span>
           </a>
@@ -305,7 +305,7 @@ export default function HomePage() {
           >
             <div className="sec-row">
               <h2 id="assassingame-versions-title">Версии</h2>
-              <span className="sec-row__count">02</span>
+              <span className="sec-row__count">03</span>
             </div>
             <ol className="ver-list">
               <li>
@@ -353,6 +353,32 @@ export default function HomePage() {
                     </span>
                     <span className="ver__meta">
                       главная и форум · 2 страницы · 22.03.2012
+                    </span>
+                  </span>
+                  <span className="ver__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="ver" href="/assassingame/2013/">
+                  <span className="ver__year">2013</span>
+                  <span className="ver__thumb">
+                    <img
+                      src="/assets/shots/assassingame-2013.webp"
+                      width={1000}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      alt="Главная страница AssassinGame.Ru 2013 года с шапкой Assassin's Creed IV: Black Flag"
+                    />
+                  </span>
+                  <span className="ver__body">
+                    <span className="ver__name">
+                      Тёмный дизайн с шапкой Black Flag
+                    </span>
+                    <span className="ver__meta">
+                      главная · 1 страница · 25.06.2013
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">

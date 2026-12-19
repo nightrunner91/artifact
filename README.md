@@ -4,7 +4,7 @@
 
 Первый выпуск — фанатский сайт о серии Hitman **HitmanGame.Ru** в трёх версиях: 2010, 2011 и 2017 годы.
 
-Второй выпуск — фанатский сайт о серии Assassin's Creed **AssassinGame.Ru**. В архиве главные страницы и форумы 2010 и 2012 годов: старая светлая версия, обновлённый дизайн с переключателем светлой и тёмной тем и списки разделов форумов со статистикой.
+Второй выпуск — фанатский сайт о серии Assassin's Creed **AssassinGame.Ru**. В архиве главные страницы и форумы 2010 и 2012 годов, а также главная 2013 года: старая светлая версия, обновлённый дизайн с переключателем светлой и тёмной тем, списки разделов форумов со статистикой и тёмный дизайн на Ucoz с шапкой Assassin's Creed IV: Black Flag.
 
 Демо: [artifact-theta-two.vercel.app](https://artifact-theta-two.vercel.app/).
 
@@ -42,6 +42,7 @@
 │       ├── forum-2010.html           # форум, снимок 09.07.2010
 │       ├── site-2012.html            # главная, снимок 22.03.2012
 │       ├── forum-2012.html           # форум, снимок 13.01.2012
+│       ├── site-2013.html            # главная, снимок 25.06.2013
 │       └── ...                       # оригинальные css, js и изображения снимков
 ├── next.config.ts                    # output: 'export', trailingSlash
 └── vercel.json                       # кэширование статики на Vercel
@@ -62,7 +63,7 @@ npm install
 npm run dev
 ```
 
-Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/`, `http://localhost:3000/assassingame/2010/?page=forum`, `http://localhost:3000/assassingame/2012/` или `http://localhost:3000/assassingame/2012/?page=forum`.
+Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/`, `http://localhost:3000/assassingame/2010/?page=forum`, `http://localhost:3000/assassingame/2012/`, `http://localhost:3000/assassingame/2012/?page=forum` или `http://localhost:3000/assassingame/2013/`.
 
 Проверка production-сборки:
 
