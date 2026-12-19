@@ -1,0 +1,8 @@
+/* Единый шрифт для восстановленных снимков и интерфейса «Артефакта» */
+@import url("fonts/verdana.css");
+
+html,
+body,
+body * {
+  font-family: "Verdana", Tahoma, Arial, sans-serif !important;
+}
