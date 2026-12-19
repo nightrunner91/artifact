@@ -5,10 +5,10 @@ const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: первый снимок 2010 года.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru: шесть страниц из снимков Wayback Machine за 2010, 2011 и 2017 годы.";
+  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главная 2010 года.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -235,30 +235,135 @@ export default function HomePage() {
           </footer>
         </article>
 
-        <aside
-          className="col slot slot--paper"
-          aria-labelledby="slot-2-title"
+        <article
+          className="col issue issue--paper issue--compact"
+          id="issue-02"
+          tabIndex={-1}
+          aria-labelledby="issue-02-title"
         >
           <header className="col__bar">
-            <span className="col__label">Выпуск 02</span>
-            <span className="col__meta">свободно</span>
+            <a className="brand" href="/" aria-label="Артефакт, на главную">
+              <span className="brand__name">Артефакт</span>
+              <span className="brand__dot" aria-hidden="true">
+                .
+              </span>
+            </a>
+            <span className="col__meta">выпуск 02 / 03</span>
           </header>
-          <div className="slot__frame rise" style={rise(180)}>
-            <span className="slot__num" aria-hidden="true">
-              02
-            </span>
-            <div className="slot__copy">
-              <h2 id="slot-2-title">Свободный слот</h2>
-              <p>
-                Здесь появится следующий сайт, восстановленный из веб-архива.
-              </p>
+
+          <div className="issue__head">
+            <p className="kicker rise" style={rise(90)}>
+              <span className="kicker__tag">Выпуск 02</span>
+              <span>Фанатский сайт о серии Assassin&apos;s Creed</span>
+            </p>
+            <h1 id="issue-02-title" className="rise" style={rise(150)}>
+              AssassinGame.Ru
+            </h1>
+            <p className="issue__lead rise" style={rise(210)}>
+              Новости, статьи, галереи и форум о серии Assassin&apos;s Creed. В
+              архиве — первый снимок главной страницы 2010 года из публичного
+              архива Wayback Machine.
+            </p>
+            <div className="issue__actions rise" style={rise(270)}>
+              <a className="btn" href="/assassingame/2010/">
+                Открыть 2010{" "}
+                <span className="btn__arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+              <a className="link-more" href="#assassingame-versions">
+                Все версии <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </div>
-          <footer className="col__foot slot__foot">
-            <span>Артефакт</span>
-            <span>02 / 03</span>
+
+          <a
+            className="exhibit rise"
+            href="/assassingame/2010/"
+            style={rise(330)}
+            aria-label="Открыть главную страницу AssassinGame.Ru 2010 года в просмотрщике"
+          >
+            <span className="exhibit__bar">
+              <span className="exhibit__url">assassingame.ru</span>
+              <span>снимок 13.10.2010</span>
+            </span>
+            <span className="exhibit__shot">
+              <img
+                src="/assets/shots/assassingame-2010.webp"
+                width={1000}
+                height={750}
+                fetchPriority="high"
+                alt="Главная страница AssassinGame.Ru 2010 года: баннер с Эцио, меню разделов и лента новостей"
+              />
+            </span>
+          </a>
+
+          <section
+            className="versions"
+            id="assassingame-versions"
+            aria-labelledby="assassingame-versions-title"
+          >
+            <div className="sec-row">
+              <h2 id="assassingame-versions-title">Версии</h2>
+              <span className="sec-row__count">01</span>
+            </div>
+            <ol className="ver-list">
+              <li>
+                <a className="ver" href="/assassingame/2010/">
+                  <span className="ver__year">2010</span>
+                  <span className="ver__thumb">
+                    <img
+                      src="/assets/shots/assassingame-2010.webp"
+                      width={1000}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      alt="Главная страница AssassinGame.Ru 2010 года с шапкой и списком новостей"
+                    />
+                  </span>
+                  <span className="ver__body">
+                    <span className="ver__name">
+                      Светлая главная с новостями
+                    </span>
+                    <span className="ver__meta">
+                      главная · 1 страница · 13.10.2010
+                    </span>
+                  </span>
+                  <span className="ver__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            </ol>
+          </section>
+
+          <section className="how" aria-labelledby="assassingame-how-title">
+            <h2 id="assassingame-how-title">Как это устроено</h2>
+            <p>
+              Снимок открывается в просмотрщике: страницы и годы можно
+              переключить на месте, а оригинал — открыть в Wayback Machine.
+              Стили, изображения, скрипты и тексты остались такими, какими их
+              сохранил архив.
+            </p>
+          </section>
+
+          <footer className="col__foot issue__foot">
+            <div className="foot__links">
+              <a
+                href="https://web.archive.org/web/*/assassingame.ru/*"
+                target="_blank"
+                rel="noopener"
+              >
+                Снимки в Wayback <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p className="foot__legal">
+              Снимки страниц — Wayback Machine (Internet Archive).
+              Assassin&apos;s Creed — торговая марка Ubisoft; права на материалы
+              сайта принадлежат их авторам.
+            </p>
           </footer>
-        </aside>
+        </article>
 
         <aside className="col slot slot--ink" aria-labelledby="slot-3-title">
           <header className="col__bar">

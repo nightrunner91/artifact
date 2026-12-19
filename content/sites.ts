@@ -123,6 +123,33 @@ export const sites: Site[] = [
       },
     ],
   },
+  {
+    id: "assassingame",
+    title: "AssassinGame.Ru",
+    originalUrl: "http://assassingame.ru/",
+    created: "2010",
+    versions: [
+      {
+        year: 2010,
+        title: "AssassinGame.Ru — 2010 · Артефакт",
+        description:
+          "Сохранённая главная страница AssassinGame.Ru 2010 года: шапка с логотипом, меню разделов серии Assassin's Creed, свежие новости, опрос и обратный отсчёт. Снимок от 13 октября 2010 года.",
+        pages: [
+          {
+            id: "main",
+            label: "Главная",
+            file: "site-2010.html",
+            title: "AssassinGame.Ru — 2010 · Артефакт",
+            frameTitle:
+              "Сохранённая главная страница AssassinGame.Ru за 2010 год",
+            direct: "главную",
+            original:
+              "https://web.archive.org/web/20101013075730/http://assassingame.ru/",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getSite(id: string): Site | undefined {
