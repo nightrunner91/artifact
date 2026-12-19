@@ -133,7 +133,7 @@ export const sites: Site[] = [
         year: 2010,
         title: "AssassinGame.Ru — 2010 · Артефакт",
         description:
-          "Сохранённая главная страница AssassinGame.Ru 2010 года: шапка с логотипом, меню разделов серии Assassin's Creed, свежие новости, опрос и обратный отсчёт. Снимок от 13 октября 2010 года.",
+          "Сохранённые страницы AssassinGame.Ru 2010 года: главная с шапкой, меню разделов серии Assassin's Creed, свежими новостями, опросом и обратным отсчётом, а также форум на Borda.ru со списком разделов, статистикой и посетителями. Снимки от 13 октября и 9 июля 2010 года.",
         pages: [
           {
             id: "main",
@@ -146,13 +146,24 @@ export const sites: Site[] = [
             original:
               "https://web.archive.org/web/20101013075730/http://assassingame.ru/",
           },
+          {
+            id: "forum",
+            label: "Форум",
+            file: "forum-2010.html",
+            title: "Форум AssassinGame.Ru — 2010 · Артефакт",
+            frameTitle:
+              "Сохранённая страница форума AssassinGame.Ru за 2010 год",
+            direct: "форум",
+            original:
+              "https://web.archive.org/web/20100709032223/http://assassinsgame.forum24.ru/",
+          },
         ],
       },
       {
         year: 2012,
         title: "AssassinGame.Ru — 2012 · Артефакт",
         description:
-          "Сохранённая главная страница AssassinGame.Ru 2012 года: шапка с логотипом и переключателем светлой и тёмной тем, меню разделов серии Assassin's Creed, свежие новости, опрос, календарь и галерея. Снимок от 22 марта 2012 года.",
+          "Сохранённые страницы AssassinGame.Ru 2012 года: главная с шапкой, переключателем светлой и тёмной тем, меню разделов серии Assassin's Creed, свежими новостями, опросом, календарём и галереей, а также форум со списком разделов, статистикой и посетителями. Снимки от 22 марта и 13 января 2012 года.",
         pages: [
           {
             id: "main",
@@ -164,6 +175,17 @@ export const sites: Site[] = [
             direct: "главную",
             original:
               "https://web.archive.org/web/20120322010522/http://assassingame.ru/",
+          },
+          {
+            id: "forum",
+            label: "Форум",
+            file: "forum-2012.html",
+            title: "Форум AssassinGame.Ru — 2012 · Артефакт",
+            frameTitle:
+              "Сохранённая страница форума AssassinGame.Ru за 2012 год",
+            direct: "форум",
+            original:
+              "https://web.archive.org/web/20120113125733/http://forum.assassingame.ru/",
           },
         ],
       },

@@ -5,10 +5,10 @@ const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы 2010 и 2012 годов.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010 и 2012 годов.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: две версии главной страницы, 2010 и 2012 годов.";
+  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы и форумы 2010 и 2012 годов.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -261,8 +261,8 @@ export default function HomePage() {
             </h1>
             <p className="issue__lead rise" style={rise(210)}>
               Новости, статьи, галереи и форум о серии Assassin&apos;s Creed. В
-              архиве — главные страницы 2010 и 2012 годов из публичного архива
-              Wayback Machine.
+              архиве — главные страницы и форумы 2010 и 2012 годов из
+              публичного архива Wayback Machine.
             </p>
             <div className="issue__actions rise" style={rise(270)}>
               <a className="btn" href="/assassingame/2012/">
@@ -326,7 +326,7 @@ export default function HomePage() {
                       Светлая главная с новостями
                     </span>
                     <span className="ver__meta">
-                      главная · 1 страница · 13.10.2010
+                      главная и форум · 2 страницы · 13.10.2010
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">
@@ -352,7 +352,7 @@ export default function HomePage() {
                       Обновлённый дизайн и переключатель тем
                     </span>
                     <span className="ver__meta">
-                      главная · 1 страница · 22.03.2012
+                      главная и форум · 2 страницы · 22.03.2012
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">

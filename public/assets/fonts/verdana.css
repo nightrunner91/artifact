@@ -1,0 +1,29 @@
+/* Verdana — локальная копия для стабильного отображения без системного шрифта */
+@font-face {
+  font-family: "Verdana";
+  src: local("Verdana"), url("verdana-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Verdana";
+  src: local("Verdana Italic"), url("verdana-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Verdana";
+  src: local("Verdana Bold"), url("verdana-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Verdana";
+  src: local("Verdana Bold Italic"), url("verdana-bold-italic.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
