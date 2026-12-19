@@ -5,10 +5,10 @@ const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: первый снимок 2010 года.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru: три версии сайта и форума за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главные страницы 2010 и 2012 годов.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: главная 2010 года.";
+  "Выпуск 01 — HitmanGame.Ru: шесть страниц за 2010, 2011 и 2017 годы. Выпуск 02 — AssassinGame.Ru: две версии главной страницы, 2010 и 2012 годов.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -261,12 +261,12 @@ export default function HomePage() {
             </h1>
             <p className="issue__lead rise" style={rise(210)}>
               Новости, статьи, галереи и форум о серии Assassin&apos;s Creed. В
-              архиве — первый снимок главной страницы 2010 года из публичного
-              архива Wayback Machine.
+              архиве — главные страницы 2010 и 2012 годов из публичного архива
+              Wayback Machine.
             </p>
             <div className="issue__actions rise" style={rise(270)}>
-              <a className="btn" href="/assassingame/2010/">
-                Открыть 2010{" "}
+              <a className="btn" href="/assassingame/2012/">
+                Открыть 2012{" "}
                 <span className="btn__arrow" aria-hidden="true">
                   →
                 </span>
@@ -279,21 +279,21 @@ export default function HomePage() {
 
           <a
             className="exhibit rise"
-            href="/assassingame/2010/"
+            href="/assassingame/2012/"
             style={rise(330)}
-            aria-label="Открыть главную страницу AssassinGame.Ru 2010 года в просмотрщике"
+            aria-label="Открыть главную страницу AssassinGame.Ru 2012 года в просмотрщике"
           >
             <span className="exhibit__bar">
               <span className="exhibit__url">assassingame.ru</span>
-              <span>снимок 13.10.2010</span>
+              <span>снимок 22.03.2012</span>
             </span>
             <span className="exhibit__shot">
               <img
-                src="/assets/shots/assassingame-2010.webp"
+                src="/assets/shots/assassingame-2012.webp"
                 width={1000}
                 height={750}
                 fetchPriority="high"
-                alt="Главная страница AssassinGame.Ru 2010 года: баннер с Эцио, меню разделов и лента новостей"
+                alt="Главная страница AssassinGame.Ru 2012 года с логотипом, меню разделов и лентой новостей"
               />
             </span>
           </a>
@@ -305,7 +305,7 @@ export default function HomePage() {
           >
             <div className="sec-row">
               <h2 id="assassingame-versions-title">Версии</h2>
-              <span className="sec-row__count">01</span>
+              <span className="sec-row__count">02</span>
             </div>
             <ol className="ver-list">
               <li>
@@ -327,6 +327,32 @@ export default function HomePage() {
                     </span>
                     <span className="ver__meta">
                       главная · 1 страница · 13.10.2010
+                    </span>
+                  </span>
+                  <span className="ver__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a className="ver" href="/assassingame/2012/">
+                  <span className="ver__year">2012</span>
+                  <span className="ver__thumb">
+                    <img
+                      src="/assets/shots/assassingame-2012.webp"
+                      width={1000}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      alt="Главная страница AssassinGame.Ru 2012 года в обновлённом дизайне"
+                    />
+                  </span>
+                  <span className="ver__body">
+                    <span className="ver__name">
+                      Обновлённый дизайн и переключатель тем
+                    </span>
+                    <span className="ver__meta">
+                      главная · 1 страница · 22.03.2012
                     </span>
                   </span>
                   <span className="ver__arrow" aria-hidden="true">

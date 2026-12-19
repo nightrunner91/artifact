@@ -148,6 +148,25 @@ export const sites: Site[] = [
           },
         ],
       },
+      {
+        year: 2012,
+        title: "AssassinGame.Ru — 2012 · Артефакт",
+        description:
+          "Сохранённая главная страница AssassinGame.Ru 2012 года: шапка с логотипом и переключателем светлой и тёмной тем, меню разделов серии Assassin's Creed, свежие новости, опрос, календарь и галерея. Снимок от 22 марта 2012 года.",
+        pages: [
+          {
+            id: "main",
+            label: "Главная",
+            file: "site-2012.html",
+            title: "AssassinGame.Ru — 2012 · Артефакт",
+            frameTitle:
+              "Сохранённая главная страница AssassinGame.Ru за 2012 год",
+            direct: "главную",
+            original:
+              "https://web.archive.org/web/20120322010522/http://assassingame.ru/",
+          },
+        ],
+      },
     ],
   },
 ];

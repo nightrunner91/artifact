@@ -4,7 +4,7 @@
 
 Первый выпуск — фанатский сайт о серии Hitman **HitmanGame.Ru** в трёх версиях: 2010, 2011 и 2017 годы.
 
-Второй выпуск — фанатский сайт о серии Assassin's Creed **AssassinGame.Ru**. Пока в архиве только первый снимок 2010 года.
+Второй выпуск — фанатский сайт о серии Assassin's Creed **AssassinGame.Ru**. В архиве главные страницы 2010 и 2012 годов: старая светлая версия и обновлённый дизайн с переключателем светлой и тёмной тем.
 
 Демо: [artifact-theta-two.vercel.app](https://artifact-theta-two.vercel.app/).
 
@@ -39,7 +39,8 @@
 │   │   └── ...                       # оригинальные css, js, изображения и шрифты снимков
 │   └── assassingame/                 # выпуск 02: сохранённые страницы и их ресурсы
 │       ├── site-2010.html            # главная, снимок 13.10.2010
-│       └── ...                       # оригинальные css, js и изображения снимка
+│       ├── site-2012.html            # главная, снимок 22.03.2012
+│       └── ...                       # оригинальные css, js и изображения снимков
 ├── next.config.ts                    # output: 'export', trailingSlash
 └── vercel.json                       # кэширование статики на Vercel
 ```
@@ -59,7 +60,7 @@ npm install
 npm run dev
 ```
 
-Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/` или `http://localhost:3000/assassingame/2010/`.
+Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/` или `http://localhost:3000/assassingame/2012/`.
 
 Проверка production-сборки:
 
