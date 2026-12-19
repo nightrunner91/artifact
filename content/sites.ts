@@ -238,6 +238,36 @@ export const sites: Site[] = [
           },
         ],
       },
+      {
+        year: 2015,
+        title: "AssassinGame.Ru — 2015 · Артефакт",
+        description:
+          "Сохранённые страницы AssassinGame.Ru 2015 года: главная в светлом дизайне на Ucoz с верхним меню, лентой новостей о Assassin's Creed Syndicate, рубриками, поиском, календарём, профилем и комментариями, а также форум со списком разделов серии, статистикой и днём рождения участника. Снимки от 1 декабря 2015 года и 5 июля 2017 года.",
+        pages: [
+          {
+            id: "main",
+            label: "Главная",
+            file: "site-2015.html",
+            title: "AssassinGame.Ru — 2015 · Артефакт",
+            frameTitle:
+              "Сохранённая главная страница AssassinGame.Ru за 2015 год",
+            direct: "главную",
+            original:
+              "https://web.archive.org/web/20170716001438/http://assassingame.ru/",
+          },
+          {
+            id: "forum",
+            label: "Форум",
+            file: "forum-2015.html",
+            title: "Форум AssassinGame.Ru — 2015 · Артефакт",
+            frameTitle:
+              "Сохранённая страница форума AssassinGame.Ru за 2015 год",
+            direct: "форум",
+            original:
+              "https://web.archive.org/web/20170705012015/http://assassingame.ru/forum/",
+          },
+        ],
+      },
     ],
   },
 ];
