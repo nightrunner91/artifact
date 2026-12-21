@@ -1,4 +1,4 @@
-@import url("fonts/verdana.css");
+@import url("fonts/ptsans.css");
 
 /* ==========================================================================
    Артефакт — общий стиль: шрифты, токены и главная страница
@@ -20,8 +20,8 @@
   --paper-muted: rgba(244, 239, 228, 0.68);
   --paper-line: rgba(244, 239, 228, 0.16);
 
-  --font-display: "Verdana", Tahoma, Arial, sans-serif;
-  --font-text: "Verdana", Tahoma, Arial, sans-serif;
+  --font-display: "PtSans", "Segoe UI", "Trebuchet MS", Helvetica, Verdana, Arial, sans-serif;
+  --font-text: "PtSans", "Segoe UI", "Trebuchet MS", Helvetica, Verdana, Arial, sans-serif;
 
   --pad-x: clamp(20px, 2.2vw, 56px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
