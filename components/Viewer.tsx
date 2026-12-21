@@ -482,6 +482,9 @@ export default function Viewer({
             </div>
           )}
           </div>
+          <a className="vpeople" href={`/${site.id}/people/`}>
+            Люди <span aria-hidden="true">→</span>
+          </a>
         </div>
       </header>
 

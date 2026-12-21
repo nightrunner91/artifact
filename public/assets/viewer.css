@@ -2,7 +2,7 @@
    Просмотрщик снимка: верхняя панель «Артефакта» и сцена с iframe
    ========================================================================== */
 :root {
-  --bar-h: 58px;
+  --bar-h: 70px;
 }
 
 body:has(.viewer-page) {
@@ -47,7 +47,7 @@ html.is-page-pending .viewer-page {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   column-gap: 18px;
-  min-height: 58px;
+  min-height: 70px;
   padding: 0 20px;
 }
 
@@ -148,6 +148,32 @@ html.is-page-pending .viewer-page {
   color: #fff;
 }
 
+.vpeople {
+  grid-column: 3;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+.vpeople span {
+  display: inline-block;
+  transition: transform 0.22s var(--ease);
+}
+.vpeople:hover {
+  color: var(--site-accent);
+}
+.vpeople:hover span {
+  transform: translateX(3px);
+}
+
 .vbar :focus-visible {
   outline: 2px solid var(--site-accent);
   outline-offset: 2px;
@@ -155,7 +181,7 @@ html.is-page-pending .viewer-page {
 
 .vstage {
   position: fixed;
-  top: var(--bar-h, 58px);
+  top: var(--bar-h, 70px);
   left: 0;
   right: 0;
   bottom: 0;
@@ -205,10 +231,10 @@ html.is-page-pending .viewer-page {
 @media (max-width: 860px) {
   .vbar__main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "brand"
-      "switches";
+      "brand people"
+      "switches switches";
     gap: 0;
     min-height: 0;
     padding: 0 12px 8px;
@@ -217,6 +243,13 @@ html.is-page-pending .viewer-page {
     grid-area: brand;
     height: 48px;
     padding: 0;
+  }
+  .vpeople {
+    grid-area: people;
+    align-self: center;
+    justify-self: end;
+    min-height: 48px;
+    padding: 0 2px;
   }
   .vbar__switches {
     grid-area: switches;
