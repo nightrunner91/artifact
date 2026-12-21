@@ -152,7 +152,7 @@ export function HomeTriptych() {
 
         <a
           className="col home-issue home-issue--hitman"
-          href="/hitmangame/2013/"
+          href="/hitmangame/2009/"
           onMouseEnter={() => enter(0)}
           onFocus={(event) => focusIssue(0, event)}
         >
@@ -188,7 +188,7 @@ export function HomeTriptych() {
 
         <a
           className="col home-issue home-issue--assassin"
-          href="/assassingame/2015/"
+          href="/assassingame/2010/"
           onMouseEnter={() => enter(1)}
           onFocus={(event) => focusIssue(1, event)}
         >
@@ -222,7 +222,7 @@ export function HomeTriptych() {
 
         <a
           className="col home-issue home-issue--splinter"
-          href="/splintergame/2013/"
+          href="/splintergame/2012/"
           onMouseEnter={() => enter(2)}
           onFocus={(event) => focusIssue(2, event)}
         >

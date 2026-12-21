@@ -114,24 +114,29 @@ html.is-page-pending .viewer-page {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 0;
   flex: none;
 }
 .vtabs__indicator {
   position: absolute;
+  top: 50%;
   left: 0;
-  bottom: 3px;
-  height: 2px;
+  height: 32px;
+  margin-top: -16px;
+  z-index: 0;
   background: var(--site-accent);
   pointer-events: none;
   transition: transform 0.34s var(--ease), width 0.34s var(--ease);
 }
 .vtab {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  min-height: 32px;
+  height: 32px;
+  padding: 0 18px;
   color: var(--muted);
   font-size: 18px;
   font-weight: 500;
@@ -142,8 +147,9 @@ html.is-page-pending .viewer-page {
 .vtab:hover {
   color: var(--ink);
 }
-.vtab.is-active {
-  color: var(--ink);
+.vtab.is-active,
+.vtab.is-active:hover {
+  color: #fff;
   font-weight: 600;
 }
 .vtab__back {
@@ -157,72 +163,45 @@ html.is-page-pending .viewer-page {
   stroke-linejoin: round;
 }
 
-.vbar__switch-slot {
+/* Второй уровень: год снимка слева, страницы снимка справа. */
+.vbar__subbar-slot {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  min-width: 0;
   overflow: hidden;
-  margin-left: 28px;
   opacity: 1;
-  transform: translateX(0);
   transition:
-    grid-template-columns 0.36s var(--ease),
-    grid-template-rows 0.36s var(--ease),
-    margin-left 0.36s var(--ease),
-    opacity 0.24s var(--ease),
-    transform 0.36s var(--ease);
+    grid-template-rows 0.32s var(--ease),
+    opacity 0.22s var(--ease);
 }
-.vbar__switch-slot.is-collapsed {
-  grid-template-columns: minmax(0, 0fr);
+.vbar__subbar-slot.is-collapsed {
   grid-template-rows: minmax(0, 0fr);
-  margin-left: 0;
   opacity: 0;
-  transform: translateX(-10px);
   pointer-events: none;
 }
 
-.vbar__switch {
-  display: inline-flex;
+.vbar__subbar {
+  display: flex;
   align-items: center;
-  min-width: 0;
+  justify-content: center;
+  gap: 0 20px;
   min-height: 0;
-  padding: 3px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 0;
+  padding: 0 clamp(24px, 2.4vw, 36px);
+  border-top: 1px solid var(--line);
 }
-.vbar__switch :focus-visible {
-  outline-offset: -2px;
-}
-.vyears,
-.vpages {
+
+.vseg {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   min-width: 0;
-}
-.vpages {
-  padding-left: 5px;
-  margin-left: 5px;
-}
-.vpages::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -4px;
-  bottom: -4px;
-  width: 1px;
-  background: var(--line);
-  pointer-events: none;
 }
 .vswitch__indicator {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
-  height: 100%;
-  z-index: 0;
+  height: 2px;
+  z-index: 1;
   background: var(--site-accent);
   pointer-events: none;
   transition: transform 0.34s var(--ease), width 0.34s var(--ease);
@@ -235,12 +214,13 @@ html.is-page-pending .viewer-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  padding: 0 18px;
+  height: 32px;
+  padding: 0 12px;
   border-radius: 0;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.2s var(--ease);
@@ -251,14 +231,13 @@ html.is-page-pending .viewer-page {
 .vyear:hover:not(.is-active),
 .vpage:hover:not(.is-active) {
   color: var(--ink);
-  background: var(--paper);
 }
 .vyear.is-active,
 .vyear.is-active:hover,
 .vpage.is-active,
 .vpage.is-active:hover {
-  background: transparent;
-  color: #fff;
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .vbar--people {
@@ -324,14 +303,11 @@ html.is-page-pending .viewer-page {
   .vbar__main {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "brand tabs menu"
-      "switch switch switch";
+    grid-template-areas: "brand tabs menu";
     align-items: center;
     column-gap: 14px;
-    row-gap: 6px;
-    min-height: 0;
-    padding: 0 clamp(24px, 4vw, 36px) 10px;
+    min-height: 52px;
+    padding: 0 clamp(24px, 4vw, 36px);
   }
   .vbrand {
     grid-area: brand;
@@ -343,11 +319,6 @@ html.is-page-pending .viewer-page {
     justify-self: end;
     align-self: center;
   }
-  .vbar__main {
-    transition:
-      row-gap 0.36s var(--ease),
-      padding-bottom 0.36s var(--ease);
-  }
   .vbar__center {
     display: contents;
   }
@@ -355,39 +326,18 @@ html.is-page-pending .viewer-page {
     grid-area: tabs;
     justify-self: center;
   }
-  .vbar__switch-slot {
-    grid-area: switch;
-    justify-self: center;
-    margin-left: 0;
+  .vtab {
+    padding: 0 12px;
   }
-  .vbar--people .vbar__main {
-    grid-template-areas:
-      "brand tabs menu"
-      "switch switch switch";
-    row-gap: 0;
-    min-height: 52px;
-    padding-bottom: 0;
-  }
-  .vbar--people .vtabs {
-    justify-self: center;
-  }
-  .vyears {
-    gap: 1px;
+  .vbar__subbar {
+    gap: 0 12px;
+    padding: 0 clamp(24px, 4vw, 36px);
   }
   .vyear {
-    height: 40px;
-    padding: 0 12px;
-    font-size: 16px;
-  }
-  .vpages {
-    gap: 1px;
-    padding-left: 4px;
-    margin-left: 4px;
+    padding: 0 11px;
   }
   .vpage {
-    height: 40px;
-    padding: 0 14px;
-    font-size: 16px;
+    padding: 0 13px;
   }
   .vbrand__name {
     font-size: 16px;
@@ -396,35 +346,50 @@ html.is-page-pending .viewer-page {
 
 @media (max-width: 520px) {
   .vbar__main {
-    row-gap: 4px;
-    padding-bottom: 8px;
+    padding: 0 18px;
   }
-  .vbar__switch {
+  .vbar__subbar {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4px;
-    overflow: visible;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
+    gap: 4px 8px;
+    padding: 0 18px;
   }
-  .vyears,
-  .vpages {
-    padding: 2px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 0;
+  .vtab {
+    padding: 0 10px;
+    font-size: 17px;
   }
-  .vpages {
-    margin-left: 0;
-    border-left: 1px solid var(--line);
+  .vyear {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 14px;
   }
-  .vpages::before {
-    display: none;
-  }
-  .vyear,
   .vpage {
-    height: 38px;
+    height: 30px;
+    padding: 0 11px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .vbar__main {
+    column-gap: 10px;
+    padding: 0 16px;
+  }
+  .vbar__subbar {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .vbrand__mark {
+    height: 20px;
+  }
+  .vbrand__name {
+    font-size: 15px;
+  }
+  .vtabs {
+    gap: 0;
+  }
+  .vtab {
+    padding: 0 5px;
+    font-size: 15px;
   }
 }

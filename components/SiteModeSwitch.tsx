@@ -21,16 +21,6 @@ export function SiteModeSwitch({ active, snapshotHref, peopleHref }: Props) {
         </span>
       ) : (
         <Link className="vtab" href={snapshotHref}>
-          {active === "people" && (
-            <svg
-              className="vtab__back"
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" />
-            </svg>
-          )}
           Снимки
         </Link>
       )}

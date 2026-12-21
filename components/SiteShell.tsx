@@ -104,9 +104,9 @@ export function SiteShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const latestVersion = site.versions[site.versions.length - 1];
+  const defaultVersion = site.versions[0];
   const [snapshotYear, setSnapshotYear] = useState(
-    () => yearFromPath(site, pathname) ?? latestVersion.year,
+    () => yearFromPath(site, pathname) ?? defaultVersion.year,
   );
   const [pageId, setPageId] = useState("main");
   const [resolved, setResolved] = useState(false);
@@ -118,7 +118,7 @@ export function SiteShell({
 
   const currentVersion =
     site.versions.find((item) => item.year === snapshotYear) ??
-    latestVersion;
+    defaultVersion;
   const mainPage = mainPageOf(currentVersion);
   const activePage =
     currentVersion.pages.find((page) => page.id === pageId) ?? mainPage;
@@ -129,7 +129,7 @@ export function SiteShell({
     if (pathYear) {
       const version =
         site.versions.find((item) => item.year === pathYear) ??
-        latestVersion;
+        defaultVersion;
       const page = pageFromQuery(version, window.location.search);
       setSnapshotYear(version.year);
       setPageId(page.id);
@@ -141,7 +141,7 @@ export function SiteShell({
       }
     }
     setResolved(true);
-  }, [site, latestVersion]);
+  }, [site, defaultVersion]);
 
   /* Синхронизируем состояние при переходах между разделами через Link. */
   useEffect(() => {
@@ -149,11 +149,11 @@ export function SiteShell({
     const pathYear = yearFromPath(site, pathname);
     if (!pathYear) return;
     const version =
-      site.versions.find((item) => item.year === pathYear) ?? latestVersion;
+      site.versions.find((item) => item.year === pathYear) ?? defaultVersion;
     const page = pageFromQuery(version, window.location.search);
     setSnapshotYear(version.year);
     setPageId(page.id);
-  }, [pathname, resolved, site, latestVersion]);
+  }, [pathname, resolved, site, defaultVersion]);
 
   /* История браузера: переходы по годам и страницам снимка. */
   useEffect(() => {
@@ -162,14 +162,14 @@ export function SiteShell({
       if (!pathYear) return;
       const version =
         site.versions.find((item) => item.year === pathYear) ??
-        latestVersion;
+        defaultVersion;
       const page = pageFromQuery(version, window.location.search);
       setSnapshotYear(version.year);
       setPageId(page.id);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [site, latestVersion]);
+  }, [site, defaultVersion]);
 
   /* Запоминаем последний открытый снимок. */
   useEffect(() => {
@@ -278,7 +278,7 @@ export function SiteShell({
   };
 
   const yearsIndicator = useSlidingIndicator<HTMLElement>(currentVersion.year);
-  const pagesIndicator = useSlidingIndicator<HTMLDivElement>(activePage.id);
+  const pagesIndicator = useSlidingIndicator<HTMLElement>(activePage.id);
 
   const contextValue = useMemo<SiteViewValue>(
     () => ({
@@ -320,79 +320,79 @@ export function SiteShell({
               )}
               peopleHref={`/${site.id}/people/`}
             />
-            <div
-              className={`vbar__switch-slot${collapsed ? " is-collapsed" : ""}`}
-              aria-hidden={collapsed ? "true" : undefined}
-            >
-              <div className="vbar__switch" inert={collapsed}>
-                <nav
-                  className="vyears"
-                  aria-label="Год снимка"
-                  ref={yearsIndicator.ref}
-                >
-                  <span
-                    className="vswitch__indicator"
-                    style={yearsIndicator.style}
-                    aria-hidden="true"
-                  />
-                  {site.versions.map((item) => {
-                    const active = item.year === currentVersion.year;
-                    const targetPage =
-                      item.pages.find((page) => page.id === activePage.id) ??
-                      mainPageOf(item);
-                    return (
-                      <a
-                        key={item.year}
-                        className={`vyear${active ? " is-active" : ""}`}
-                        href={snapshotHref(site.id, item, targetPage)}
-                        aria-current={active ? "page" : undefined}
-                        onClick={(event) => handleYearClick(event, item)}
-                      >
-                        {item.year}
-                      </a>
-                    );
-                  })}
-                </nav>
-                <div
-                  className="vpages"
-                  aria-label="Страницы снимка"
-                  ref={pagesIndicator.ref}
-                >
-                  <span
-                    className="vswitch__indicator"
-                    style={pagesIndicator.style}
-                    aria-hidden="true"
-                  />
-                  {currentVersion.pages.length > 1 ? (
-                    currentVersion.pages.map((page) => {
-                      const active = page.id === activePage.id;
-                      return (
-                        <a
-                          key={page.id}
-                          className={`vpage${active ? " is-active" : ""}`}
-                          href={snapshotHref(site.id, currentVersion, page)}
-                          aria-current={active ? "page" : undefined}
-                          title={page.hint}
-                          onClick={(event) => handlePageClick(event, page)}
-                        >
-                          {page.label}
-                        </a>
-                      );
-                    })
-                  ) : (
-                    <span
-                      className="vpage is-active"
-                      aria-current="page"
-                      title={mainPage.hint}
-                    >
-                      {mainPage.label}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
           </div>
           <SiteMenu />
+        </div>
+        <div
+          className={`vbar__subbar-slot${collapsed ? " is-collapsed" : ""}`}
+          aria-hidden={collapsed ? "true" : undefined}
+        >
+          <div className="vbar__subbar" inert={collapsed}>
+            <nav
+              className="vseg vyears"
+              aria-label="Год снимка"
+              ref={yearsIndicator.ref}
+            >
+              <span
+                className="vswitch__indicator"
+                style={yearsIndicator.style}
+                aria-hidden="true"
+              />
+              {site.versions.map((item) => {
+                const active = item.year === currentVersion.year;
+                const targetPage =
+                  item.pages.find((page) => page.id === activePage.id) ??
+                  mainPageOf(item);
+                return (
+                  <a
+                    key={item.year}
+                    className={`vyear${active ? " is-active" : ""}`}
+                    href={snapshotHref(site.id, item, targetPage)}
+                    aria-current={active ? "page" : undefined}
+                    onClick={(event) => handleYearClick(event, item)}
+                  >
+                    {item.year}
+                  </a>
+                );
+              })}
+            </nav>
+            <nav
+              className="vseg vpages"
+              aria-label="Страницы снимка"
+              ref={pagesIndicator.ref}
+            >
+              <span
+                className="vswitch__indicator"
+                style={pagesIndicator.style}
+                aria-hidden="true"
+              />
+              {currentVersion.pages.length > 1 ? (
+                currentVersion.pages.map((page) => {
+                  const active = page.id === activePage.id;
+                  return (
+                    <a
+                      key={page.id}
+                      className={`vpage${active ? " is-active" : ""}`}
+                      href={snapshotHref(site.id, currentVersion, page)}
+                      aria-current={active ? "page" : undefined}
+                      title={page.hint}
+                      onClick={(event) => handlePageClick(event, page)}
+                    >
+                      {page.label}
+                    </a>
+                  );
+                })
+              ) : (
+                <span
+                  className="vpage is-active"
+                  aria-current="page"
+                  title={mainPage.hint}
+                >
+                  {mainPage.label}
+                </span>
+              )}
+            </nav>
+          </div>
         </div>
       </header>
       {children}
