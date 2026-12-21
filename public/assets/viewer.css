@@ -71,11 +71,30 @@ html.is-page-pending .viewer-page {
   fill: currentColor;
 }
 .vbrand__name {
+  display: inline-flex;
   font-family: var(--font-logo, var(--font-text));
   font-weight: 700;
   font-size: 18px;
   letter-spacing: 0.08em;
   line-height: 1;
+  font-variant-ligatures: none;
+  white-space: nowrap;
+}
+.vbrand__char {
+  position: relative;
+  display: inline-block;
+}
+.vbrand__char-ghost {
+  visibility: hidden;
+}
+.vbrand__char-glyph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 .vbar__switches {
