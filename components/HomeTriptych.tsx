@@ -1,7 +1,8 @@
 "use client";
 
 import { Brand } from "@/components/Brand";
-import { useEffect, useState, useRef, type CSSProperties, type FocusEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { SiteMenu } from "@/components/SiteMenu";
+import { useState, useRef, type CSSProperties, type FocusEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 const ISSUE_COLORS = ["#111", "#be392c", "#1f7a3d"] as const;
 
@@ -35,28 +36,7 @@ export function HomeTriptych() {
     pos: 0,
     moving: false,
   });
-  const [menuOpen, setMenuOpen] = useState(false);
   const lightRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [menuOpen]);
 
   function moveLight(event: ReactPointerEvent<HTMLElement>) {
     const light = lightRef.current;
@@ -105,49 +85,9 @@ export function HomeTriptych() {
       <header className="vbar vbar--home">
         <div className="vbar__main">
           <Brand />
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className={`vbar__menu${menuOpen ? " is-open" : ""}`}
-            aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={menuOpen}
-            aria-controls="site-menu"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          <SiteMenu />
         </div>
       </header>
-
-      {menuOpen && (
-        <nav className="vmenu" id="site-menu" aria-label="Меню сайта">
-          <a className="vmenu__link" href="/" onClick={() => setMenuOpen(false)}>
-            Сайты
-          </a>
-          <a
-            className="vmenu__link"
-            href="#about"
-            onClick={(event) => {
-              event.preventDefault();
-              setMenuOpen(false);
-            }}
-          >
-            О проекте
-          </a>
-          <a
-            className="vmenu__link"
-            href="#author"
-            onClick={(event) => {
-              event.preventDefault();
-              setMenuOpen(false);
-            }}
-          >
-            Об авторе
-          </a>
-        </nav>
-      )}
 
       <main
         className="triptych"
@@ -316,6 +256,7 @@ export function HomeTriptych() {
           <RegistrationMark position="br" />
         </a>
       </main>
+
     </>
   );
 }

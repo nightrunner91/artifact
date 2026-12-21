@@ -146,8 +146,8 @@ figure {
   flex: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 24px;
-  height: 16px;
+  width: 30px;
+  height: 20px;
   padding: 0;
   border: 0;
   background: none;
@@ -169,7 +169,7 @@ figure {
 }
 
 .vbar__menu.is-open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(9px) rotate(45deg);
 }
 
 .vbar__menu.is-open span:nth-child(2) {
@@ -177,7 +177,7 @@ figure {
 }
 
 .vbar__menu.is-open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-9px) rotate(-45deg);
 }
 
 /* ---------------------------------------------------------------- fullscreen menu */
@@ -216,7 +216,7 @@ figure {
   color: inherit;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(44px, 9.5vw, 168px);
+  font-size: clamp(40px, 8.6vw, 150px);
   line-height: 1;
   letter-spacing: -0.03em;
   text-align: right;

@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
-import { Brand } from "@/components/Brand";
+import { useSiteView } from "@/components/SiteShell";
 import { pageHref, type Site, type SiteVersion, type SnapshotPage } from "@/content/sites";
 
 const VIRTUAL_WIDTH = 1280;
@@ -15,40 +14,20 @@ type FrameLayer = {
   loaded: boolean;
 };
 
-function currentPageFromUrl(): string {
-  const params = new URLSearchParams(window.location.search);
-  return params.get("page") || "main";
-}
-
-function versionFromUrl(site: Site): SiteVersion | undefined {
-  const segments = window.location.pathname.split("/").filter(Boolean);
-  if (segments[0] !== site.id) return undefined;
-  return site.versions.find((item) => String(item.year) === segments[1]);
-}
-
 function frameKey(version: SiteVersion, page: SnapshotPage): string {
   return `${version.year}:${page.file}`;
 }
 
-export default function Viewer({
-  site,
-  version,
-}: {
-  site: Site;
-  version: SiteVersion;
-}) {
-  const [currentVersion, setCurrentVersion] = useState(version);
-  const [urlPageResolved, setUrlPageResolved] = useState(false);
+export default function Viewer({ site }: { site: Site }) {
+  const {
+    version: currentVersion,
+    activePage,
+    resolved: urlPageResolved,
+  } = useSiteView();
   const pages = currentVersion.pages;
-  const mainPage = pages.find((page) => page.id === "main") ?? pages[0];
 
-  const barRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLElement>(null);
 
-  const [activePageId, setActivePageId] = useState(mainPage.id);
-
-  const activePage =
-    pages.find((page) => page.id === activePageId) ?? mainPage;
   const activeKey = frameKey(currentVersion, activePage);
 
   const nextLayerId = useRef(1);
@@ -56,27 +35,12 @@ export default function Viewer({
   const [layers, setLayers] = useState<FrameLayer[]>(() => [
     {
       id: 0,
-      key: frameKey(version, mainPage),
-      version,
-      page: mainPage,
+      key: frameKey(currentVersion, activePage),
+      version: currentVersion,
+      page: activePage,
       loaded: true,
     },
   ]);
-
-  const findPage = useCallback(
-    (name: string, list: SnapshotPage[] = pages): SnapshotPage | undefined =>
-      list.find((page) => page.id === name),
-    [pages],
-  );
-
-  const updateBarHeight = useCallback(() => {
-    const bar = barRef.current;
-    if (!bar) return;
-    const height = `${bar.offsetHeight}px`;
-    if (document.documentElement.style.getPropertyValue("--bar-h") !== height) {
-      document.documentElement.style.setProperty("--bar-h", height);
-    }
-  }, []);
 
   const layoutFrame = useCallback(() => {
     const stage = stageRef.current;
@@ -128,31 +92,6 @@ export default function Viewer({
       window.removeEventListener("load", applyTitle);
     };
   }, [activePage]);
-
-  /* Начальная страница из ?page=. */
-  useEffect(() => {
-    const name = currentPageFromUrl();
-    const page = findPage(name);
-    if (page) setActivePageId(page.id);
-    setUrlPageResolved(true);
-  }, [findPage]);
-
-  /* Переключение страниц и годов через историю браузера. */
-  useEffect(() => {
-    const onPopState = () => {
-      const nextVersion = versionFromUrl(site) ?? version;
-      const nextMain =
-        nextVersion.pages.find((page) => page.id === "main") ??
-        nextVersion.pages[0];
-      const page =
-        nextVersion.pages.find((item) => item.id === currentPageFromUrl()) ??
-        nextMain;
-      setCurrentVersion(nextVersion);
-      setActivePageId(page.id);
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, [site, version]);
 
   /* Каждый переход добавляет новый слой iframe. Старый остаётся видимым,
      пока новый не загрузится, затем слои плавно сменяют друг друга. */
@@ -213,122 +152,30 @@ export default function Viewer({
     return () => window.clearTimeout(timer);
   }, [layers]);
 
-  /* Размер панели и масштаб снимка на узких экранах. */
+  /* Масштаб снимка на узких экранах. */
   useEffect(() => {
-    const onResize = () => {
-      updateBarHeight();
-      layoutFrame();
-    };
+    const onResize = () => layoutFrame();
 
-    updateBarHeight();
     layoutFrame();
     window.addEventListener("resize", onResize);
     window.addEventListener("load", onResize);
 
-    let barObserver: ResizeObserver | undefined;
     let stageObserver: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== "undefined") {
-      if (barRef.current) {
-        barObserver = new ResizeObserver(onResize);
-        barObserver.observe(barRef.current);
-      }
-      if (stageRef.current) {
-        stageObserver = new ResizeObserver(layoutFrame);
-        stageObserver.observe(stageRef.current);
-      }
+    if (typeof ResizeObserver !== "undefined" && stageRef.current) {
+      stageObserver = new ResizeObserver(layoutFrame);
+      stageObserver.observe(stageRef.current);
     }
 
     return () => {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", onResize);
-      barObserver?.disconnect();
       stageObserver?.disconnect();
     };
-  }, [layoutFrame, updateBarHeight]);
+  }, [layoutFrame]);
 
   useEffect(() => {
     layoutFrame();
   }, [layers.length, layoutFrame]);
-
-  const pushUrl = useCallback(
-    (targetVersion: SiteVersion, targetPage: SnapshotPage) => {
-      const targetMain =
-        targetVersion.pages.find((page) => page.id === "main") ??
-        targetVersion.pages[0];
-      const query =
-        targetPage.id === targetMain.id
-          ? ""
-          : `?page=${encodeURIComponent(targetPage.id)}`;
-      const url = `/${site.id}/${targetVersion.year}/${query}`;
-      try {
-        window.history.pushState(
-          { page: targetPage.id, version: targetVersion.year },
-          "",
-          url,
-        );
-      } catch {}
-    },
-    [site.id],
-  );
-
-  const navigateToPage = useCallback(
-    (name: string, push: boolean) => {
-      const page = findPage(name);
-      if (!page) return;
-      setActivePageId(page.id);
-      if (push) pushUrl(currentVersion, page);
-    },
-    [currentVersion, findPage, pushUrl],
-  );
-
-  const navigateToVersion = useCallback(
-    (targetVersion: SiteVersion, push: boolean) => {
-      const targetMain =
-        targetVersion.pages.find((page) => page.id === "main") ??
-        targetVersion.pages[0];
-      const targetPage =
-        targetVersion.pages.find((page) => page.id === activePage.id) ??
-        targetMain;
-      setCurrentVersion(targetVersion);
-      setActivePageId(targetPage.id);
-      if (push) pushUrl(targetVersion, targetPage);
-    },
-    [activePage.id, pushUrl],
-  );
-
-  const handlePageClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    page: SnapshotPage,
-  ) => {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-    event.preventDefault();
-    navigateToPage(page.id, true);
-  };
-
-  const handleYearClick = (
-    event: MouseEvent<HTMLAnchorElement>,
-    targetVersion: SiteVersion,
-  ) => {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-    event.preventDefault();
-    navigateToVersion(targetVersion, true);
-  };
 
   /* Внешние ссылки внутри снимка открываем в новой вкладке, чтобы просмотрщик
      не терял страницу. */
@@ -423,71 +270,6 @@ export default function Viewer({
 
   return (
     <div className="viewer-page">
-      <header
-        className={`vbar vbar--${site.id}`}
-        id="vbar"
-        ref={barRef}
-      >
-        <div className="vbar__main">
-          <Brand />
-          <div className="vbar__switches">
-            <nav className="vyears" aria-label="Год снимка">
-            {site.versions.map((item) => {
-              const active = item.year === currentVersion.year;
-              const targetMain =
-                item.pages.find((page) => page.id === "main") ?? item.pages[0];
-              const targetPage = item.pages.find(
-                (page) => page.id === activePage.id,
-              );
-              const pageQuery =
-                targetPage && targetPage.id !== targetMain.id
-                  ? `?page=${encodeURIComponent(targetPage.id)}`
-                  : "";
-              return (
-                <a
-                  key={item.year}
-                  className={`vyear${active ? " is-active" : ""}`}
-                  href={`/${site.id}/${item.year}/${pageQuery}`}
-                  aria-current={active ? "page" : undefined}
-                  onClick={(event) => handleYearClick(event, item)}
-                >
-                  {item.year}
-                </a>
-              );
-            })}
-          </nav>
-          {pages.length > 1 ? (
-            <nav className="vpages" aria-label="Страницы снимка">
-              {pages.map((page) => {
-                const active = page.id === activePage.id;
-                return (
-                  <a
-                    key={page.id}
-                    className={`vpage${active ? " is-active" : ""}`}
-                    href={`?page=${encodeURIComponent(page.id)}`}
-                    aria-current={active ? "page" : undefined}
-                    title={page.hint}
-                    onClick={(event) => handlePageClick(event, page)}
-                  >
-                    {page.label}
-                  </a>
-                );
-              })}
-            </nav>
-          ) : (
-            <div className="vpages" aria-label="Страницы снимка">
-              <span className="vpage is-active" aria-current="page">
-                {pages[0].label}
-              </span>
-            </div>
-          )}
-          </div>
-          <a className="vpeople" href={`/${site.id}/people/`}>
-            Люди <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </header>
-
       <main className="vstage" id="stage" ref={stageRef}>
         {layers.map((layer, index) => {
           const visible = index === lastLoadedIndex;

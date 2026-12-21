@@ -48,13 +48,18 @@ html.is-page-pending .viewer-page {
   align-items: center;
   column-gap: 18px;
   min-height: 70px;
-  padding: 0 20px;
+  padding: 0 clamp(24px, 2.4vw, 36px);
+}
+.vbar__main > .vbar__menu {
+  grid-column: 3;
+  justify-self: end;
+  align-self: center;
 }
 
 .vbrand {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   justify-self: start;
   flex-shrink: 0;
   padding: 6px 4px 6px 0;
@@ -67,14 +72,14 @@ html.is-page-pending .viewer-page {
   display: block;
   flex: none;
   width: auto;
-  height: 17px;
+  height: 23px;
   fill: currentColor;
 }
 .vbrand__name {
   display: inline-flex;
   font-family: var(--font-logo, var(--font-text));
   font-weight: 700;
-  font-size: 18px;
+  font-size: 20px;
   letter-spacing: 0.08em;
   line-height: 1;
   font-variant-ligatures: none;
@@ -97,46 +102,154 @@ html.is-page-pending .viewer-page {
   white-space: nowrap;
 }
 
-.vbar__switches {
+.vbar__center {
   grid-column: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   min-width: 0;
 }
 
+.vtabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+.vtabs__indicator {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  height: 2px;
+  background: var(--site-accent);
+  pointer-events: none;
+  transition: transform 0.34s var(--ease), width 0.34s var(--ease);
+}
+.vtab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease);
+}
+.vtab:hover {
+  color: var(--ink);
+}
+.vtab.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+.vtab__back {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vbar__switch-slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  margin-left: 28px;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    grid-template-columns 0.36s var(--ease),
+    grid-template-rows 0.36s var(--ease),
+    margin-left 0.36s var(--ease),
+    opacity 0.24s var(--ease),
+    transform 0.36s var(--ease);
+}
+.vbar__switch-slot.is-collapsed {
+  grid-template-columns: minmax(0, 0fr);
+  grid-template-rows: minmax(0, 0fr);
+  margin-left: 0;
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+
+.vbar__switch {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 3px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.vbar__switch :focus-visible {
+  outline-offset: -2px;
+}
 .vyears,
 .vpages {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   min-width: 0;
-  padding: 3px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+}
+.vpages {
+  padding-left: 5px;
+  margin-left: 5px;
+}
+.vpages::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.vswitch__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 0;
+  background: var(--site-accent);
+  pointer-events: none;
+  transition: transform 0.34s var(--ease), width 0.34s var(--ease);
 }
 .vyear,
 .vpage {
+  position: relative;
+  z-index: 1;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 999px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: color 0.2s var(--ease);
 }
 .vyear {
   font-variant-numeric: tabular-nums;
 }
-.vyear:hover,
-.vpage:hover {
+.vyear:hover:not(.is-active),
+.vpage:hover:not(.is-active) {
   color: var(--ink);
   background: var(--paper);
 }
@@ -144,34 +257,13 @@ html.is-page-pending .viewer-page {
 .vyear.is-active:hover,
 .vpage.is-active,
 .vpage.is-active:hover {
-  background: var(--site-accent);
+  background: transparent;
   color: #fff;
 }
 
-.vpeople {
-  grid-column: 3;
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 4px;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.2s var(--ease);
-}
-.vpeople span {
-  display: inline-block;
-  transition: transform 0.22s var(--ease);
-}
-.vpeople:hover {
-  color: var(--site-accent);
-}
-.vpeople:hover span {
-  transform: translateX(3px);
+.vbar--people {
+  position: sticky;
+  top: 0;
 }
 
 .vbar :focus-visible {
@@ -228,54 +320,111 @@ html.is-page-pending .viewer-page {
   color: #f0a297;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .vbar__main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "brand people"
-      "switches switches";
-    gap: 0;
+      "brand tabs menu"
+      "switch switch switch";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 6px;
     min-height: 0;
-    padding: 0 12px 8px;
+    padding: 0 clamp(24px, 4vw, 36px) 10px;
   }
   .vbrand {
     grid-area: brand;
     height: 48px;
     padding: 0;
   }
-  .vpeople {
-    grid-area: people;
-    align-self: center;
+  .vbar__main > .vbar__menu {
+    grid-area: menu;
     justify-self: end;
-    min-height: 48px;
-    padding: 0 2px;
+    align-self: center;
   }
-  .vbar__switches {
-    grid-area: switches;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
+  .vbar__main {
+    transition:
+      row-gap 0.36s var(--ease),
+      padding-bottom 0.36s var(--ease);
+  }
+  .vbar__center {
+    display: contents;
+  }
+  .vtabs {
+    grid-area: tabs;
+    justify-self: center;
+  }
+  .vbar__switch-slot {
+    grid-area: switch;
+    justify-self: center;
+    margin-left: 0;
+  }
+  .vbar--people .vbar__main {
+    grid-template-areas:
+      "brand tabs menu"
+      "switch switch switch";
+    row-gap: 0;
+    min-height: 52px;
+    padding-bottom: 0;
+  }
+  .vbar--people .vtabs {
+    justify-self: center;
   }
   .vyears {
-    padding: 2px;
     gap: 1px;
   }
   .vyear {
-    height: 36px;
-    padding: 0 10px;
-    font-size: 13.5px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 16px;
   }
   .vpages {
-    padding: 2px;
     gap: 1px;
+    padding-left: 4px;
+    margin-left: 4px;
   }
   .vpage {
-    height: 36px;
+    height: 40px;
     padding: 0 14px;
-    font-size: 14px;
+    font-size: 16px;
   }
   .vbrand__name {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .vbar__main {
+    row-gap: 4px;
+    padding-bottom: 8px;
+  }
+  .vbar__switch {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .vyears,
+  .vpages {
+    padding: 2px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .vpages {
+    margin-left: 0;
+    border-left: 1px solid var(--line);
+  }
+  .vpages::before {
+    display: none;
+  }
+  .vyear,
+  .vpage {
+    height: 38px;
   }
 }

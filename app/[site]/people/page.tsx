@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Brand } from "@/components/Brand";
 import { getPeople } from "@/content/people";
 import { getSite, sites } from "@/content/sites";
 
@@ -69,7 +68,6 @@ export default async function PeoplePage({
   const issueNumber = String(
     sites.findIndex((item) => item.id === site.id) + 1,
   ).padStart(2, "0");
-  const latestYear = site.versions[site.versions.length - 1].year;
   const names = [...people.names].sort(nameCollator.compare);
   const count = names.length;
   const snapshotCount = people.sources.length;
@@ -77,17 +75,6 @@ export default async function PeoplePage({
 
   return (
     <div className={`people-page people-page--${site.id}`}>
-      <header className="pbar">
-        <div className="pbar__inner">
-          <Brand />
-          <p className="pbar__title">{site.title}</p>
-          <a className="pbar__back" href={`/${site.id}/${latestYear}/`}>
-            <span aria-hidden="true">←</span>
-            К снимкам
-          </a>
-        </div>
-      </header>
-
       <main className="people">
         <div className="people__intro">
           <p className="people__eyebrow">Выпуск {issueNumber}</p>

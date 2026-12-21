@@ -51,5 +51,5 @@ export default async function ViewerPage({
   const version = site ? getVersion(site, year) : undefined;
   if (!site || !version) notFound();
 
-  return <Viewer site={site} version={version} />;
+  return <Viewer site={site} />;
 }
