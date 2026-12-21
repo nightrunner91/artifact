@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Brand } from "@/components/Brand";
+import { HomeTriptych } from "@/components/HomeTriptych";
 
 const SITE_URL = "https://artifact-theta-two.vercel.app";
 
@@ -41,56 +41,5 @@ export const viewport: Viewport = {
 };
 
 export default function HomePage() {
-  return (
-    <>
-      <a className="skip-link" href="#main">
-        Перейти к содержанию
-      </a>
-
-      <header className="vbar vbar--home">
-        <div className="vbar__main">
-          <Brand />
-        </div>
-      </header>
-
-      <main className="triptych" id="main">
-        <h1 className="visually-hidden">Архив восстановленных сайтов</h1>
-
-        <a
-          className="col home-issue home-issue--hitman"
-          href="/hitmangame/2013/"
-        >
-          <h2 className="home-issue__title">HitmanGame.ru</h2>
-          <p className="home-issue__desc">
-            Фанатский сайт о серии Hitman: новости, статьи, галереи и форум.
-          </p>
-          <p className="home-issue__years">2009 — 2013</p>
-        </a>
-
-        <a
-          className="col home-issue home-issue--assassin"
-          href="/assassingame/2015/"
-        >
-          <h2 className="home-issue__title">AssassinGame.ru</h2>
-          <p className="home-issue__desc">
-            Фанатский сайт о серии Assassin&apos;s Creed: новости, статьи,
-            галереи и форум.
-          </p>
-          <p className="home-issue__years">2010 — 2015</p>
-        </a>
-
-        <a
-          className="col home-issue home-issue--splinter"
-          href="/splintergame/2013/"
-        >
-          <h2 className="home-issue__title">SplinterGame.ru</h2>
-          <p className="home-issue__desc">
-            Фанатский сайт о серии Splinter Cell: новости, статьи, файлы и
-            галерея.
-          </p>
-          <p className="home-issue__years">2012 — 2013</p>
-        </a>
-      </main>
-    </>
-  );
+  return <HomeTriptych />;
 }
