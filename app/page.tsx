@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
+import { Brand } from "@/components/Brand";
 
 const SITE_URL = "https://artifact-theta-two.vercel.app";
 
 const HOME_TITLE = "Артефакт: архив восстановленных сайтов из веб-архива";
 const HOME_DESCRIPTION =
-  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.Ru, выпуск 02 — AssassinGame.Ru, выпуск 03 — SplinterGame.ru.";
+  "Артефакт собирает сайты из снимков Wayback Machine. Выпуск 01 — HitmanGame.ru, выпуск 02 — AssassinGame.ru, выпуск 03 — SplinterGame.ru.";
 const OG_TITLE = "Артефакт: архив восстановленных сайтов";
 const OG_DESCRIPTION =
-  "Выпуск 01 — HitmanGame.Ru. Выпуск 02 — AssassinGame.Ru. Выпуск 03 — SplinterGame.ru.";
+  "Выпуск 01 — HitmanGame.ru. Выпуск 02 — AssassinGame.ru. Выпуск 03 — SplinterGame.ru.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#17140f",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -48,12 +49,7 @@ export default function HomePage() {
 
       <header className="vbar vbar--home">
         <div className="vbar__main">
-          <a className="vbrand" href="/" aria-label="Артефакт, на главную">
-            <span className="vbrand__mark" aria-hidden="true">
-              А
-            </span>
-            <span className="vbrand__name">Артефакт</span>
-          </a>
+          <Brand />
         </div>
       </header>
 
@@ -64,7 +60,7 @@ export default function HomePage() {
           className="col home-issue home-issue--hitman"
           href="/hitmangame/2013/"
         >
-          <h2 className="home-issue__title">HitmanGame.Ru</h2>
+          <h2 className="home-issue__title">HitmanGame.ru</h2>
           <p className="home-issue__desc">
             Фанатский сайт о серии Hitman: новости, статьи, галереи и форум.
           </p>
@@ -75,7 +71,7 @@ export default function HomePage() {
           className="col home-issue home-issue--assassin"
           href="/assassingame/2015/"
         >
-          <h2 className="home-issue__title">AssassinGame.Ru</h2>
+          <h2 className="home-issue__title">AssassinGame.ru</h2>
           <p className="home-issue__desc">
             Фанатский сайт о серии Assassin&apos;s Creed: новости, статьи,
             галереи и форум.

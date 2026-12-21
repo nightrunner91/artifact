@@ -33,22 +33,22 @@ export type Site = {
 export const sites: Site[] = [
   {
     id: "hitmangame",
-    title: "HitmanGame.Ru",
+    title: "HitmanGame.ru",
     originalUrl: "http://hitmangame.ru/",
     created: "2016",
     versions: [
       {
         year: 2009,
-        title: "HitmanGame.Ru — 2009 · Артефакт",
+        title: "HitmanGame.ru — 2009 · Артефакт",
         description:
-          "Сохранённые страницы HitmanGame.Ru 2009 года: главная с шапкой-логотипом, свежими новостями, меню разделов и опросом, а также форум с тёмным дизайном на Ucoz. Снимки от 6 и 23 марта 2009 года.",
+          "Сохранённые страницы HitmanGame.ru 2009 года: главная с шапкой-логотипом, свежими новостями, меню разделов и опросом, а также форум с тёмным дизайном на Ucoz. Снимки от 6 и 23 марта 2009 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2010.html",
-            title: "HitmanGame.Ru — 2009 · Артефакт",
-            frameTitle: "Сохранённая главная страница HitmanGame.Ru за 2009 год",
+            title: "HitmanGame.ru — 2009 · Артефакт",
+            frameTitle: "Сохранённая главная страница HitmanGame.ru за 2009 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20100306182528/http://hitmangame.ru/",
@@ -57,8 +57,8 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-2010.html",
-            title: "Форум HitmanGame.Ru — 2009 · Артефакт",
-            frameTitle: "Сохранённая страница форума HitmanGame.Ru за 2009 год",
+            title: "Форум HitmanGame.ru — 2009 · Артефакт",
+            frameTitle: "Сохранённая страница форума HitmanGame.ru за 2009 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20100323142239/http://hitmangame.ru/forum/",
@@ -67,16 +67,16 @@ export const sites: Site[] = [
       },
       {
         year: 2011,
-        title: "HitmanGame.Ru — 2011 · Артефакт",
+        title: "HitmanGame.ru — 2011 · Артефакт",
         description:
-          "Сохранённые страницы HitmanGame.Ru 2011 года: главная с шапкой Hitman: Absolution и форум. Снимки от 18 и 24 сентября 2011 года.",
+          "Сохранённые страницы HitmanGame.ru 2011 года: главная с шапкой Hitman: Absolution и форум. Снимки от 18 и 24 сентября 2011 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2011.html",
-            title: "HitmanGame.Ru — 2011 · Артефакт",
-            frameTitle: "Сохранённая главная страница HitmanGame.Ru за 2011 год",
+            title: "HitmanGame.ru — 2011 · Артефакт",
+            frameTitle: "Сохранённая главная страница HitmanGame.ru за 2011 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20110924232813/http://hitmangame.ru/",
@@ -85,8 +85,8 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-2011.html",
-            title: "Форум HitmanGame.Ru — 2011 · Артефакт",
-            frameTitle: "Сохранённая страница форума HitmanGame.Ru за 2011 год",
+            title: "Форум HitmanGame.ru — 2011 · Артефакт",
+            frameTitle: "Сохранённая страница форума HitmanGame.ru за 2011 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20110918130840/http://hitmangame.ru/forum/",
@@ -95,16 +95,16 @@ export const sites: Site[] = [
       },
       {
         year: 2013,
-        title: "HitmanGame.Ru — 2013 · Артефакт",
+        title: "HitmanGame.ru — 2013 · Артефакт",
         description:
-          "Сохранённые страницы HitmanGame.Ru 2013 года: главная с тёмным журнальным дизайном и форум. Снимки мая и июня 2013 года.",
+          "Сохранённые страницы HitmanGame.ru 2013 года: главная с тёмным журнальным дизайном и форум. Снимки мая и июня 2013 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-main.html",
-            title: "HitmanGame.Ru — 2013 · Артефакт",
-            frameTitle: "Сохранённая главная страница HitmanGame.Ru за 2013 год",
+            title: "HitmanGame.ru — 2013 · Артефакт",
+            frameTitle: "Сохранённая главная страница HitmanGame.ru за 2013 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20170617043224/http://hitmangame.ru/",
@@ -113,8 +113,8 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-main.html",
-            title: "Форум HitmanGame.Ru — 2013 · Артефакт",
-            frameTitle: "Сохранённая страница форума HitmanGame.Ru за 2013 год",
+            title: "Форум HitmanGame.ru — 2013 · Артефакт",
+            frameTitle: "Сохранённая страница форума HitmanGame.ru за 2013 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20170530010332/http://hitmangame.ru/forum/index.html",
@@ -125,23 +125,23 @@ export const sites: Site[] = [
   },
   {
     id: "assassingame",
-    title: "AssassinGame.Ru",
+    title: "AssassinGame.ru",
     originalUrl: "http://assassingame.ru/",
     created: "2010",
     versions: [
       {
         year: 2010,
-        title: "AssassinGame.Ru — 2010 · Артефакт",
+        title: "AssassinGame.ru — 2010 · Артефакт",
         description:
-          "Сохранённые страницы AssassinGame.Ru 2010 года: главная с шапкой, меню разделов серии Assassin's Creed, свежими новостями, опросом и обратным отсчётом, а также форум на Borda.ru со списком разделов, статистикой и посетителями. Снимки от 13 октября и 9 июля 2010 года.",
+          "Сохранённые страницы AssassinGame.ru 2010 года: главная с шапкой, меню разделов серии Assassin's Creed, свежими новостями, опросом и обратным отсчётом, а также форум на Borda.ru со списком разделов, статистикой и посетителями. Снимки от 13 октября и 9 июля 2010 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2010.html",
-            title: "AssassinGame.Ru — 2010 · Артефакт",
+            title: "AssassinGame.ru — 2010 · Артефакт",
             frameTitle:
-              "Сохранённая главная страница AssassinGame.Ru за 2010 год",
+              "Сохранённая главная страница AssassinGame.ru за 2010 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20101013075730/http://assassingame.ru/",
@@ -150,9 +150,9 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-2010.html",
-            title: "Форум AssassinGame.Ru — 2010 · Артефакт",
+            title: "Форум AssassinGame.ru — 2010 · Артефакт",
             frameTitle:
-              "Сохранённая страница форума AssassinGame.Ru за 2010 год",
+              "Сохранённая страница форума AssassinGame.ru за 2010 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20100709032223/http://assassinsgame.forum24.ru/",
@@ -161,17 +161,17 @@ export const sites: Site[] = [
       },
       {
         year: 2011,
-        title: "AssassinGame.Ru — 2011 · Артефакт",
+        title: "AssassinGame.ru — 2011 · Артефакт",
         description:
-          "Сохранённые страницы AssassinGame.Ru 2011 года: главная с шапкой, переключателем светлой и тёмной тем, меню разделов серии Assassin's Creed, свежими новостями, опросом, календарём и галереей, а также форум со списком разделов, статистикой и посетителями. Снимки от 22 марта и 13 января 2011 года.",
+          "Сохранённые страницы AssassinGame.ru 2011 года: главная с шапкой, переключателем светлой и тёмной тем, меню разделов серии Assassin's Creed, свежими новостями, опросом, календарём и галереей, а также форум со списком разделов, статистикой и посетителями. Снимки от 22 марта и 13 января 2011 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2012.html",
-            title: "AssassinGame.Ru — 2011 · Артефакт",
+            title: "AssassinGame.ru — 2011 · Артефакт",
             frameTitle:
-              "Сохранённая главная страница AssassinGame.Ru за 2011 год",
+              "Сохранённая главная страница AssassinGame.ru за 2011 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20120322010522/http://assassingame.ru/",
@@ -180,9 +180,9 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-2012.html",
-            title: "Форум AssassinGame.Ru — 2011 · Артефакт",
+            title: "Форум AssassinGame.ru — 2011 · Артефакт",
             frameTitle:
-              "Сохранённая страница форума AssassinGame.Ru за 2011 год",
+              "Сохранённая страница форума AssassinGame.ru за 2011 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20120113125733/http://forum.assassingame.ru/",
@@ -191,17 +191,17 @@ export const sites: Site[] = [
       },
       {
         year: 2012,
-        title: "AssassinGame.Ru — 2012 · Артефакт",
+        title: "AssassinGame.ru — 2012 · Артефакт",
         description:
-          "Сохранённая главная страница AssassinGame.Ru 2012 года: светлый дизайн на Ucoz с шапкой Assassin's Creed III, тёмным меню, лентой новостей с видео и скриншотами, боковой навигацией по разделам серии, поиском, календарём, опросом и комментариями. Снимок от 18 июня 2012 года.",
+          "Сохранённая главная страница AssassinGame.ru 2012 года: светлый дизайн на Ucoz с шапкой Assassin's Creed III, тёмным меню, лентой новостей с видео и скриншотами, боковой навигацией по разделам серии, поиском, календарём, опросом и комментариями. Снимок от 18 июня 2012 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2012-06.html",
-            title: "AssassinGame.Ru — 2012 · Артефакт",
+            title: "AssassinGame.ru — 2012 · Артефакт",
             frameTitle:
-              "Сохранённая главная страница AssassinGame.Ru за 2012 год",
+              "Сохранённая главная страница AssassinGame.ru за 2012 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20120618185151/http://assassingame.ru/",
@@ -210,17 +210,17 @@ export const sites: Site[] = [
       },
       {
         year: 2013,
-        title: "AssassinGame.Ru — 2013 · Артефакт",
+        title: "AssassinGame.ru — 2013 · Артефакт",
         description:
-          "Сохранённые страницы AssassinGame.Ru 2013 года: главная в новом дизайне на Ucoz с шапкой Assassin's Creed IV: Black Flag, слайдером, лентой новостей, календарём, профилем и виджетом сообщества, а также форум со списком разделов, статистикой и посетителями. Снимки от 25 июня и 13 июня 2013 года.",
+          "Сохранённые страницы AssassinGame.ru 2013 года: главная в новом дизайне на Ucoz с шапкой Assassin's Creed IV: Black Flag, слайдером, лентой новостей, календарём, профилем и виджетом сообщества, а также форум со списком разделов, статистикой и посетителями. Снимки от 25 июня и 13 июня 2013 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2013.html",
-            title: "AssassinGame.Ru — 2013 · Артефакт",
+            title: "AssassinGame.ru — 2013 · Артефакт",
             frameTitle:
-              "Сохранённая главная страница AssassinGame.Ru за 2013 год",
+              "Сохранённая главная страница AssassinGame.ru за 2013 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20130625131225/http://assassingame.ru/",
@@ -229,9 +229,9 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-2013.html",
-            title: "Форум AssassinGame.Ru — 2013 · Артефакт",
+            title: "Форум AssassinGame.ru — 2013 · Артефакт",
             frameTitle:
-              "Сохранённая страница форума AssassinGame.Ru за 2013 год",
+              "Сохранённая страница форума AssassinGame.ru за 2013 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20130613144413/http://assassingame.ru/forum/",
@@ -240,17 +240,17 @@ export const sites: Site[] = [
       },
       {
         year: 2015,
-        title: "AssassinGame.Ru — 2015 · Артефакт",
+        title: "AssassinGame.ru — 2015 · Артефакт",
         description:
-          "Сохранённые страницы AssassinGame.Ru 2015 года: главная в светлом дизайне на Ucoz с верхним меню, лентой новостей о Assassin's Creed Syndicate, рубриками, поиском, календарём, профилем и комментариями, а также форум со списком разделов серии, статистикой и днём рождения участника. Снимки от 1 декабря 2015 года и 5 июля 2017 года.",
+          "Сохранённые страницы AssassinGame.ru 2015 года: главная в светлом дизайне на Ucoz с верхним меню, лентой новостей о Assassin's Creed Syndicate, рубриками, поиском, календарём, профилем и комментариями, а также форум со списком разделов серии, статистикой и днём рождения участника. Снимки от 1 декабря 2015 года и 5 июля 2017 года.",
         pages: [
           {
             id: "main",
             label: "Главная",
             file: "site-2015.html",
-            title: "AssassinGame.Ru — 2015 · Артефакт",
+            title: "AssassinGame.ru — 2015 · Артефакт",
             frameTitle:
-              "Сохранённая главная страница AssassinGame.Ru за 2015 год",
+              "Сохранённая главная страница AssassinGame.ru за 2015 год",
             direct: "главную",
             original:
               "https://web.archive.org/web/20170716001438/http://assassingame.ru/",
@@ -259,9 +259,9 @@ export const sites: Site[] = [
             id: "forum",
             label: "Форум",
             file: "forum-2015.html",
-            title: "Форум AssassinGame.Ru — 2015 · Артефакт",
+            title: "Форум AssassinGame.ru — 2015 · Артефакт",
             frameTitle:
-              "Сохранённая страница форума AssassinGame.Ru за 2015 год",
+              "Сохранённая страница форума AssassinGame.ru за 2015 год",
             direct: "форум",
             original:
               "https://web.archive.org/web/20170705012015/http://assassingame.ru/forum/",

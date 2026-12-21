@@ -1,4 +1,4 @@
-@import url("fonts/ptsans.css");
+@import url("fonts/artifact-fonts.css");
 
 /* ==========================================================================
    Артефакт — общий стиль: шрифты, токены и главная страница
@@ -20,8 +20,9 @@
   --paper-muted: rgba(244, 239, 228, 0.68);
   --paper-line: rgba(244, 239, 228, 0.16);
 
-  --font-display: "PtSans", "Segoe UI", "Trebuchet MS", Helvetica, Verdana, Arial, sans-serif;
-  --font-text: "PtSans", "Segoe UI", "Trebuchet MS", Helvetica, Verdana, Arial, sans-serif;
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+  --font-text: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-logo: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --pad-x: clamp(20px, 2.2vw, 56px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -105,19 +106,24 @@ figure {
 }
 
 /* ---------------------------------------------------------------- top bar */
-.vbar--home {
+.vbar.vbar--home {
   height: var(--bar-h, 58px);
+  background: #fff;
+  border-bottom-color: var(--line);
+  color: var(--ink);
 }
 .vbar--home .vbar__main {
   display: flex;
   align-items: center;
+  justify-content: center;
   height: 100%;
   min-height: 0;
   padding: 0 20px;
 }
 .vbar--home .vbrand {
   height: auto;
-  padding: 6px 4px 6px 0;
+  padding: 6px 0;
+  color: #000;
 }
 
 /* ---------------------------------------------------------------- triptych */
@@ -150,29 +156,32 @@ figure {
 }
 
 .home-issue {
+  --issue-hover: #111;
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 2.4vw, 36px);
   background: #fff;
   text-decoration: none;
-  transition: background-color 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 .home-issue--hitman {
   color: #111;
 }
 .home-issue--assassin {
+  --issue-hover: #be392c;
   color: #be392c;
 }
 .home-issue--splinter {
+  --issue-hover: #1f7a3d;
   color: #1f7a3d;
 }
 
 .home-issue__title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(27px, 3.2vw, 46px);
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-size: clamp(28px, 3.2vw, 47px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 .home-issue__desc {
   margin-top: clamp(20px, 1.8vw, 28px);
@@ -186,12 +195,17 @@ figure {
   padding-top: 32px;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(28px, 2.8vw, 44px);
+  font-size: clamp(29px, 2.8vw, 45px);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
+a.home-issue:hover,
+a.home-issue:focus-visible {
+  background: var(--issue-hover);
+  color: #fff;
+}
 a.home-issue:hover .home-issue__title,
 a.home-issue:focus-visible .home-issue__title {
   text-decoration: underline;
@@ -199,10 +213,11 @@ a.home-issue:focus-visible .home-issue__title {
   text-underline-offset: 0.14em;
 }
 a.home-issue:focus-visible {
+  outline-color: #fff;
   outline-offset: -6px;
 }
 a.home-issue:active {
-  background: #f5f5f5;
+  filter: brightness(0.9);
 }
 
 /* ---------------------------------------------------------------- responsive */

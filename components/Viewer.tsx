@@ -2,12 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
+import { Brand } from "@/components/Brand";
 import { pageHref, type Site, type SiteVersion, type SnapshotPage } from "@/content/sites";
 
 const VIRTUAL_WIDTH = 1280;
-const SCALE_KEY = "artifact-view-scale";
-
-type ScaleMode = "fit" | "actual";
 
 type FrameLayer = {
   id: number;
@@ -48,8 +46,6 @@ export default function Viewer({
   const stageRef = useRef<HTMLElement>(null);
 
   const [activePageId, setActivePageId] = useState(mainPage.id);
-  const [scaleMode, setScaleMode] = useState<ScaleMode>("fit");
-  const [canScale, setCanScale] = useState(false);
 
   const activePage =
     pages.find((page) => page.id === activePageId) ?? mainPage;
@@ -66,8 +62,6 @@ export default function Viewer({
       loaded: true,
     },
   ]);
-
-  const scaleModeRef = useRef<ScaleMode>("fit");
 
   const findPage = useCallback(
     (name: string, list: SnapshotPage[] = pages): SnapshotPage | undefined =>
@@ -92,10 +86,7 @@ export default function Viewer({
 
     const width = stage.clientWidth;
     const height = stage.clientHeight;
-    const can = width < VIRTUAL_WIDTH;
-    setCanScale((previous) => (previous === can ? previous : can));
-
-    const fit = can && scaleModeRef.current === "fit";
+    const fit = width < VIRTUAL_WIDTH;
     const scale = fit ? width / VIRTUAL_WIDTH : 1;
     frames.forEach((frame) => {
       if (fit) {
@@ -222,16 +213,8 @@ export default function Viewer({
     return () => window.clearTimeout(timer);
   }, [layers]);
 
-  /* Размер панели, масштаб снимка на узких экранах, сохранённый режим. */
+  /* Размер панели и масштаб снимка на узких экранах. */
   useEffect(() => {
-    try {
-      const saved = sessionStorage.getItem(SCALE_KEY);
-      if (saved === "actual" || saved === "fit") {
-        scaleModeRef.current = saved;
-        setScaleMode(saved);
-      }
-    } catch {}
-
     const onResize = () => {
       updateBarHeight();
       layoutFrame();
@@ -265,7 +248,7 @@ export default function Viewer({
 
   useEffect(() => {
     layoutFrame();
-  }, [scaleMode, layers.length, layoutFrame]);
+  }, [layers.length, layoutFrame]);
 
   const pushUrl = useCallback(
     (targetVersion: SiteVersion, targetPage: SnapshotPage) => {
@@ -345,16 +328,6 @@ export default function Viewer({
     }
     event.preventDefault();
     navigateToVersion(targetVersion, true);
-  };
-
-  const toggleScale = () => {
-    const next: ScaleMode = scaleModeRef.current === "fit" ? "actual" : "fit";
-    scaleModeRef.current = next;
-    try {
-      sessionStorage.setItem(SCALE_KEY, next);
-    } catch {}
-    setScaleMode(next);
-    layoutFrame();
   };
 
   /* Внешние ссылки внутри снимка открываем в новой вкладке, чтобы просмотрщик
@@ -440,11 +413,6 @@ export default function Viewer({
     };
   }, [layers, prepareFrame]);
 
-  const toggleLabel =
-    scaleMode === "fit"
-      ? "Показать страницу в натуральную величину"
-      : "Вписать страницу по ширине экрана";
-
   let lastLoadedIndex = -1;
   for (let index = layers.length - 1; index >= 0; index -= 1) {
     if (layers[index].loaded) {
@@ -455,16 +423,15 @@ export default function Viewer({
 
   return (
     <div className="viewer-page">
-      <header className="vbar" id="vbar" ref={barRef}>
+      <header
+        className={`vbar vbar--${site.id}`}
+        id="vbar"
+        ref={barRef}
+      >
         <div className="vbar__main">
-          <a className="vbrand" href="/" aria-label="Артефакт, на главную">
-            <span className="vbrand__mark" aria-hidden="true">
-              А
-            </span>
-            <span className="vbrand__name">Артефакт</span>
-          </a>
-          <span className="vbar__site">{site.title}</span>
-          <nav className="vyears" aria-label="Год снимка">
+          <Brand />
+          <div className="vbar__switches">
+            <nav className="vyears" aria-label="Год снимка">
             {site.versions.map((item) => {
               const active = item.year === currentVersion.year;
               const targetMain =
@@ -514,29 +481,6 @@ export default function Viewer({
               </span>
             </div>
           )}
-          <div className="vbar__tools">
-            <button
-              className="vtool"
-              type="button"
-              id="scaleToggle"
-              hidden={!canScale}
-              onClick={toggleScale}
-              aria-label={toggleLabel}
-              aria-pressed={scaleMode === "actual"}
-            >
-              {scaleMode === "fit" ? "100%" : "Вписать"}
-            </button>
-            <a
-              className="vbar__origin"
-              id="originLink"
-              href={activePage.original}
-              target="_blank"
-              rel="noopener"
-              aria-label={`Открыть оригинальный снимок ${currentVersion.year} года в веб-архиве`}
-            >
-              <span className="vbar__origin-text">Оригинал</span>{" "}
-              <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </header>
