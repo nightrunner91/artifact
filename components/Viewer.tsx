@@ -4,8 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useSiteView } from "@/components/SiteShell";
 import { pageHref, type Site, type SiteVersion, type SnapshotPage } from "@/content/sites";
 
-const VIRTUAL_WIDTH = 1280;
-
 type FrameLayer = {
   id: number;
   key: string;
@@ -26,8 +24,6 @@ export default function Viewer({ site }: { site: Site }) {
   } = useSiteView();
   const pages = currentVersion.pages;
 
-  const stageRef = useRef<HTMLElement>(null);
-
   const activeKey = frameKey(currentVersion, activePage);
 
   const nextLayerId = useRef(1);
@@ -41,29 +37,6 @@ export default function Viewer({ site }: { site: Site }) {
       loaded: true,
     },
   ]);
-
-  const layoutFrame = useCallback(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    const frames = stage.querySelectorAll<HTMLIFrameElement>(".vframe");
-    if (!frames.length) return;
-
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
-    const fit = width < VIRTUAL_WIDTH;
-    const scale = fit ? width / VIRTUAL_WIDTH : 1;
-    frames.forEach((frame) => {
-      if (fit) {
-        frame.style.width = `${VIRTUAL_WIDTH}px`;
-        frame.style.height = `${Math.ceil(height / scale)}px`;
-        frame.style.transform = `scale(${scale})`;
-      } else {
-        frame.style.width = "100%";
-        frame.style.height = "100%";
-        frame.style.transform = "none";
-      }
-    });
-  }, []);
 
   /* Заголовок вкладки для активной страницы. Next выставляет заголовок из
      метаданных страницы после гидратации, поэтому возвращаем своё значение,
@@ -151,31 +124,6 @@ export default function Viewer({ site }: { site: Site }) {
     }, 320);
     return () => window.clearTimeout(timer);
   }, [layers]);
-
-  /* Масштаб снимка на узких экранах. */
-  useEffect(() => {
-    const onResize = () => layoutFrame();
-
-    layoutFrame();
-    window.addEventListener("resize", onResize);
-    window.addEventListener("load", onResize);
-
-    let stageObserver: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== "undefined" && stageRef.current) {
-      stageObserver = new ResizeObserver(layoutFrame);
-      stageObserver.observe(stageRef.current);
-    }
-
-    return () => {
-      window.removeEventListener("resize", onResize);
-      window.removeEventListener("load", onResize);
-      stageObserver?.disconnect();
-    };
-  }, [layoutFrame]);
-
-  useEffect(() => {
-    layoutFrame();
-  }, [layers.length, layoutFrame]);
 
   /* Внешние ссылки внутри снимка открываем в новой вкладке, чтобы просмотрщик
      не терял страницу. */
@@ -270,7 +218,7 @@ export default function Viewer({ site }: { site: Site }) {
 
   return (
     <div className="viewer-page">
-      <main className="vstage" id="stage" ref={stageRef}>
+      <main className="vstage" id="stage">
         {layers.map((layer, index) => {
           const visible = index === lastLoadedIndex;
           return (

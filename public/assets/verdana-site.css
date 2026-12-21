@@ -1,8 +1,8 @@
-/* Единый шрифт для восстановленных снимков и интерфейса «Артефакта» */
-@import url("fonts/ptsans.css");
+/* Единый шрифт для восстановленных снимков */
+@import url("fonts/verdana.css");
 
 html,
 body,
 body * {
-  font-family: "PtSans", "Segoe UI", "Trebuchet MS", Helvetica, Verdana, Arial, sans-serif !important;
+  font-family: "Verdana", Tahoma, Arial, sans-serif !important;
 }
