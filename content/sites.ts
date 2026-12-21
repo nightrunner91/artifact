@@ -295,6 +295,25 @@ export const sites: Site[] = [
           },
         ],
       },
+      {
+        year: 2013,
+        title: "SplinterGame.ru — 2013 · Артефакт",
+        description:
+          "Сохранённая главная страница SplinterGame.ru 2013 года: русский фан-сайт Splinter Cell в обновлённом дизайне с шапкой Splinter Cell: Blacklist, слайдером, меню разделов, лентой новостей, обсуждениями на форуме, входом в профиль, поиском, категориями и футером. Снимок от 19 июля 2013 года.",
+        pages: [
+          {
+            id: "main",
+            label: "Главная",
+            file: "site-2013.html",
+            title: "SplinterGame.ru — 2013 · Артефакт",
+            frameTitle:
+              "Сохранённая главная страница SplinterGame.ru за 2013 год",
+            direct: "главную",
+            original:
+              "https://web.archive.org/web/20130719102244/http://splintergame.ru/",
+          },
+        ],
+      },
     ],
   },
 ];

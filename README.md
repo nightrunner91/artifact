@@ -6,7 +6,7 @@
 
 Второй выпуск — фанатский сайт о серии Assassin's Creed **AssassinGame.Ru**. В архиве главные страницы и форумы 2010, 2011, 2012, 2013 и 2015 годов: старая светлая версия, обновлённый дизайн с переключателем светлой и тёмной тем, светлый дизайн на Ucoz с шапкой Assassin's Creed III, списки разделов форумов со статистикой, тёмный дизайн на Ucoz с шапкой Assassin's Creed IV: Black Flag и светлый дизайн на Ucoz с лентой новостей о Assassin's Creed Syndicate.
 
-Третий выпуск — фанатский сайт о серии Splinter Cell **SplinterGame.ru** образца 2012 года: шапка с логотипом, тёмное меню разделов, лента новостей о Splinter Cell: Blacklist, календарь, опрос, полезные ссылки, обсуждения и футер с юридическим текстом.
+Третий выпуск — фанатский сайт о серии Splinter Cell **SplinterGame.ru** в двух версиях. В 2012 году — шапка с логотипом, тёмное меню разделов, лента новостей о Splinter Cell: Blacklist, календарь, опрос, полезные ссылки, обсуждения и футер с юридическим текстом. В 2013 году — обновлённый дизайн с шапкой Splinter Cell: Blacklist, слайдером, меню разделов, лентой новостей, обсуждениями на форуме, входом в профиль, поиском, категориями и футером.
 
 Демо: [artifact-theta-two.vercel.app](https://artifact-theta-two.vercel.app/).
 
@@ -52,7 +52,8 @@
 │   │   └── ...                       # оригинальные css, js и изображения снимков
 │   └── splintergame/                 # выпуск 03: сохранённые страницы и их ресурсы
 │       ├── site-2012.html            # главная, снимок 24.06.2012
-│       └── ...                       # восстановленные css, js, логотип и иллюстрации
+│       ├── site-2013.html            # главная, снимок 19.07.2013
+│       └── ...                       # css, js, шрифты, логотип и иллюстрации снимков
 ├── next.config.ts                    # output: 'export', trailingSlash
 └── vercel.json                       # кэширование статики на Vercel
 ```
@@ -72,7 +73,7 @@ npm install
 npm run dev
 ```
 
-Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/`, `http://localhost:3000/assassingame/2010/?page=forum`, `http://localhost:3000/assassingame/2011/`, `http://localhost:3000/assassingame/2011/?page=forum`, `http://localhost:3000/assassingame/2012/`, `http://localhost:3000/assassingame/2013/`, `http://localhost:3000/assassingame/2013/?page=forum`, `http://localhost:3000/assassingame/2015/`, `http://localhost:3000/assassingame/2015/?page=forum` или `http://localhost:3000/splintergame/2012/`.
+Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/`, `http://localhost:3000/assassingame/2010/?page=forum`, `http://localhost:3000/assassingame/2011/`, `http://localhost:3000/assassingame/2011/?page=forum`, `http://localhost:3000/assassingame/2012/`, `http://localhost:3000/assassingame/2013/`, `http://localhost:3000/assassingame/2013/?page=forum`, `http://localhost:3000/assassingame/2015/`, `http://localhost:3000/assassingame/2015/?page=forum` или `http://localhost:3000/splintergame/2012/`, `http://localhost:3000/splintergame/2013/`.
 
 Проверка production-сборки:
 
@@ -97,4 +98,4 @@ npm run preview
 
 ## Материалы
 
-Снимки страниц взяты из публичного архива Wayback Machine (Internet Archive). HitmanGame.Ru, AssassinGame.Ru и SplinterGame.ru — фанатские сайты, права на их материалы принадлежат авторам, а Splinter Cell — торговая марка Ubisoft. У снимка SplinterGame.ru 2012 года в веб-архиве не сохранились исходный css и часть иллюстраций, поэтому вёрстка восстановлена по разметке, а недостающие изображения взяты из более поздних материалов того же сайта. Шрифты Literata и Onest распространяются по лицензии SIL Open Font License.
+Снимки страниц взяты из публичного архива Wayback Machine (Internet Archive). HitmanGame.Ru, AssassinGame.Ru и SplinterGame.ru — фанатские сайты, права на их материалы принадлежат авторам, а Splinter Cell — торговая марка Ubisoft. У снимка SplinterGame.ru 2012 года в веб-архиве не сохранились исходный css и часть иллюстраций, поэтому вёрстка восстановлена по разметке, а недостающие изображения взяты из более поздних материалов того же сайта. Снимок 2013 года сохранён с оригинальными стилями, шрифтами и изображениями. Шрифты Literata и Onest распространяются по лицензии SIL Open Font License.

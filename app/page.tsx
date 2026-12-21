@@ -85,14 +85,14 @@ export default function HomePage() {
 
         <a
           className="col home-issue home-issue--splinter"
-          href="/splintergame/2012/"
+          href="/splintergame/2013/"
         >
           <h2 className="home-issue__title">SplinterGame.ru</h2>
           <p className="home-issue__desc">
             Фанатский сайт о серии Splinter Cell: новости, статьи, файлы и
             галерея.
           </p>
-          <p className="home-issue__years">2012</p>
+          <p className="home-issue__years">2012 — 2013</p>
         </a>
       </main>
     </>

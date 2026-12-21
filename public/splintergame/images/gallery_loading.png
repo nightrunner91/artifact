@@ -1,0 +1,24 @@
+﻿<html>
+<head>
+<title>SplinterGame.ru — Ошибка 404 — Страницы не существует</title>
+<style>
+@font-face{font-family: 'PTSans';src: url('PtSans.eot?') format('eot'),url('PtSans.woff') format('woff'),url('PtSans.ttf') format('truetype');}
+a{padding:0 10 0 10px;}
+a:link{text-decoration:underline;color:#46b939;}
+a:active{text-decoration:underline;color:#46b939;}
+a:visited{text-decoration:underline;color:#46b939;}
+a:hover{text-decoration:none;color:#3dad30;}
+body {background-image:url('http://splintergame.ru/images/main_bg.jpg');background-attachment:fixed;background-repeat:no-repeat;background-position:center top;background-color:#fff;padding:100px;}
+td,body{font-family:PtSans,Segoe UI,Trebuchet MS,Helvetica,verdana,tahoma,times,arial;font-size:10pt;color:#fff;text-shadow:#000 1px 1px 1px;}
+.queryField{background-color:#262626;border:0px;color:#999;font-family:PtSans,Segoe UI,Trebuchet MS,Helvetica,Verdana,Arial,sans-serif;width:75%;height:55px;margin:0px;font-size:16px;text-transform:uppercase;padding:0 10 0 15px;text-align:center;-webkit-box-shadow:3px 3px 5px rgba(0, 0, 0, 0.6);-moz-box-shadow:3px 3px 5px rgba(0, 0, 0, 0.6);box-shadow:3px 3px 5px rgba(0, 0, 0, 0.6);}
+</style>
+</head>
+<body>
+<table cellpadding="0" cellspacing="0" align="center" style="text-align:center;width:500px;">
+<tr><td><span style="font-size:170px;font-weight:bold;color:#46b939;">404</span><br /><span style="font-size:46px;font-weight:bold;color:#fff;">О Ш И Б К А</span></tr>
+<tr><td style="padding:40 0 40 0px;">Эта страница была удалена или её адрес изменился.</td></tr>
+<tr><td><form style="margin:0px;" onsubmit="this.sfSbm.disabled=true" method="get" action="/search/"><input value="Введите запрос и нажмите Enter…" onfocus='if (this.value == "Введите запрос и нажмите Enter…") { this.value=""; }' onblur='if (this.value == "") { this.value="Введите запрос и нажмите Enter…"; }' type="text" name="q" maxlength="30" size="50" class="queryField" /></form></td></tr>
+<tr><td style="padding:30 0 0 0px;font-size:10pt;"><a href="javascript: history.go(-1)">Назад</a> · <a href="http://splintergame.ru/">Главная</a> · <a href="http://splintergame.ru/forum/">Форум</a></td></tr>
+</table>
+</body>
+</html>
