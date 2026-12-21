@@ -270,6 +270,33 @@ export const sites: Site[] = [
       },
     ],
   },
+  {
+    id: "splintergame",
+    title: "SplinterGame.ru",
+    originalUrl: "http://splintergame.ru/",
+    created: "2011",
+    versions: [
+      {
+        year: 2012,
+        title: "SplinterGame.ru — 2012 · Артефакт",
+        description:
+          "Сохранённая главная страница SplinterGame.ru 2012 года: русский фан-сайт Splinter Cell с шапкой-логотипом, меню разделов, лентой новостей о Splinter Cell: Blacklist, календарём, опросом, полезными ссылками и обсуждениями. Снимок от 24 июня 2012 года.",
+        pages: [
+          {
+            id: "main",
+            label: "Главная",
+            file: "site-2012.html",
+            title: "SplinterGame.ru — 2012 · Артефакт",
+            frameTitle:
+              "Сохранённая главная страница SplinterGame.ru за 2012 год",
+            direct: "главную",
+            original:
+              "https://web.archive.org/web/20120624041425/http://splintergame.ru/",
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function getSite(id: string): Site | undefined {
