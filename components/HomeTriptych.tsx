@@ -1,10 +1,14 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Brand } from "@/components/Brand";
 import { SiteMenu } from "@/components/SiteMenu";
+import { getSite } from "@/content/sites";
+import { prefetchVersionSnapshots } from "@/lib/queries";
 import { useState, useRef, type CSSProperties, type FocusEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 const ISSUE_COLORS = ["#111", "#be392c", "#1f7a3d"] as const;
+const ISSUE_SITES = ["hitmangame", "assassingame", "splintergame"] as const;
 
 type WashState = {
   active: number | null;
@@ -37,6 +41,7 @@ export function HomeTriptych() {
     moving: false,
   });
   const lightRef = useRef<HTMLDivElement>(null);
+  const queryClient = useQueryClient();
 
   function moveLight(event: ReactPointerEvent<HTMLElement>) {
     const light = lightRef.current;
@@ -45,7 +50,14 @@ export function HomeTriptych() {
     light.style.transform = `translate3d(${event.clientX - rect.left}px, ${event.clientY - rect.top}px, 0)`;
   }
 
+  function prefetchIssue(index: number) {
+    const site = getSite(ISSUE_SITES[index]);
+    if (!site) return;
+    prefetchVersionSnapshots(queryClient, site, site.versions[0]);
+  }
+
   function enter(index: number) {
+    prefetchIssue(index);
     setWash((prev) => {
       if (prev.active === index) return prev;
       if (prev.active === null) {

@@ -1,8 +1,10 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSiteView } from "@/components/SiteShell";
 import { pageHref, type Site, type SiteVersion, type SnapshotPage } from "@/content/sites";
+import { snapshotQueryOptions } from "@/lib/queries";
 
 type FrameLayer = {
   id: number;
@@ -16,6 +18,33 @@ function frameKey(version: SiteVersion, page: SnapshotPage): string {
   return `${version.year}:${page.file}`;
 }
 
+/* Снимок готов к показу, как только браузер разобрал документ и загрузил
+   его стили. Событие load ждать нельзя: внешние счётчики и скрипты из
+   архивных страниц могут отвечать секундами. */
+function isFrameContentReady(
+  frame: HTMLIFrameElement,
+  expectedHref: string,
+  ignorePendingStyles = false,
+): boolean {
+  let doc: Document | null = null;
+  try {
+    doc = frame.contentDocument;
+    if (!doc || doc.URL !== expectedHref) return false;
+    if (!doc.body || doc.body.childElementCount === 0) return false;
+    if (!ignorePendingStyles) {
+      const stylesheets = doc.querySelectorAll<HTMLLinkElement>(
+        'link[rel~="stylesheet" i]',
+      );
+      for (const link of stylesheets) {
+        if (!link.sheet) return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function Viewer({ site }: { site: Site }) {
   const {
     version: currentVersion,
@@ -25,6 +54,9 @@ export default function Viewer({ site }: { site: Site }) {
   const pages = currentVersion.pages;
 
   const activeKey = frameKey(currentVersion, activePage);
+  const { data: activeSnapshot } = useQuery(
+    snapshotQueryOptions(site, activePage),
+  );
 
   const nextLayerId = useRef(1);
   const frameRefs = useRef(new Map<number, HTMLIFrameElement>());
@@ -189,6 +221,64 @@ export default function Viewer({ site }: { site: Site }) {
     [prepareFrame],
   );
 
+  /* Показываем новый снимок сразу после разбора документа и загрузки CSS,
+     не дожидаясь внешних счётчиков и медленных картинок. */
+  useEffect(() => {
+    let raf = 0;
+    let cancelled = false;
+    const startedAt = performance.now();
+
+    const tick = () => {
+      if (cancelled) return;
+      let pending = false;
+      const readyIds: number[] = [];
+      /* Битая ссылка на CSS (она есть в старых снимках) не должна
+         задерживать показ страницы. */
+      const ignorePendingStyles = performance.now() - startedAt > 350;
+
+      for (const layer of layers) {
+        if (layer.loaded) continue;
+        const frame = frameRefs.current.get(layer.id);
+        if (!frame) {
+          pending = true;
+          continue;
+        }
+        const expectedHref = new URL(
+          pageHref(site, layer.page),
+          window.location.href,
+        ).href;
+        if (
+          isFrameContentReady(frame, expectedHref, ignorePendingStyles)
+        ) {
+          readyIds.push(layer.id);
+        } else {
+          pending = true;
+        }
+      }
+
+      if (readyIds.length > 0) {
+        for (const id of readyIds) {
+          prepareFrame(frameRefs.current.get(id) ?? null);
+        }
+        setLayers((previous) =>
+          previous.map((layer) =>
+            readyIds.includes(layer.id) && !layer.loaded
+              ? { ...layer, loaded: true }
+              : layer,
+          ),
+        );
+      }
+
+      if (pending) raf = window.requestAnimationFrame(tick);
+    };
+
+    raf = window.requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(raf);
+    };
+  }, [layers, prepareFrame, site]);
+
   /* iframe может успеть загрузиться до гидратации — тогда React не получит
      его onLoad. Сканируем документ после монтирования слоёв. */
   useEffect(() => {
@@ -215,17 +305,27 @@ export default function Viewer({ site }: { site: Site }) {
       break;
     }
   }
+  const activeLoaded = layers.some(
+    (layer) => layer.key === activeKey && layer.loaded,
+  );
 
   return (
     <div className="viewer-page">
-      <main className="vstage" id="stage">
+      <main
+        className={`vstage${activeLoaded ? "" : " is-loading"}`}
+        id="stage"
+      >
         {layers.map((layer, index) => {
           const visible = index === lastLoadedIndex;
           return (
             <iframe
               key={layer.id}
               className={`vframe${visible ? " is-visible" : ""}`}
-              src={pageHref(site, layer.page)}
+              src={
+                layer.key === activeKey && activeSnapshot
+                  ? activeSnapshot.href
+                  : pageHref(site, layer.page)
+              }
               title={layer.page.frameTitle}
               aria-hidden={visible ? undefined : true}
               tabIndex={visible ? undefined : -1}

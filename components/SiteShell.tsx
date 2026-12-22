@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { usePathname } from "next/navigation";
 import {
   createContext,
@@ -18,6 +19,10 @@ import { SiteMenu } from "@/components/SiteMenu";
 import { SiteModeSwitch } from "@/components/SiteModeSwitch";
 import { useSlidingIndicator } from "@/components/useSlidingIndicator";
 import type { Site, SiteVersion, SnapshotPage } from "@/content/sites";
+import {
+  prefetchSnapshot,
+  prefetchVersionSnapshots,
+} from "@/lib/queries";
 
 export const LAST_SNAPSHOT_KEY = (siteId: string) =>
   `artifact:last-snapshot:${siteId}`;
@@ -111,6 +116,7 @@ export function SiteShell({
   const [pageId, setPageId] = useState("main");
   const [resolved, setResolved] = useState(false);
   const barRef = useRef<HTMLElement>(null);
+  const queryClient = useQueryClient();
 
   const mode = pathname.startsWith(`/${site.id}/people`)
     ? "people"
@@ -349,6 +355,16 @@ export function SiteShell({
                     className={`vyear${active ? " is-active" : ""}`}
                     href={snapshotHref(site.id, item, targetPage)}
                     aria-current={active ? "page" : undefined}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType !== "touch") {
+                        prefetchVersionSnapshots(queryClient, site, item);
+                      }
+                    }}
+                    onFocus={(event) => {
+                      if (event.currentTarget.matches(":focus-visible")) {
+                        prefetchVersionSnapshots(queryClient, site, item);
+                      }
+                    }}
                     onClick={(event) => handleYearClick(event, item)}
                   >
                     {item.year}
@@ -376,6 +392,16 @@ export function SiteShell({
                       href={snapshotHref(site.id, currentVersion, page)}
                       aria-current={active ? "page" : undefined}
                       title={page.hint}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== "touch") {
+                          prefetchSnapshot(queryClient, site, page);
+                        }
+                      }}
+                      onFocus={(event) => {
+                        if (event.currentTarget.matches(":focus-visible")) {
+                          prefetchSnapshot(queryClient, site, page);
+                        }
+                      }}
                       onClick={(event) => handlePageClick(event, page)}
                     >
                       {page.label}
