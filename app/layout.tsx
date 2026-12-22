@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/app/providers";
+import {
+  PRELOADER_CSS,
+  PRELOADER_SCRIPT,
+  Preloader,
+} from "@/components/Preloader";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://artifact-theta-two.vercel.app"),
@@ -16,6 +21,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ru" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+        <style dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
         <link rel="stylesheet" href="/assets/artifact.css" />
         <link rel="stylesheet" href="/assets/viewer.css" />
         <link rel="stylesheet" href="/assets/people.css" />
@@ -24,8 +30,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: `try{var p=new URLSearchParams(location.search).get("page");if(p&&p!=="main")document.documentElement.classList.add("is-page-pending")}catch(e){}`,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
       </head>
       <body>
+        <Preloader />
         <Providers>{children}</Providers>
       </body>
     </html>
