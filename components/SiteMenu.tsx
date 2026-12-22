@@ -51,9 +51,11 @@ export function SiteMenu() {
         aria-controls={menuId}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        <span />
-        <span />
-        <span />
+        <span className="vbar__menu-icon" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
       </button>
 
       {menuOpen && (

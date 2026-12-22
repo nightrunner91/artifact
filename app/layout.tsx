@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "@/app/providers";
+import { CURSOR_CSS, CustomCursor } from "@/components/CustomCursor";
 import {
   PRELOADER_CSS,
   PRELOADER_SCRIPT,
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
         <style dangerouslySetInnerHTML={{ __html: PRELOADER_CSS }} />
+        <style dangerouslySetInnerHTML={{ __html: CURSOR_CSS }} />
         <link rel="stylesheet" href="/assets/artifact.css" />
         <link rel="stylesheet" href="/assets/viewer.css" />
         <link rel="stylesheet" href="/assets/people.css" />
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <Preloader />
         <Providers>{children}</Providers>
+        <CustomCursor />
       </body>
     </html>
   );

@@ -18,6 +18,50 @@ function frameKey(version: SiteVersion, page: SnapshotPage): string {
   return `${version.year}:${page.file}`;
 }
 
+function scrollFrameAt(
+  frame: HTMLIFrameElement,
+  clientX: number,
+  clientY: number,
+  deltaX: number,
+  deltaY: number,
+) {
+  let win: Window | null = null;
+  let doc: Document | null = null;
+  try {
+    win = frame.contentWindow;
+    doc = frame.contentDocument;
+  } catch {
+    return;
+  }
+  if (!win || !doc) return;
+
+  const rect = frame.getBoundingClientRect();
+  let target =
+    (doc.scrollingElement as HTMLElement | null) ?? doc.documentElement;
+  let element = doc.elementFromPoint(
+    clientX - rect.left,
+    clientY - rect.top,
+  ) as HTMLElement | null;
+
+  while (element && element !== doc.body && element !== doc.documentElement) {
+    const style = win.getComputedStyle(element);
+    const scrollsY =
+      element.scrollHeight > element.clientHeight &&
+      /(auto|scroll)/.test(style.overflowY);
+    const scrollsX =
+      element.scrollWidth > element.clientWidth &&
+      /(auto|scroll)/.test(style.overflowX);
+    if (scrollsY || scrollsX) {
+      target = element;
+      break;
+    }
+    element = element.parentElement;
+  }
+
+  if (deltaY) target.scrollTop += deltaY;
+  if (deltaX) target.scrollLeft += deltaX;
+}
+
 /* Снимок готов к показу, как только браузер разобрал документ и загрузил
    его стили. Событие load ждать нельзя: внешние счётчики и скрипты из
    архивных страниц могут отвечать секундами. */
@@ -60,6 +104,7 @@ export default function Viewer({ site }: { site: Site }) {
 
   const nextLayerId = useRef(1);
   const frameRefs = useRef(new Map<number, HTMLIFrameElement>());
+  const shieldRef = useRef<HTMLDivElement>(null);
   const [layers, setLayers] = useState<FrameLayer[]>(() => [
     {
       id: 0,
@@ -156,6 +201,81 @@ export default function Viewer({ site }: { site: Site }) {
     }, 320);
     return () => window.clearTimeout(timer);
   }, [layers]);
+
+  /* Щит не пропускает клики и наведение в iframe, но прокрутку передаём
+     активному снимку вручную. */
+  useEffect(() => {
+    const shield = shieldRef.current;
+    if (!shield) return;
+
+    const activeFrame = () =>
+      shield
+        .closest(".vstage")
+        ?.querySelector<HTMLIFrameElement>(".vframe.is-visible") ?? null;
+
+    const onWheel = (event: WheelEvent) => {
+      const frame = activeFrame();
+      if (!frame) return;
+      event.preventDefault();
+      const unit =
+        event.deltaMode === 1
+          ? 16
+          : event.deltaMode === 2
+            ? frame.clientHeight || 1
+            : 1;
+      scrollFrameAt(
+        frame,
+        event.clientX,
+        event.clientY,
+        event.deltaX * unit,
+        event.deltaY * unit,
+      );
+    };
+
+    let lastTouch: { x: number; y: number } | null = null;
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) {
+        lastTouch = null;
+        return;
+      }
+      const touch = event.touches[0];
+      lastTouch = { x: touch.clientX, y: touch.clientY };
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (!lastTouch || event.touches.length !== 1) return;
+      const frame = activeFrame();
+      if (!frame) return;
+      event.preventDefault();
+      const touch = event.touches[0];
+      const deltaX = lastTouch.x - touch.clientX;
+      const deltaY = lastTouch.y - touch.clientY;
+      lastTouch = { x: touch.clientX, y: touch.clientY };
+      scrollFrameAt(
+        frame,
+        touch.clientX,
+        touch.clientY,
+        deltaX,
+        deltaY,
+      );
+    };
+    const onTouchEnd = () => {
+      lastTouch = null;
+    };
+
+    shield.addEventListener("wheel", onWheel, { passive: false });
+    shield.addEventListener("touchstart", onTouchStart, { passive: true });
+    shield.addEventListener("touchmove", onTouchMove, { passive: false });
+    shield.addEventListener("touchend", onTouchEnd);
+    shield.addEventListener("touchcancel", onTouchEnd);
+
+    return () => {
+      shield.removeEventListener("wheel", onWheel);
+      shield.removeEventListener("touchstart", onTouchStart);
+      shield.removeEventListener("touchmove", onTouchMove);
+      shield.removeEventListener("touchend", onTouchEnd);
+      shield.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, []);
 
   /* Внешние ссылки внутри снимка открываем в новой вкладке, чтобы просмотрщик
      не терял страницу. */
@@ -327,8 +447,10 @@ export default function Viewer({ site }: { site: Site }) {
                   : pageHref(site, layer.page)
               }
               title={layer.page.frameTitle}
-              aria-hidden={visible ? undefined : true}
-              tabIndex={visible ? undefined : -1}
+              sandbox="allow-same-origin allow-scripts"
+              inert={true}
+              aria-hidden="true"
+              tabIndex={-1}
               style={{ zIndex: index + 1 }}
               ref={(node) => {
                 if (node) frameRefs.current.set(layer.id, node);
@@ -340,6 +462,12 @@ export default function Viewer({ site }: { site: Site }) {
             />
           );
         })}
+        <div
+          ref={shieldRef}
+          className="vshield"
+          aria-hidden="true"
+          onContextMenu={(event) => event.preventDefault()}
+        />
         <noscript>
           <p className="vnoscript">
             Для переключения {pages.length > 1 ? "страниц" : "версий"} включите
