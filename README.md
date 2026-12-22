@@ -45,6 +45,7 @@
 │   │   ├── site-2012.html            # главная, снимок 22.03.2012
 │   │   ├── forum-2012.html           # форум, снимок 13.01.2012
 │   │   ├── site-2012-06.html         # главная, снимок 18.06.2012
+│   │   ├── forum-2012-06.html        # форум, воссоздан по дизайну 2012 года
 │   │   ├── site-2013.html            # главная, снимок 25.06.2013
 │   │   ├── forum-2013.html           # форум, снимок 13.06.2013
 │   │   ├── site-2015.html            # главная, снимок 01.12.2015
@@ -74,7 +75,7 @@ npm install
 npm run dev
 ```
 
-Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/`, `http://localhost:3000/assassingame/2010/?page=forum`, `http://localhost:3000/assassingame/2011/`, `http://localhost:3000/assassingame/2011/?page=forum`, `http://localhost:3000/assassingame/2012/`, `http://localhost:3000/assassingame/2013/`, `http://localhost:3000/assassingame/2013/?page=forum`, `http://localhost:3000/assassingame/2015/`, `http://localhost:3000/assassingame/2015/?page=forum` или `http://localhost:3000/splintergame/2012/`, `http://localhost:3000/splintergame/2013/`, `http://localhost:3000/splintergame/2013/?page=forum`.
+Открыть `http://localhost:3000/`. Для проверки просмотрщика: `http://localhost:3000/hitmangame/2011/`, `http://localhost:3000/assassingame/2010/`, `http://localhost:3000/assassingame/2010/?page=forum`, `http://localhost:3000/assassingame/2011/`, `http://localhost:3000/assassingame/2011/?page=forum`, `http://localhost:3000/assassingame/2012/`, `http://localhost:3000/assassingame/2012/?page=forum`, `http://localhost:3000/assassingame/2013/`, `http://localhost:3000/assassingame/2013/?page=forum`, `http://localhost:3000/assassingame/2015/`, `http://localhost:3000/assassingame/2015/?page=forum` или `http://localhost:3000/splintergame/2012/`, `http://localhost:3000/splintergame/2013/`, `http://localhost:3000/splintergame/2013/?page=forum`.
 
 Проверка production-сборки:
 

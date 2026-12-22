@@ -193,7 +193,7 @@ export const sites: Site[] = [
         year: 2012,
         title: "AssassinGame.ru — 2012 · Артефакт",
         description:
-          "Сохранённая главная страница AssassinGame.ru 2012 года: светлый дизайн на Ucoz с шапкой Assassin's Creed III, тёмным меню, лентой новостей с видео и скриншотами, боковой навигацией по разделам серии, поиском, календарём, опросом и комментариями. Снимок от 18 июня 2012 года.",
+          "Сохранённые страницы AssassinGame.ru 2012 года: светлый дизайн на Ucoz с шапкой Assassin's Creed III, тёмным меню, лентой новостей с видео и скриншотами, боковой навигацией по разделам серии, поиском, календарём, опросом и комментариями, а также форум в том же дизайне. Снимок от 18 июня 2012 года.",
         pages: [
           {
             id: "main",
@@ -203,6 +203,18 @@ export const sites: Site[] = [
             frameTitle:
               "Сохранённая главная страница AssassinGame.ru за 2012 год",
             direct: "главную",
+            original:
+              "https://web.archive.org/web/20120618185151/http://assassingame.ru/",
+          },
+          {
+            id: "forum",
+            label: "Форум",
+            file: "forum-2012-06.html",
+            title: "Форум AssassinGame.ru — 2012 · Артефакт",
+            frameTitle:
+              "Воссозданная страница форума AssassinGame.ru за 2012 год",
+            direct: "форум",
+            hint: "Форум воссоздан по дизайну главной страницы 2012 года",
             original:
               "https://web.archive.org/web/20120618185151/http://assassingame.ru/",
           },
