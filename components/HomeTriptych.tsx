@@ -1,11 +1,11 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
 import { Brand } from "@/components/Brand";
 import { SiteMenu } from "@/components/SiteMenu";
 import { getSite } from "@/content/sites";
 import { prefetchVersionSnapshots } from "@/lib/queries";
-import { useState, useRef, type CSSProperties, type FocusEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useRef, useState, type CSSProperties, type FocusEvent, type PointerEvent as ReactPointerEvent } from "react";
 
 const ISSUE_COLORS = ["#111", "#be392c", "#1f7a3d"] as const;
 const ISSUE_SITES = ["hitmangame", "assassingame", "splintergame"] as const;
@@ -216,7 +216,7 @@ export function HomeTriptych() {
               <span className="home-issue__desc-text">
                 Проект, прошедший через множество стадий и переездов — от
                 фан-сайта на коленке до популярного сайта в рунете, угасший
-                вместе с серией Assassin's Creed.
+                вместе с духом серии Assassin's Creed.
               </span>
             </p>
           </div>
