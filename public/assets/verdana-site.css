@@ -1,8 +1,6 @@
-/* Единый шрифт для восстановленных снимков */
+/* Локальные копии шрифтов для восстановленных снимков.
+   Не переопределяем font-family глобально: у каждого снимка свои шрифты,
+   а @font-face ниже подхватится там, где в оригинальной вёрстке указаны
+   Verdana или PT Sans. */
 @import url("fonts/verdana.css");
-
-html,
-body,
-body * {
-  font-family: "Verdana", Tahoma, Arial, sans-serif !important;
-}
+@import url("fonts/ptsans.css");
