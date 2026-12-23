@@ -318,8 +318,9 @@
 .people-band__quote p {
   max-width: 20ch;
   margin: 0 auto;
+  color: var(--ink-soft);
   font-family: var(--font-display);
-  font-size: clamp(31px, 4.4vw, 66px);
+  font-size: clamp(26px, 3.4vw, 52px);
   font-style: italic;
   font-weight: 500;
   line-height: 1.08;
@@ -433,7 +434,7 @@
     padding: 14px 0 15px;
   }
   .people-band__quote p {
-    font-size: clamp(30px, 8.8vw, 42px);
+    font-size: clamp(24px, 7vw, 34px);
   }
   .people-band__action {
     width: 100%;
@@ -618,24 +619,47 @@
   font-size: 12px;
   line-height: 1.35;
 }
+.people-captcha {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .people-modal__foot {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding-top: clamp(28px, 2.8vw, 40px);
 }
-.people-modal__hint {
-  max-width: 30ch;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.45;
-  text-wrap: pretty;
+.people-toast {
+  position: fixed;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vw, 40px);
+  z-index: 100;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 16px 22px;
+  color: var(--paper-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  background: var(--ink);
+  border-left: 4px solid var(--people-accent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  animation: people-toast-in 0.3s var(--ease) both;
 }
-.people-modal__hint a {
-  color: var(--ink);
-  text-decoration-color: var(--people-accent);
-  text-underline-offset: 2px;
+.people-toast--error {
+  background: var(--red, #b3261e);
+}
+@keyframes people-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .people-modal__submit {
   flex: none;
@@ -711,15 +735,21 @@
     font-size: 17px;
   }
   .people-modal__foot {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
     gap: 14px;
+  }
+  .people-captcha {
+    justify-content: flex-start;
   }
   .people-modal__submit {
     justify-content: center;
     width: 100%;
   }
-  .people-modal__hint {
+  .people-toast {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
     max-width: none;
   }
 }
@@ -733,7 +763,8 @@
   .people-modal__close,
   .people-modal__close svg,
   .people-modal__submit,
-  .people-modal__submit svg {
+  .people-modal__submit svg,
+  .people-toast {
     transition: none;
     animation: none;
   }

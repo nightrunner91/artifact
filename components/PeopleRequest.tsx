@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { FEEDBACK_EMAIL } from "@/lib/siteConfig";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
+import {
+  FEEDBACK_EMAIL,
+  HCAPTCHA_SITE_KEY,
+  WEB3FORMS_ACCESS_KEY,
+} from "@/lib/siteConfig";
 
 type Errors = {
   email?: string;
@@ -11,8 +16,15 @@ type Errors = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${FEEDBACK_EMAIL}`;
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const SEND_TIMEOUT_MS = 12000;
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "error";
+
+type Toast = {
+  message: string;
+  tone: "success" | "error";
+};
 
 export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -24,6 +36,29 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const captchaRef = useRef<HCaptcha>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = (next: Toast) => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast(next);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 4500);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const close = () => {
     dialogRef.current?.close();
@@ -37,6 +72,7 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
       setOpen(false);
       setStatus("idle");
       setErrors({});
+      setCaptchaToken("");
     };
     dialog.addEventListener("close", onClose);
     return () => dialog.removeEventListener("close", onClose);
@@ -87,30 +123,85 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setStatus("sending");
-    try {
-      const response = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `Добавить ник в список — ${siteTitle}: ${nickname.trim()}`,
-          _template: "table",
-          _captcha: "false",
-          Никнейм: nickname.trim(),
-          "Email для ответа": email.trim(),
-          Сообщение: message.trim(),
-        }),
+    if (!captchaToken) {
+      showToast({
+        message: "Подтверди, что ты не робот.",
+        tone: "error",
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setStatus("sent");
+      return;
+    }
+
+    setStatus("sending");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(
+      () => controller.abort(),
+      SEND_TIMEOUT_MS,
+    );
+    try {
+      const subject = `Добавить ник в список — ${siteTitle}: ${nickname.trim()}`;
+      const useWeb3Forms = Boolean(WEB3FORMS_ACCESS_KEY);
+      const body = useWeb3Forms
+        ? (() => {
+            const formData = new FormData();
+            formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+            formData.append("h-captcha-response", captchaToken);
+            formData.append("subject", subject);
+            formData.append("from_name", `${siteTitle} — заявка`);
+            formData.append("email", email.trim());
+            formData.append("nickname", nickname.trim());
+            formData.append("message", message.trim());
+            return formData;
+          })()
+        : JSON.stringify({
+            _subject: subject,
+            _template: "table",
+            _captcha: "false",
+            Никнейм: nickname.trim(),
+            "Email для ответа": email.trim(),
+            Сообщение: message.trim(),
+          });
+      const response = await fetch(
+        useWeb3Forms ? WEB3FORMS_ENDPOINT : FORM_ENDPOINT,
+        {
+          method: "POST",
+          signal: controller.signal,
+          headers: useWeb3Forms
+            ? { Accept: "application/json" }
+            : {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+          body,
+        },
+      );
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string;
+      } | null;
+      if (
+        !response.ok ||
+        String(data?.success).toLowerCase() !== "true"
+      ) {
+        throw new Error(`HTTP ${response.status}`);
+      }
       setEmail("");
       setNickname("");
       setMessage("");
+      setStatus("idle");
+      close();
+      showToast({
+        message: "Письмо отправлено. Спасибо!",
+        tone: "success",
+      });
     } catch {
       setStatus("error");
+      setCaptchaToken("");
+      captchaRef.current?.resetCaptcha();
+      showToast({
+        message: "Не удалось отправить письмо. Попробуй ещё раз.",
+        tone: "error",
+      });
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
@@ -291,15 +382,20 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
             </label>
 
             <div className="people-modal__foot">
-              <p className="people-modal__hint" aria-live="polite">
-                {status === "sent"
-                  ? "Письмо отправлено. Спасибо!"
-                  : status === "error"
-                    ? "Не удалось отправить письмо. Попробуй ещё раз."
-                    : status === "sending"
-                      ? "Отправляем письмо…"
-                      : ""}
-              </p>
+              {open ? (
+                <div className="people-captcha">
+                  <HCaptcha
+                    ref={captchaRef}
+                    sitekey={HCAPTCHA_SITE_KEY}
+                    size="normal"
+                    reCaptchaCompat={false}
+                    languageOverride="ru"
+                    onVerify={(token) => setCaptchaToken(token)}
+                    onExpire={() => setCaptchaToken("")}
+                    onError={() => setCaptchaToken("")}
+                  />
+                </div>
+              ) : null}
               <button
                 type="submit"
                 className="people-modal__submit"
@@ -310,7 +406,25 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
             </div>
           </form>
         </div>
+        {toast && open ? (
+          <div
+            className={`people-toast people-toast--${toast.tone}`}
+            role="status"
+            aria-live="polite"
+          >
+            {toast.message}
+          </div>
+        ) : null}
       </dialog>
+      {toast && !open ? (
+        <div
+          className={`people-toast people-toast--${toast.tone}`}
+          role="status"
+          aria-live="polite"
+        >
+          {toast.message}
+        </div>
+      ) : null}
     </>
   );
 }

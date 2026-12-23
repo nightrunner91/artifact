@@ -8,6 +8,7 @@
     "preview": "npx serve out"
   },
   "dependencies": {
+    "@hcaptcha/react-hcaptcha": "^2.2.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-query": "^5.108.9",
     "next": "^16.5.3",
