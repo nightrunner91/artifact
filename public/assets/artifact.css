@@ -405,6 +405,7 @@ figure {
 }
 
 .home-issue {
+  --issue-color: #111;
   --issue-hover: #111;
   position: relative;
   z-index: 2;
@@ -413,22 +414,23 @@ figure {
   grid-template-rows: auto auto minmax(56px, 1fr) auto;
   overflow: hidden;
   padding: clamp(24px, 2.4vw, 36px);
+  color: var(--ink);
   text-decoration: none;
   transition: color 0.2s var(--ease);
 }
 
 .home-issue--hitman {
-  color: #111;
+  --issue-color: #111;
 }
 
 .home-issue--assassin {
+  --issue-color: #be392c;
   --issue-hover: #be392c;
-  color: #be392c;
 }
 
 .home-issue--splinter {
+  --issue-color: #1f7a3d;
   --issue-hover: #1f7a3d;
-  color: #1f7a3d;
 }
 
 .home-issue+.home-issue {
@@ -457,13 +459,14 @@ figure {
   flex: none;
   width: 32px;
   height: 32px;
-  background-color: currentColor;
+  background-color: var(--issue-color);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: left center;
   mask-position: left center;
   -webkit-mask-size: contain;
   mask-size: contain;
+  transition: background-color 0.2s var(--ease);
 }
 
 .home-issue__logo--hitman {
@@ -596,6 +599,11 @@ figure {
 a.home-issue:hover,
 a.home-issue:focus-visible {
   color: var(--paper-ink);
+}
+
+a.home-issue:hover .home-issue__logo,
+a.home-issue:focus-visible .home-issue__logo {
+  background-color: var(--paper-ink);
 }
 
 a.home-issue:hover .home-issue__desc,
