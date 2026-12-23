@@ -1,6 +1,7 @@
 "use client";
 
 import { Brand } from "@/components/Brand";
+import { HoverButtonCursor } from "@/components/HoverButtonCursor";
 import { SiteMenu } from "@/components/SiteMenu";
 import { getSite } from "@/content/sites";
 import { prefetchVersionSnapshots } from "@/lib/queries";
@@ -9,6 +10,24 @@ import { useRef, useState, type CSSProperties, type FocusEvent, type PointerEven
 
 const ISSUE_COLORS = ["#111", "#be392c", "#1f7a3d"] as const;
 const ISSUE_SITES = ["hitmangame", "assassingame", "splintergame"] as const;
+
+function pluralSnapshots(count: number) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${count} снимок`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    return `${count} снимка`;
+  }
+  return `${count} снимков`;
+}
+
+const ISSUE_SNAPSHOT_LABELS = ISSUE_SITES.map((siteId) => {
+  const site = getSite(siteId);
+  const count = site
+    ? site.versions.reduce((total, version) => total + version.pages.length, 0)
+    : 0;
+  return pluralSnapshots(count);
+});
 
 type WashState = {
   active: number | null;
@@ -179,7 +198,7 @@ export function HomeTriptych() {
             <p className="home-issue__desc">
               <span className="home-issue__desc-text">
                 Сайт, с которого всё началось. Первые знакомства, тёплые
-                срачи в «Оффтопике», подтрунивания над школотой, статьи про
+                срачи в «Оффтопике», подтрунивания над школотой, прохождения Hitman на
                 «SA» и аудиоподкасты с Джеком.
               </span>
             </p>
@@ -188,10 +207,7 @@ export function HomeTriptych() {
           <div className="home-issue__foot">
             <p className="home-issue__years">2009 — 2013</p>
             <p className="home-issue__meta">
-              <span className="home-issue__count">3 версии</span>
-              <span className="home-issue__arrow" aria-hidden="true">
-                →
-              </span>
+              <span className="home-issue__count">{ISSUE_SNAPSHOT_LABELS[0]}</span>
             </p>
           </div>
           <RegistrationMark position="tl" />
@@ -224,10 +240,7 @@ export function HomeTriptych() {
           <div className="home-issue__foot">
             <p className="home-issue__years">2010 — 2015</p>
             <p className="home-issue__meta">
-              <span className="home-issue__count">5 версий</span>
-              <span className="home-issue__arrow" aria-hidden="true">
-                →
-              </span>
+              <span className="home-issue__count">{ISSUE_SNAPSHOT_LABELS[1]}</span>
             </p>
           </div>
         </a>
@@ -258,10 +271,7 @@ export function HomeTriptych() {
           <div className="home-issue__foot">
             <p className="home-issue__years">2012 — 2015</p>
             <p className="home-issue__meta">
-              <span className="home-issue__count">3 версии</span>
-              <span className="home-issue__arrow" aria-hidden="true">
-                →
-              </span>
+              <span className="home-issue__count">{ISSUE_SNAPSHOT_LABELS[2]}</span>
             </p>
           </div>
           <RegistrationMark position="tr" />
@@ -269,6 +279,7 @@ export function HomeTriptych() {
         </a>
       </main>
 
+      <HoverButtonCursor />
     </>
   );
 }
