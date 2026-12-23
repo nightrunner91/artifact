@@ -1,0 +1,38 @@
+/* Slider main page */
+.slider{width:780px;height:auto;border-bottom:1px solid #E5E5E5;}
+
+#container{margin-left:auto;margin-right:auto;width:100%;position:relative;height:390px;}
+#container_os{background-color:#fff;margin:0px;}
+#container_os h2{font: 165%/1.5 Verdana,Arial,Helvetica,sans-serif;color:#008000;font-weight:bold;border-bottom:1px solid #D6D6D6;}
+.otstup{margin:0px;}
+#slider {width:100%;height:390px;background:url('../images/loading.gif') no-repeat 50% 50%;background-color:#f2f2f2;}
+#slider img {top:0px;left:0px;display:none;}
+#slider a {border:0px;}
+
+.nivo-controlNav {display:block;margin-left:auto;margin-right:auto;position:relative;width:100%;}
+.nivo-controlNav a {display:block;width:28px;height:28px;background:url('../images/bullets.png') no-repeat;text-indent:-9999px;border:0;float:left;}
+.nivo-controlNav a.active {background-position:0 -28px;}
+
+.nivo-directionNav a {display:block;width:65px;height:65px;background:url('../images/arrows.png') no-repeat;text-indent:-9999px;border:0;margin:227 0 0 0px;}
+a.nivo-nextNav {background-position:-65px 0;right:0px;botto}
+a.nivo-prevNav {display:none;}
+.nivo-caption {text-shadow:none;font-family: Helvetica, Arial, sans-serif;}
+.nivo-caption a {color:#efe9d1;text-decoration:underline;}
+
+.clear {clear:both;}
+.nivoSlider {}
+.nivoSlider img {position:absolute;top:0px;left:0px;}
+.nivoSlider a.nivo-imageLink {position:absolute;top:0px;left:0px;width:100%;height:100%;border:0;padding:0;margin:0;z-index:6;display:none;}
+.nivo-slice {display:block;position:absolute;z-index:5;height:100%;}
+.nivo-box {display:block;position:absolute;z-index:5;}
+
+.nivo-caption {position:absolute;left:0px;bottom:0px;text-shadow:#000 2px 2px 1px;width:100%;height:auto;padding:0px;color:#fff;z-index:8;}
+.nivo-caption p {width:1020px;padding:0 0 25 45px;margin:0px;font-family:Trebuchet MS,Helvetica,Verdana,Arial,sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;text-align:left;line-height:220%;float:left;}
+.nivo-caption a {display:inline !important;}
+
+.nivo-html-caption {display:none;}
+.nivo-directionNav a {position:absolute;top:25%;z-index:9;cursor:pointer;}
+.nivo-prevNav {left:0px;}
+.nivo-nextNav {right:0px;}
+.nivo-controlNav a {position:relative;z-index:9;cursor:pointer;}
+.nivo-controlNav a.active {font-weight:bold;}

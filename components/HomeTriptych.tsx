@@ -256,9 +256,9 @@ export function HomeTriptych() {
           </div>
           <div className="home-issue__void" aria-hidden="true" />
           <div className="home-issue__foot">
-            <p className="home-issue__years">2012 — 2013</p>
+            <p className="home-issue__years">2012 — 2015</p>
             <p className="home-issue__meta">
-              <span className="home-issue__count">2 версии</span>
+              <span className="home-issue__count">3 версии</span>
               <span className="home-issue__arrow" aria-hidden="true">
                 →
               </span>

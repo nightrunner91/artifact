@@ -292,7 +292,7 @@ export const sites: Site[] = [
         year: 2012,
         title: "SplinterGame.ru — 2012 · Артефакт",
         description:
-          "Сохранённая главная страница SplinterGame.ru 2012 года: русский фан-сайт Splinter Cell с шапкой-логотипом, меню разделов, лентой новостей о Splinter Cell: Blacklist, календарём, опросом, полезными ссылками и обсуждениями. Снимок от 24 июня 2012 года.",
+          "Сохранённая главная страница SplinterGame.ru 2012 года: шапка Splinter Cell: Blacklist на светлом фоне с Сэмом Фишером, тёмное меню разделов, календарь, профиль, полезные ссылки, опрос, обсуждения, лента новостей и файлов, а также футер с юридическим текстом. Снимок от 23 октября 2012 года.",
         pages: [
           {
             id: "main",
@@ -303,7 +303,7 @@ export const sites: Site[] = [
               "Сохранённая главная страница SplinterGame.ru за 2012 год",
             direct: "главную",
             original:
-              "https://web.archive.org/web/20120624041425/http://splintergame.ru/",
+              "https://web.archive.org/web/20121023110209/http://splintergame.ru/",
           },
         ],
       },
@@ -334,6 +334,25 @@ export const sites: Site[] = [
             direct: "форум",
             original:
               "https://web.archive.org/web/20130827095402/http://splintergame.ru/forum/",
+          },
+        ],
+      },
+      {
+        year: 2015,
+        title: "SplinterGame.ru — 2015 · Артефакт",
+        description:
+          "Сохранённая главная страница SplinterGame.ru 2015 года: обновлённый полноширинный дизайн на Ucoz с верхним меню разделов, слайдером с крупными подписями, блоками обсуждений на форуме, последних новостей, статей и файлов, а также футером со ссылками и счётчиками. Снимок от 15 апреля 2016 года.",
+        pages: [
+          {
+            id: "main",
+            label: "Главная",
+            file: "site-2015.html",
+            title: "SplinterGame.ru — 2015 · Артефакт",
+            frameTitle:
+              "Сохранённая главная страница SplinterGame.ru за 2015 год",
+            direct: "главную",
+            original:
+              "https://web.archive.org/web/20160415152233/http://splintergame.ru/",
           },
         ],
       },
