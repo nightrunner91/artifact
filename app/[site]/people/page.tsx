@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { PeopleLead } from "@/components/PeopleLead";
+import { PeopleRequest } from "@/components/PeopleRequest";
 import { getPeople } from "@/content/people";
 import { getSite, sites } from "@/content/sites";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 type Params = { site: string };
 
@@ -49,12 +51,6 @@ function plural(
   return many;
 }
 
-function yearRange(years: number[]): string {
-  const min = Math.min(...years);
-  const max = Math.max(...years);
-  return min === max ? String(min) : `${min}—${max}`;
-}
-
 export default async function PeoplePage({
   params,
 }: {
@@ -65,53 +61,62 @@ export default async function PeoplePage({
   const people = getPeople(siteId);
   if (!site || !people) notFound();
 
-  const issueNumber = String(
-    sites.findIndex((item) => item.id === site.id) + 1,
-  ).padStart(2, "0");
   const names = [...people.names].sort(nameCollator.compare);
-  const count = names.length;
-  const snapshotCount = people.sources.length;
-  const sourceYears = people.sources.map((source) => source.year);
 
   return (
     <div className={`people-page people-page--${site.id}`}>
-      <main className="people">
-        <div className="people__intro">
-          <p className="people__eyebrow">Выпуск {issueNumber}</p>
-          <h1 className="people__title">Люди</h1>
-          <p className="people__lead">
-            Те, кто писал на форуме. Никнеймы собраны по сохранённым
-            страницам — не все обсуждения дошли до архива.
-          </p>
-          <p className="people__meta">
-            <span>
-              <strong>{count}</strong>{" "}
-              {plural(count, "никнейм", "никнейма", "никнеймов")}
+      <main className="people-archive">
+        <header className="people-mast">
+          <div className="people-mast__meta">
+            <span>Артефакт</span>
+            <span className="people-mast__slash" aria-hidden="true">
+              /
             </span>
-            <span>
-              <strong>{snapshotCount}</strong>{" "}
-              {plural(snapshotCount, "снимок", "снимка", "снимков")} форума
+            <span className="people-mast__site">{site.title}</span>
+            <span className="people-mast__slash" aria-hidden="true">
+              /
             </span>
-            <span>{yearRange(sourceYears)}</span>
-          </p>
-        </div>
-
-        <section className="people__roll" aria-labelledby="people-roll-title">
-          <div className="people__roll-head">
-            <h2 id="people-roll-title">Форумчане</h2>
-            <p>Авторы последних сообщений из правой колонки форума</p>
+            <span>Люди</span>
           </div>
-          <ul className="people__names">
+          <div className="people-mast__main">
+            <h1 className="people-mast__title">Люди</h1>
+            <div className="people-mast__aside">
+              <PeopleLead
+                phrases={[
+                  "писал на форуме",
+                  "помогал переезжать",
+                  "оформлял статьи",
+                  "играл в ФРПГ",
+                  "переводил книги",
+                  "держал «банхаммер»",
+                  "играл в мультиплеер",
+                  "строчил багрепорты",
+                  "комментировал новости",
+                  "угорал над школотой",
+                  "ждал новую часть AC",
+                  "сидел в «беседке»",
+                  "пополнял «цитатник»",
+                  "рисовал комиксы",
+                  "предлагал идеи",
+                  "повышал «репу»",
+                  "обожал тёмную тему",
+                ]}
+              />
+            </div>
+          </div>
+        </header>
+
+        <section className="people-register" aria-label="Участники форума">
+          <ol className="people-register__list">
             {names.map((name) => (
-              <li key={name}>{name}</li>
+              <li key={name}>
+                <span>{name}</span>
+              </li>
             ))}
-          </ul>
-          <p className="people__note">
-            В список попали авторы последних сообщений на момент снимка.
-            Гости и служебные аккаунты не учитывались. Он неполный: многие
-            страницы форума в архив не попали.
-          </p>
+          </ol>
         </section>
+
+        <PeopleRequest siteTitle={site.title} />
       </main>
     </div>
   );

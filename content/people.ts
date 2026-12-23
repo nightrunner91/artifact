@@ -30,11 +30,14 @@ export const peopleBySite: Record<string, PeopleList> = {
   },
   "assassingame": {
     names: [
-      "_ZHeKa_", "Acwilius", "Chameleon", "j-LIKS", "Jack",
-      "Jimmy_Smith", "KhramovDes", "Lauri_tuM", "Lider_007", "Mister_Smex",
-      "Mr_Error", "Nalimx", "Nightrunner", "Patriot", "pro^Sto",
-      "RedBoom", "RUTAKATE", "Sessor", "TeS619", "Tezaura",
-      "Urchina", "Альтаир123", "Инквизитор", "Макс", "Шепард",
+      "Acwilius", "Airing", "Assasin-Fikret", "Bowser",
+      "Chameleon", "Dead_Men", "Destrezza", "Ego", "Evil_Dottore",
+      "Horgon", "isneq", "Jack", "Kane_West", "Lider_007", "LostMC",
+      "Mister_Smex", "Mr_Error", "Nightrunner", "Patriot", "pro^Sto",
+      "RealDan", "RedBoom", "redbul", "RX-7", "Shikakaaa",
+      "TeS619", "Tezaura", "Vad1m", "VENjEY", "Winnie_PK", "Zabiyaka",
+      "Zheka",
+      "Арди", "Инквизитор", "Мотыль", "Турецкий", "Шепард", "Шулег",
       "Ягайло",
     ],
     sources: [
