@@ -33,6 +33,16 @@ html.is-page-pending .viewer-page {
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
+.vbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: url("/assets/home/paper-grain.png") repeat;
+  background-size: 160px 160px;
+  opacity: 0.55;
+}
 .vbar--hitmangame {
   --site-accent: #111;
 }
@@ -140,12 +150,14 @@ html.is-page-pending .viewer-page {
   align-items: center;
   justify-content: center;
   align-self: stretch;
-  gap: 5px;
+  gap: 6px;
   height: auto;
   padding: 0 18px;
-  color: var(--muted);
-  font-size: 18px;
-  font-weight: 500;
+  color: rgba(23, 20, 15, 0.7);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   transition: color 0.2s var(--ease);
@@ -175,17 +187,28 @@ html.is-page-pending .viewer-page {
   grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   opacity: 1;
+  box-shadow: 0 8px 16px -12px rgba(17, 14, 10, 0.35);
   transition:
     grid-template-rows 0.32s var(--ease),
-    opacity 0.22s var(--ease);
+    opacity 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
 }
 .vbar__subbar-slot.is-collapsed {
   grid-template-rows: minmax(0, 0fr);
   opacity: 0;
+  box-shadow: 0 8px 16px -12px rgba(17, 14, 10, 0);
   pointer-events: none;
+}
+/* В разделах «Люди» и «События» подбар не сворачивается анимацией:
+   при переходе со снимка он исчезает сразу, без полосы-артефакта. */
+.vbar--people .vbar__subbar-slot,
+.vbar--events .vbar__subbar-slot {
+  transition: none;
 }
 
 .vbar__subbar {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -193,6 +216,7 @@ html.is-page-pending .viewer-page {
   min-height: 0;
   padding: 0 clamp(24px, 2.4vw, 36px);
   border-top: 1px solid var(--line);
+  background: #fff;
 }
 
 .vseg {
@@ -223,9 +247,9 @@ html.is-page-pending .viewer-page {
   height: 32px;
   padding: 0 12px;
   border-radius: 0;
-  color: var(--muted);
+  color: rgba(23, 20, 15, 0.7);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
@@ -246,7 +270,8 @@ html.is-page-pending .viewer-page {
   font-weight: 600;
 }
 
-.vbar--people {
+.vbar--people,
+.vbar--events {
   position: sticky;
   top: 0;
 }
@@ -334,6 +359,7 @@ html.is-page-pending .viewer-page {
   }
   .vtab {
     padding: 0 12px;
+    font-size: 14px;
   }
   .vbar__subbar {
     gap: 0 12px;
@@ -354,6 +380,12 @@ html.is-page-pending .viewer-page {
   .vbar:not(.vbar--home) {
     --bar-gutter: 18px;
   }
+  /* На узких экранах в «Людях» и «Событиях» оставляем только знак:
+     три раздела и название бренда не помещаются в одну строку. */
+  .vbar--people .vbrand__name,
+  .vbar--events .vbrand__name {
+    display: none;
+  }
   .vbar__subbar {
     flex-wrap: wrap;
     justify-content: center;
@@ -362,7 +394,7 @@ html.is-page-pending .viewer-page {
   }
   .vtab {
     padding: 0 10px;
-    font-size: 17px;
+    font-size: 14px;
   }
   .vyear {
     height: 30px;
@@ -398,6 +430,6 @@ html.is-page-pending .viewer-page {
   }
   .vtab {
     padding: 0 5px;
-    font-size: 15px;
+    font-size: 13px;
   }
 }

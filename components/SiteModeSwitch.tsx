@@ -4,12 +4,18 @@ import Link from "next/link";
 import { useSlidingIndicator } from "@/components/useSlidingIndicator";
 
 type Props = {
-  active: "snapshots" | "people";
+  active: "snapshots" | "people" | "events";
   snapshotHref: string;
   peopleHref: string;
+  eventsHref: string;
 };
 
-export function SiteModeSwitch({ active, snapshotHref, peopleHref }: Props) {
+export function SiteModeSwitch({
+  active,
+  snapshotHref,
+  peopleHref,
+  eventsHref,
+}: Props) {
   const { ref, style } = useSlidingIndicator<HTMLElement>(active);
 
   return (
@@ -31,6 +37,15 @@ export function SiteModeSwitch({ active, snapshotHref, peopleHref }: Props) {
       ) : (
         <Link className="vtab" href={peopleHref}>
           Люди
+        </Link>
+      )}
+      {active === "events" ? (
+        <span className="vtab is-active" aria-current="page">
+          События
+        </span>
+      ) : (
+        <Link className="vtab" href={eventsHref}>
+          События
         </Link>
       )}
     </nav>

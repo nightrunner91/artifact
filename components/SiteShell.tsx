@@ -120,7 +120,9 @@ export function SiteShell({
 
   const mode = pathname.startsWith(`/${site.id}/people`)
     ? "people"
-    : "snapshots";
+    : pathname.startsWith(`/${site.id}/events`)
+      ? "events"
+      : "snapshots";
 
   const currentVersion =
     site.versions.find((item) => item.year === snapshotYear) ??
@@ -200,6 +202,14 @@ export function SiteShell({
         document.documentElement.style.getPropertyValue("--bar-h") !== height
       ) {
         document.documentElement.style.setProperty("--bar-h", height);
+      }
+      const topBar = bar.querySelector<HTMLElement>(".vbar__main");
+      const topHeight = `${topBar?.offsetHeight ?? bar.offsetHeight}px`;
+      if (
+        document.documentElement.style.getPropertyValue("--bar-top-h") !==
+        topHeight
+      ) {
+        document.documentElement.style.setProperty("--bar-top-h", topHeight);
       }
     };
     update();
@@ -305,12 +315,12 @@ export function SiteShell({
     ],
   );
 
-  const collapsed = mode === "people";
+  const collapsed = mode !== "snapshots";
 
   return (
     <SiteViewContext.Provider value={contextValue}>
       <header
-        className={`vbar vbar--${site.id}${collapsed ? " vbar--people" : ""}`}
+        className={`vbar vbar--${site.id}${collapsed ? ` vbar--${mode}` : ""}`}
         id="vbar"
         ref={barRef}
       >
@@ -325,6 +335,7 @@ export function SiteShell({
                 activePage,
               )}
               peopleHref={`/${site.id}/people/`}
+              eventsHref={`/${site.id}/events/`}
             />
           </div>
           <SiteMenu />
