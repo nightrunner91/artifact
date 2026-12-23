@@ -8,13 +8,13 @@ a:hover{text-decoration:none;color:#B01115;}
 a.n{text-decoration:none;}
 a.n:hover{border-bottom:1px dashed #B01115;}
 a.punkt{text-decoration:none;font-size:15pt;font-family:verdana;color:#FFFFFF;height:35px;background-image:url("../images/apunkt_black.png");background-repeat:no-repeat;background-position: left top;background-color:transparent;padding:3 15 5 18px;}
-body{background-image:none;background-color:#000000;background-attachment:fixed;background-repeat:no-repeat;background-position:center top;background-color:#000000;margin:0px;padding:0px;}
+body{background-image:url(../images/back_black.jpg);background-color:#000000;background-attachment:fixed;background-repeat:no-repeat;background-position:center top;margin:0px;padding:0px;}
 td,body{font-family:verdana;font-size:9pt;color:#b0b0b0;}
 input,textarea,select{font-family:verdana;color:#F7F7F7;background:#222222;border:1px solid #333333;font-size:13px;padding:2px;-webkit-border-radius:4px;-moz-border-radius:4px;border-radius:4px;box-shadow:0 0px 5px #1E1E1E;}
 hr{height:1px;border:none;background:#333333;}
 .maintable{border:1px solid #333333;width:850px;padding:0px;background-color:#141414;-webkit-box-shadow: 0px 0px 14px #000000;-moz-box-shadow: 0px 0px 14px #000000;box-shadow: 0px 0px 14px #000000;}
 .undermenu{height:20px;background-image: linear-gradient(bottom, rgb(20,20,20) 0%, rgb(0,0,0) 100%);background-image: -o-linear-gradient(bottom, rgb(20,20,20) 0%, rgb(0,0,0) 100%);background-image: -moz-linear-gradient(bottom, rgb(20,20,20) 0%, rgb(0,0,0) 100%);background-image: -webkit-linear-gradient(bottom, rgb(20,20,20) 0%, rgb(0,0,0) 100%);background-image: -ms-linear-gradient(bottom, rgb(20,20,20) 0%, rgb(0,0,0) 100%);background-image: -webkit-gradient(linear,left bottom,left top,color-stop(0, rgb(20,20,20)),color-stop(1, rgb(0,0,0)));font-size:7pt;text-align:center;}
-.logo{width:100%;height:150px;padding:10 10 0 0px;margin:0px;background:url('../images/logo_white.jpg');background-repeat:no-repeat;background-position:center top;background-color:transparent;text-align:center;vertical-align:top;}
+.logo{width:100%;height:150px;padding:10 10 0 0px;margin:0px;background:url('../images/logo_black.jpg');background-repeat:no-repeat;background-position:center top;background-color:transparent;text-align:center;vertical-align:top;}
 .usermenu{font-size:7pt;text-align:center;padding:2px;height:20px;vertical-align:middle;color:#545454;}
 .imgborder{border:1px solid #444444;}
 .imgicon{-moz-box-shadow: 0 0 5px #333333;-webkit-box-shadow: 0 0 5px #333333;box-shadow: 0 0 5px #333333;}
@@ -60,8 +60,8 @@ hr{height:1px;border:none;background:#333333;}
 
 /* Informers */
 .informertable{border:1px solid #444444;background-color:#222222;width:100%;padding:5px;padding-top:10px;}
-.informerdesc{color:#CCCCCC;width:25%;border:0px;text-align:center;font-family:verdana;font-size:11pt;letter-spacing:2px;font-weight:bold;padding:3 0 10 0px;}*
-.informer1,.informer2,.informer3{width:33%;border:0px;vertical-align:top;padding:0 13 0 13px;}
+.informerdesc{color:#CCCCCC;width:25%;border:0px;text-align:center;font-family:verdana;font-size:11pt;letter-spacing:2px;font-weight:bold;padding:3px 0 10px 0;}
+.informer1,.informer2,.informer3,.informer4{width:25%;border:0px;vertical-align:top;padding:3px;}
 /* ------------- /
 
 /* Groups */
@@ -247,11 +247,11 @@ a.postUser {text-decoration:none;font-size:17px;font-family:verdana;letter-spaci
    Main-site module styles (dark theme)
    ============================================================ */
 .blocktitle,
-.contenttitle{background-image:url('../images/apunkt_black.png'),url('../images/block_panel_black.png');background-repeat:no-repeat,repeat-x;background-position:left center,left top;}
+.contenttitle{background-image:url('../images/block_panel_black.png');background-repeat:repeat-x;background-position:left top;}
 .gTableTop,
 .fblockpanel{background-image:url('../images/apunkt_black.png'),url('../images/forum_top_panel_black.png');background-repeat:no-repeat,repeat-x;background-position:left center,left top;}
-.blocktitle{padding-left:42px;border-left:5px solid #222222 !important;}
-.contenttitle{border:1px solid #333333;border-right:0;margin:0 -20px 10px 10px;padding:5px 22px 5px 45px;background-color:#3A1518;font-family:'century gothic',verdana,tahoma,sans-serif;font-size:16pt;color:#FFFFFF;text-align:right;text-shadow:#000000 1px 1px 2px;border-radius:10px 0 0 10px;-webkit-border-top-left-radius:10px;-webkit-border-bottom-left-radius:10px;-moz-border-radius-topleft:10px;-moz-border-radius-bottomleft:10px;-webkit-box-shadow:0px 0px 14px #000000;-moz-box-shadow:0px 0px 14px #000000;box-shadow:0px 0px 14px #000000;}
+.blocktitle{background-image:url('../images/apunkt_black.png'),url('../images/block_panel_black.png');background-repeat:no-repeat,repeat-x;background-position:left center,left top;padding-left:42px;border-left:5px solid #222222 !important;}
+.contenttitle{border:1px solid #333333;border-right:0;margin:0 -20px 10px 10px;padding:5px 22px;background-color:#8A1013;font-family:'century gothic',verdana,tahoma,sans-serif;font-size:16pt;color:#FFFFFF;text-align:right;text-shadow:#000000 1px 1px 2px;border-radius:10px 0 0 10px;-webkit-border-top-left-radius:10px;-webkit-border-bottom-left-radius:10px;-moz-border-radius-topleft:10px;-moz-border-radius-bottomleft:10px;-webkit-box-shadow:0px 0px 14px #000000;-moz-box-shadow:0px 0px 14px #000000;box-shadow:0px 0px 14px #000000;}
 
 .undermenu{line-height:20px;background-image:none;background-color:#080808;}
 .undermenu a{color:#AAAAAA;}

@@ -60,8 +60,8 @@ hr{height:1px;border:none;background:#969696;}
 
 /* Informers */
 .informertable{border:1px solid #CCCCCC;background-color:#FFFFFF;width:100%;padding:5px;padding-top:10px;}
-.informerdesc{color:#111111;width:25%;border:0px;text-align:center;font-family:verdana;font-size:11pt;letter-spacing:2px;font-weight:bold;padding:3 0 10 0px;}
-.informer1,.informer2,.informer3{width:33%;border:0px;vertical-align:top;padding:0 13 0 13px;}
+.informerdesc{color:#111111;width:25%;border:0px;text-align:center;font-family:verdana;font-size:11pt;letter-spacing:2px;font-weight:bold;padding:3px 0 10px 0;}
+.informer1,.informer2,.informer3,.informer4{width:25%;border:0px;vertical-align:top;padding:3px;}
 .lastposts{width:70%;border:0px;vertical-align:top;padding:0 10 0 5px;}
 .newusers{width:30%;border:0px;vertical-align:top;padding:0 5 0 10px;}
 /* ------------- */
