@@ -114,9 +114,9 @@
 .infTd a {font-size:11px; color:#595959;}
 .infTd li {list-style:none;}
 
-#forumTop {margin:0 20px; border-spacing:30px 10px;}
+#forumTop {width:calc(100% + 12px); margin:0 -6px; border-collapse:separate; border-spacing:6px 0; table-layout:fixed;}
 #forumTop td {vertical-align:top;}
-.forumTopTitle {width:25%; color:#920d0d; text-align:center; line-height:18px; font-size:20px; font-family:century gothic, "Trebuchet MS", sans-serif; text-shadow:3px 3px 3px #000;}
+.forumTopTitle {width:25%; height:44px; vertical-align:middle !important; color:#920d0d; text-align:center; line-height:18px; font-size:20px; font-family:century gothic, "Trebuchet MS", sans-serif; text-shadow:3px 3px 3px #000; background:url(forum/top.png) no-repeat top left #0d0d0d;}
 .forumTopBlock, .forumInformNews, .infTable {padding:10px; background:url(forum/forum_top_bg.gif) repeat-x top left #121212; border:1px solid #000; border-radius:3px; box-shadow:inset 3px 3px 4px #0f0f0f;}
 .forumTopBlock table {width:100%;}
 .forumTopBlock table td {vertical-align:middle !important; height:30px; color:#808080; font-family:century gothic, "Trebuchet MS", sans-serif; font-size:14px;}
@@ -130,7 +130,7 @@
 .forumTop3 {background:url(forum/forum_top_3.png) no-repeat top left;}
 
 /* Chat */
-#mchatIfm2 {width:97% !important; padding:10px; background:url(forum/forum_top_bg.gif) repeat-x top left #121212; border:1px solid #000; border-radius:3px; box-shadow:inset 3px 3px 3px #0f0f0f;}
+#mchatIfm2 {width:100% !important; box-sizing:border-box; padding:10px; background:url(forum/forum_top_bg.gif) repeat-x top left #121212; border:1px solid #000; border-radius:3px; box-shadow:inset 3px 3px 3px #0f0f0f;}
 #mchatIfm2 body {background:#1b1b1b;}
 .eBlock {border:0 !important;}
 .cBlock1, .cBlock2 {border:0 !important;}
