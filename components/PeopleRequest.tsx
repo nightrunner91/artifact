@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import {
   FEEDBACK_EMAIL,
@@ -27,9 +28,9 @@ type Toast = {
 };
 
 export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const bandRef = useRef<HTMLElement>(null);
   const [glowVisible, setGlowVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [nickname, setNickname] = useState("");
@@ -53,6 +54,7 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
   };
 
   useEffect(() => {
+    setMounted(true);
     return () => {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
@@ -61,22 +63,20 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
   }, []);
 
   const close = () => {
-    dialogRef.current?.close();
+    setOpen(false);
+    setStatus("idle");
+    setErrors({});
+    setCaptchaToken("");
   };
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const onClose = () => {
-      setOpen(false);
-      setStatus("idle");
-      setErrors({});
-      setCaptchaToken("");
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
     };
-    dialog.addEventListener("close", onClose);
-    return () => dialog.removeEventListener("close", onClose);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const band = bandRef.current;
@@ -105,11 +105,9 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
   }, [open]);
 
   const openDialog = () => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
     setStatus("idle");
     setErrors({});
-    dialog.showModal();
+    setCaptchaToken("");
     setOpen(true);
   };
 
@@ -240,14 +238,21 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
         </div>
       </section>
 
-      <dialog
-        ref={dialogRef}
+      {mounted
+        ? createPortal(
+            <>
+              {open ? (
+                <div
+                  className="people-modal-backdrop"
+                  aria-hidden="true"
+                  onClick={close}
+                />
+              ) : null}
+              <dialog
+        open={open}
         className="people-modal"
         aria-labelledby="people-modal-title"
         aria-describedby="people-modal-desc"
-        onClick={(event) => {
-          if (event.target === dialogRef.current) close();
-        }}
       >
         <div className="people-modal__top">
           <p className="people-modal__crumb">
@@ -416,15 +421,19 @@ export function PeopleRequest({ siteTitle }: { siteTitle: string }) {
           </div>
         ) : null}
       </dialog>
-      {toast && !open ? (
-        <div
-          className={`people-toast people-toast--${toast.tone}`}
-          role="status"
-          aria-live="polite"
-        >
-          {toast.message}
-        </div>
-      ) : null}
+              {toast && !open ? (
+                <div
+                  className={`people-toast people-toast--${toast.tone}`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {toast.message}
+                </div>
+              ) : null}
+            </>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
