@@ -162,17 +162,6 @@ html.is-page-pending .viewer-page {
   gap: 0;
   flex: none;
 }
-.vtabs__indicator {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  height: 42px;
-  margin-top: -21px;
-  z-index: 0;
-  background: var(--site-accent);
-  pointer-events: none;
-  transition: transform 0.34s var(--ease), width 0.34s var(--ease);
-}
 .vtab {
   position: relative;
   z-index: 1;
@@ -197,13 +186,19 @@ html.is-page-pending .viewer-page {
 }
 .vtab.is-active,
 .vtab.is-active:hover {
-  color: var(--ink);
-  font-weight: 600;
-}
-.vtabs.is-ready .vtab.is-active,
-.vtabs.is-ready .vtab.is-active:hover {
   color: #fff;
+  font-weight: 600;
   transition: none;
+}
+.vtab.is-active::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  z-index: -1;
+  background: var(--site-accent);
 }
 .vtab__back {
   flex: none;

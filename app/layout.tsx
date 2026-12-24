@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <style dangerouslySetInnerHTML={{ __html: CURSOR_CSS }} />
         ) : null}
         <link rel="stylesheet" href="/assets/artifact.css" />
-        <link rel="stylesheet" href="/assets/viewer.css?v=3" />
+        <link rel="stylesheet" href="/assets/viewer.css?v=4" />
         <link rel="stylesheet" href="/assets/people.css" />
         <script
           dangerouslySetInnerHTML={{

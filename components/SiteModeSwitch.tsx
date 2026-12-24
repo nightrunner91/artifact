@@ -1,7 +1,5 @@
 "use client";
 
-import { useSlidingIndicator } from "@/components/useSlidingIndicator";
-
 type Props = {
   active: "snapshots" | "people" | "events";
   snapshotHref: string;
@@ -15,15 +13,8 @@ export function SiteModeSwitch({
   peopleHref,
   eventsHref,
 }: Props) {
-  const { ref, style, ready } = useSlidingIndicator<HTMLElement>(active);
-
   return (
-    <nav
-      className={`vtabs${ready ? " is-ready" : ""}`}
-      aria-label="Разделы выпуска"
-      ref={ref}
-    >
-      <span className="vtabs__indicator" style={style} aria-hidden="true" />
+    <nav className="vtabs" aria-label="Разделы выпуска">
       {active === "snapshots" ? (
         <span className="vtab is-active" aria-current="page">
           Снимки
