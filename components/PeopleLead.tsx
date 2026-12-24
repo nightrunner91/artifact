@@ -42,8 +42,12 @@ export function PeopleLead({ phrases, prefix = "Те, кто" }: Props) {
       if (query.matches) setText(phrases[0] ?? "");
     };
     apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
+    if (typeof query.addEventListener === "function") {
+      query.addEventListener("change", apply);
+      return () => query.removeEventListener("change", apply);
+    }
+    query.addListener(apply);
+    return () => query.removeListener(apply);
   }, [phrases]);
 
   useEffect(() => {

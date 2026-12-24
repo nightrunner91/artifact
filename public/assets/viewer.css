@@ -6,12 +6,38 @@
 }
 
 body:has(.viewer-page) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
   background: #0b0b0b;
 }
+body:has(.viewer-page) .vbar {
+  position: relative;
+  flex: none;
+  width: 100%;
+}
+
+/* Старый снимок не должен мелькать под уже свёрнутой панелью при
+   переходе в «Люди» или «События». */
+body:has(.vbar--people),
+body:has(.vbar--events) {
+  display: block;
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+  background: var(--paper);
+}
+body:has(.vbar--people) .viewer-page,
+body:has(.vbar--events) .viewer-page {
+  display: none;
+}
 
 .viewer-page {
-  min-height: 100vh;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
   background: #0b0b0b;
   color: var(--paper-ink);
@@ -167,8 +193,13 @@ html.is-page-pending .viewer-page {
 }
 .vtab.is-active,
 .vtab.is-active:hover {
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
+}
+.vtabs.is-ready .vtab.is-active,
+.vtabs.is-ready .vtab.is-active:hover {
+  color: #fff;
+  transition: none;
 }
 .vtab__back {
   flex: none;
@@ -282,11 +313,8 @@ html.is-page-pending .viewer-page {
 }
 
 .vstage {
-  position: fixed;
-  top: var(--bar-h, 70px);
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   background: #0b0b0b;
 }

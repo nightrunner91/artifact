@@ -16,10 +16,14 @@ export function SiteModeSwitch({
   peopleHref,
   eventsHref,
 }: Props) {
-  const { ref, style } = useSlidingIndicator<HTMLElement>(active);
+  const { ref, style, ready } = useSlidingIndicator<HTMLElement>(active);
 
   return (
-    <nav className="vtabs" aria-label="Разделы выпуска" ref={ref}>
+    <nav
+      className={`vtabs${ready ? " is-ready" : ""}`}
+      aria-label="Разделы выпуска"
+      ref={ref}
+    >
       <span className="vtabs__indicator" style={style} aria-hidden="true" />
       {active === "snapshots" ? (
         <span className="vtab is-active" aria-current="page">
