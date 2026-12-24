@@ -27,10 +27,13 @@ import {
 export const LAST_SNAPSHOT_KEY = (siteId: string) =>
   `artifact:last-snapshot:${siteId}`;
 
+type SiteMode = "snapshots" | "people" | "events";
+
 type SiteViewValue = {
   site: Site;
   version: SiteVersion;
   activePage: SnapshotPage;
+  mode: SiteMode;
   resolved: boolean;
   navigateYear: (targetVersion: SiteVersion) => void;
   navigatePage: (page: SnapshotPage) => void;
@@ -118,11 +121,12 @@ export function SiteShell({
   const barRef = useRef<HTMLElement>(null);
   const queryClient = useQueryClient();
 
-  const mode = pathname.startsWith(`/${site.id}/people`)
+  const mode: SiteMode = pathname.startsWith(`/${site.id}/people`)
     ? "people"
     : pathname.startsWith(`/${site.id}/events`)
       ? "events"
       : "snapshots";
+  const collapsed = mode !== "snapshots";
 
   const currentVersion =
     site.versions.find((item) => item.year === snapshotYear) ??
@@ -293,14 +297,19 @@ export function SiteShell({
     navigatePage(page);
   };
 
-  const yearsIndicator = useSlidingIndicator<HTMLElement>(currentVersion.year);
-  const pagesIndicator = useSlidingIndicator<HTMLElement>(activePage.id);
+  const yearsIndicator = useSlidingIndicator<HTMLElement>(
+    collapsed ? "hidden" : currentVersion.year,
+  );
+  const pagesIndicator = useSlidingIndicator<HTMLElement>(
+    collapsed ? "hidden" : activePage.id,
+  );
 
   const contextValue = useMemo<SiteViewValue>(
     () => ({
       site,
       version: currentVersion,
       activePage,
+      mode,
       resolved,
       navigateYear,
       navigatePage,
@@ -309,13 +318,12 @@ export function SiteShell({
       site,
       currentVersion,
       activePage,
+      mode,
       resolved,
       navigateYear,
       navigatePage,
     ],
   );
-
-  const collapsed = mode !== "snapshots";
 
   return (
     <SiteViewContext.Provider value={contextValue}>
@@ -340,11 +348,9 @@ export function SiteShell({
           </div>
           <SiteMenu />
         </div>
-        <div
-          className={`vbar__subbar-slot${collapsed ? " is-collapsed" : ""}`}
-          aria-hidden={collapsed ? "true" : undefined}
-        >
-          <div className="vbar__subbar" inert={collapsed}>
+        {!collapsed ? (
+          <div className="vbar__subbar-slot">
+            <div className="vbar__subbar">
             <nav
               className="vseg vyears"
               aria-label="Год снимка"
@@ -429,8 +435,9 @@ export function SiteShell({
                 </span>
               )}
             </nav>
+            </div>
           </div>
-        </div>
+        ) : null}
       </header>
       {children}
     </SiteViewContext.Provider>

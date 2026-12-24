@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSlidingIndicator } from "@/components/useSlidingIndicator";
 
 type Props = {
@@ -30,27 +29,27 @@ export function SiteModeSwitch({
           Снимки
         </span>
       ) : (
-        <Link className="vtab" href={snapshotHref}>
+        <a className="vtab" href={snapshotHref}>
           Снимки
-        </Link>
+        </a>
       )}
       {active === "people" ? (
         <span className="vtab is-active" aria-current="page">
           Люди
         </span>
       ) : (
-        <Link className="vtab" href={peopleHref}>
+        <a className="vtab" href={peopleHref}>
           Люди
-        </Link>
+        </a>
       )}
       {active === "events" ? (
         <span className="vtab is-active" aria-current="page">
           События
         </span>
       ) : (
-        <Link className="vtab" href={eventsHref}>
+        <a className="vtab" href={eventsHref}>
           События
-        </Link>
+        </a>
       )}
     </nav>
   );

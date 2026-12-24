@@ -30,7 +30,11 @@ body:has(.vbar--events) {
   background: var(--paper);
 }
 body:has(.vbar--people) .viewer-page,
-body:has(.vbar--events) .viewer-page {
+body:has(.vbar--events) .viewer-page,
+body:has(.vbar--people) .vstage,
+body:has(.vbar--events) .vstage,
+body:has(.vbar--people) .vframe,
+body:has(.vbar--events) .vframe {
   display: none;
 }
 
@@ -230,11 +234,16 @@ html.is-page-pending .viewer-page {
   box-shadow: 0 8px 16px -12px rgba(17, 14, 10, 0);
   pointer-events: none;
 }
-/* В разделах «Люди» и «События» подбар не сворачивается анимацией:
-   при переходе со снимка он исчезает сразу, без полосы-артефакта. */
+/* В разделах «Люди» и «События» подбар убирается сразу и без анимации:
+   при переходе со снимка он не должен оставлять полосу-артефакт. */
 .vbar--people .vbar__subbar-slot,
 .vbar--events .vbar__subbar-slot {
+  display: none;
   transition: none;
+}
+.vbar--people .vbar__subbar,
+.vbar--events .vbar__subbar {
+  display: none;
 }
 
 .vbar__subbar {

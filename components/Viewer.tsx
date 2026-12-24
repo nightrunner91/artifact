@@ -49,6 +49,7 @@ export default function Viewer({ site }: { site: Site }) {
   const {
     version: currentVersion,
     activePage,
+    mode,
     resolved: urlPageResolved,
   } = useSiteView();
   const pages = currentVersion.pages;
@@ -74,6 +75,7 @@ export default function Viewer({ site }: { site: Site }) {
      метаданных страницы после гидратации, поэтому возвращаем своё значение,
      если его перезаписали. */
   useEffect(() => {
+    if (mode !== "snapshots") return;
     const desired = activePage.title;
     document.title = desired;
 
@@ -96,7 +98,7 @@ export default function Viewer({ site }: { site: Site }) {
       observer.disconnect();
       window.removeEventListener("load", applyTitle);
     };
-  }, [activePage]);
+  }, [activePage, mode]);
 
   /* Каждый переход добавляет новый слой iframe. Старый остаётся видимым,
      пока новый не загрузится, затем слои плавно сменяют друг друга. */
@@ -297,6 +299,10 @@ export default function Viewer({ site }: { site: Site }) {
       window.clearTimeout(timer);
     };
   }, [layers, prepareFrame]);
+
+  /* При переходе в соседний раздел старый снимок не должен оставаться
+     слоем под шапкой, даже если новая страница ещё догружается. */
+  if (mode !== "snapshots") return null;
 
   let lastLoadedIndex = -1;
   for (let index = layers.length - 1; index >= 0; index -= 1) {
