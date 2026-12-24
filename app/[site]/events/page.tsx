@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getEvents } from "@/content/events";
 import { getSite, sites } from "@/content/sites";
 
 type Params = { site: string };
@@ -36,6 +37,7 @@ export default async function EventsPage({
   const { site: siteId } = await params;
   const site = getSite(siteId);
   if (!site) notFound();
+  const events = getEvents(siteId);
 
   return (
     <div className={`people-page people-page--${site.id}`}>
@@ -44,7 +46,7 @@ export default async function EventsPage({
           <h1 className="people__title">События</h1>
           <p className="people__lead">
             Хронология {site.title}: релизы, обновления сайта и памятные даты.
-            Раздел пока в разработке.
+            {events ? " Раздел в черновике." : " Раздел пока в разработке."}
           </p>
         </div>
 
@@ -52,7 +54,32 @@ export default async function EventsPage({
           <h2 id="events-title" className="people__roll-title">
             Хронология
           </h2>
-          <p className="people__lead">Здесь скоро появятся события проекта.</p>
+          {events ? (
+            <ol className="events-timeline">
+              {events.map((event) => (
+                <li key={`${event.date}-${event.title}`} className="events-item">
+                  <div className="events-item__top">
+                    <time className="events-item__date">{event.date}</time>
+                    <span className="events-item__badge">Черновик</span>
+                  </div>
+                  <h3 className="events-item__title">{event.title}</h3>
+                  <p className="events-item__text">{event.text}</p>
+                  {event.source ? (
+                    <a
+                      className="events-item__source"
+                      href={event.source.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {event.source.label}
+                    </a>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="people__lead">Здесь скоро появятся события проекта.</p>
+          )}
         </section>
       </main>
     </div>
